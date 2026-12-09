@@ -1,0 +1,59 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   اتصال معاليه (excellency-call-post) — editor panel styles
+   ------------------------------------------------------------------------------
+   This template owns every rule that concerns it. Nothing here belongs in the shared
+   public/editor.css, and nothing here may target another template. Everything is
+   scoped to body[data-template="excellency-call-post"] or to this template's own
+   input ids, so no other template can be affected.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Controls that do not apply to this template ──────────────────────────────
+   Declarative on purpose: visibility set imperatively from several code paths
+   produced "shows up most of the time but not always" bugs on اتصال الأمير.
+   !important is required to beat those inline styles. */
+body[data-template="excellency-call-post"] #xPostSection,
+body[data-template="excellency-call-post"] #governmentLogosSection,
+body[data-template="excellency-call-post"] [data-template-control="headline-y-offset"],
+body[data-template="excellency-call-post"] [data-template-control="text-gap"],
+body[data-template="excellency-call-post"] .image-display-options-section,
+body[data-template="excellency-call-post"] .logo-variant-section,
+body[data-template="excellency-call-post"] #qnaLogoXOffsetSection,
+body[data-template="excellency-call-post"] .logo-editor-section,
+body[data-template="excellency-call-post"] #swimmingLogosContainer,
+body[data-template="excellency-call-post"] .swimming-logos-container,
+body[data-template="excellency-call-post"] #qnaGameSection,
+body[data-template="excellency-call-post"] .qna-game-section,
+body[data-template="excellency-call-post"] #t2Section,
+body[data-template="excellency-call-post"] .preview-slider-height-container {
+  display: none !important;
+}
+
+/* ── الطرف الثاني caller inputs ───────────────────────────────────────────────
+   Same light-green treatment as نص الاتصال. Declared here rather than by extending
+   the shared #headlineInput rule. */
+#exT1Input,
+#exT2Input,
+#exT3Input {
+  background: #f2fff4;
+  border-color: #bfe8c6;
+  min-height: 84px;
+  height: 84px;
+  resize: vertical;
+  line-height: 1.35;
+  font-size: 14px;
+}
+
+#exT1Input:focus,
+#exT2Input:focus,
+#exT3Input:focus {
+  background: #ffffff;
+  border-color: var(--qna-maroon);
+  box-shadow: 0 0 0 3px rgba(63, 63, 70, 0.12), 0 0 0 6px rgba(34, 197, 94, 0.12);
+}
+
+/* الصفة الرسمية is a single line in the approved layout, so a plain text input */
+
+/* ── المسافة بين الأسطر slider — visible only on this template ────────────────── */
+body[data-template="excellency-call-post"] #excellencyLineHeightSection {
+  display: block !important;
+}

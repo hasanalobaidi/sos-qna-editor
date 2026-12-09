@@ -1,0 +1,297 @@
+{
+  "name": "un-news-blue",
+  "displayName": "UN — General News (Blue Badge)",
+  "displayNameAr": "UN — أخبار عامة (شارة زرقاء)",
+  "variant": "generated",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "background": "background.png",
+  "languages": {
+    "en": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "fr": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "de": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "es": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "ru": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    }
+  },
+  "fields": {},
+  "source": {
+    "workspaceWidth": 1080,
+    "workspaceHeight": 1350,
+    "layers": [
+      {
+        "id": "un-nb-top-bar",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "شريط علوي أزرق",
+        "x": 35,
+        "y": 195,
+        "width": 1010,
+        "height": 20,
+        "originalWidth": 1010,
+        "originalHeight": 20,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "fillColor": "#4189DD",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 0,
+        "zIndex": 1,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-nb-photo-frame",
+        "type": "frame",
+        "name": "إطار صورة الخبر",
+        "x": 35,
+        "y": 215,
+        "width": 1010,
+        "height": 568,
+        "originalWidth": 1010,
+        "originalHeight": 568,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "frameRadius": 0,
+        "frameShape": "rect",
+        "borderWidth": 2,
+        "borderColor": "#4189DD",
+        "bgColor": "#2a2a2a",
+        "fitMode": "cover",
+        "zIndex": 2,
+        "templateRole": "image-slot",
+        "fieldName": "image",
+        "src": "/sos-qna-editor/templates/un-news-blue/assets/UNimage.png"
+      },
+      {
+        "id": "un-nb-badge-bg",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "خلفية الشارة الزرقاء",
+        "x": 120,
+        "y": 830,
+        "width": 840,
+        "height": 70,
+        "originalWidth": 840,
+        "originalHeight": 70,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "fillColor": "#4189DD",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 6,
+        "shadowBlur": 6,
+        "shadowColor": "#000000",
+        "shadowOpacity": 35,
+        "shadowX": 0,
+        "shadowY": 3,
+        "zIndex": 3,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-nb-badge-top-line",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "خط الشارة العلوي الأبيض",
+        "x": 120,
+        "y": 830,
+        "width": 840,
+        "height": 8,
+        "originalWidth": 840,
+        "originalHeight": 8,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "fillColor": "#ffffff",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 0,
+        "zIndex": 4,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-nb-badge-diamond",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "رمز الشارة المعين",
+        "x": 910,
+        "y": 856,
+        "width": 18,
+        "height": 18,
+        "originalWidth": 18,
+        "originalHeight": 18,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 45,
+        "opacity": 100,
+        "fillColor": "#ffffff",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 0,
+        "zIndex": 5,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-nb-badge-text",
+        "type": "text",
+        "name": "نص الشارة الزرقاء",
+        "text": "تعاون دولي لتعزيز جاهزية الأنظمة الصحية",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 34,
+        "color": "#ffffff",
+        "letterSpacing": 0,
+        "lineHeight": 1.3,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 840,
+        "autoHeight": true,
+        "x": 120,
+        "y": 850,
+        "width": 840,
+        "height": 44,
+        "scale": 100,
+        "zIndex": 6,
+        "templateRole": "text-field",
+        "fieldName": "badge"
+      },
+      {
+        "id": "un-nb-headline-text",
+        "type": "text",
+        "name": "العنوان الرئيسي",
+        "text": "خطط ومبادرات مشتركة لتحقيق التنمية\nوتعزيز الفرص في المجتمعات النامية",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 64,
+        "color": "#000000",
+        "letterSpacing": 0,
+        "lineHeight": 1.38,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 960,
+        "autoHeight": true,
+        "x": 60,
+        "y": 940,
+        "width": 960,
+        "height": 260,
+        "scale": 100,
+        "zIndex": 7,
+        "templateRole": "text-field",
+        "fieldName": "headline",
+        "digitColor": "#4189DD"
+      },
+      {
+        "id": "un-nb-date-text",
+        "type": "text",
+        "name": "التاريخ",
+        "text": "الأربعاء 2 سبتمبر 2026",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 24,
+        "color": "#555555",
+        "letterSpacing": 0,
+        "lineHeight": 1.4,
+        "direction": "rtl",
+        "align": "start",
+        "boxWidth": 290,
+        "autoHeight": true,
+        "x": 740,
+        "y": 1266,
+        "width": 290,
+        "height": 32,
+        "scale": 100,
+        "zIndex": 8,
+        "templateRole": "date-field",
+        "fieldName": "date"
+      }
+    ]
+  },
+  "fullImageFrame": true,
+  "headlineGap": {
+    "visible": 40,
+    "min": 40,
+    "max": 400,
+    "footerTop": 1282
+  },
+  "t2Limit": {
+    "ltrMaxChars": 60,
+    "ltrMinFontSize": 31
+  },
+  "t2CenterBySize": true,
+  "t2TextShift": 0,
+  "mainTextLtrMin": 8
+}

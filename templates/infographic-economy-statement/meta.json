@@ -1,0 +1,60 @@
+{
+  "name": "infographic-economy-statement",
+  "displayName": "Economy Statement Infographic",
+  "displayNameAr": "تصريح اقتصادي",
+  "category": "infographics",
+  "section": "اقتصاد",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "clean",
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "صورة المتحدث (اختياري)",
+      "default": ""
+    },
+    "categoryBadge": {
+      "label": "التصنيف / الوسم",
+      "default": "اقتصاد",
+      "type": "text"
+    },
+    "headline": {
+      "label": "العنوان الرئيسي",
+      "default": "تصريح اقتصادي حول نمو الاستثمارات والتجارة الخارجية",
+      "type": "text",
+      "multiline": true
+    },
+    "speakerName": {
+      "label": "اسم المتحدث والمنصب",
+      "default": "الاسم والمنصب الرسمي للمسؤول الاقتصادي",
+      "type": "text"
+    },
+    "card1": {
+      "label": "المحور الاقتصادي الأول",
+      "default": "تسجيل نمو ملحوظ في الصادرات غير النفطية وجذب تدفقات استثمارية جديدة.",
+      "type": "text",
+      "multiline": true
+    },
+    "card2": {
+      "label": "المحور الاقتصادي الثاني",
+      "default": "توسيع الشراكات الدولية وتطوير البنية التحتية اللوجستية في الموانئ والمطارات.",
+      "type": "text",
+      "multiline": true
+    },
+    "card3": {
+      "label": "المحور الاقتصادي الثالث",
+      "default": "تقديم حوافز نوعية لتمكين قطاع الأعمال ودعم ريادة المشاريع الوطنية.",
+      "type": "text",
+      "multiline": true
+    },
+    "card4": {
+      "label": "المحور الاقتصادي الرابع (إضافي)",
+      "default": "مواصلة ترسيخ مكانة الدولة كمركز مالي واستثماري إقليمي رائد.",
+      "type": "text",
+      "multiline": true
+    }
+  }
+}

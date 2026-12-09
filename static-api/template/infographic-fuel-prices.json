@@ -1,0 +1,43 @@
+{
+  "name": "infographic-fuel-prices",
+  "displayNameAr": "أسعار الوقود",
+  "displayName": "أسعار الوقود",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1080
+  },
+  "fields": {
+    "month": {
+      "type": "text",
+      "label": "الشهر (مثال: يوليو)",
+      "default": "",
+      "multiline": false
+    },
+    "price95": {
+      "type": "text",
+      "label": "سعر لتر الجازولين (سوبر 95)",
+      "default": "",
+      "multiline": false
+    },
+    "price91": {
+      "type": "text",
+      "label": "سعر لتر الجازولين (ممتاز 91)",
+      "default": "",
+      "multiline": false
+    },
+    "priceDiesel": {
+      "type": "text",
+      "label": "سعر لتر الديزل (سوبر)",
+      "default": "",
+      "multiline": false
+    },
+    "summary": {
+      "type": "textarea",
+      "label": "البيان / الخلاصة",
+      "default": "",
+      "multiline": true
+    }
+  }
+}

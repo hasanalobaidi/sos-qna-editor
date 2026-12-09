@@ -1,0 +1,9 @@
+/* v3.10.52 — Posts: the main headline box «العنوان الرئيسي» (#headlineInput) is twice as tall.
+   Before: rows="3" → 3 lines + 20px padding + 2px border (border-box).
+   Now:    twice that = 6 lines + 44px. min-height only, so the editor can still drag it taller.
+   Scoped to #headlineSection; that section is hidden for every Infographics template,
+   so Infographics are not affected. 188px = the measured result at 16px/24px line height; it is only the fallback for browsers without `lh`. */
+#headlineSection #headlineInput {
+  min-height: 188px;
+  min-height: calc(6lh + 44px);
+}

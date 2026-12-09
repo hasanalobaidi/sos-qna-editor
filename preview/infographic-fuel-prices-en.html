@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="infographic-fuel-prices-en"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-fuel-prices-en</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «Fuel Prices (English)» — Built on the approved English data-off plate
+   (Infographics/الثوابت/الشهري/أسعار الوقود/English/أسعار الوقود data off english.jpg).
+   Coordinates pixel-aligned with official QatarEnergy reference artwork. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+@font-face{font-family:din;src:url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf')}
+#infographicCanvas{position:relative;width:1080px;height:1080px;overflow:hidden;background:url('/sos-qna-editor/templates/infographic-fuel-prices-en/assets/background.png?v=1796804419956') center/100% 100% no-repeat}
+
+/* Header card banner */
+.fp-card-banner{position:absolute;left:174px;top:289px;width:732px;height:71px;background:linear-gradient(90deg, #1e5470 0%, #2f617c 50%, #1e5470 100%);box-shadow:4px 6px 15px rgba(0,0,0,0.4);border-left:2px solid #7eb2c8;border-right:2px solid #7eb2c8;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.fp-card-text{font-family:dinm,sans-serif;font-weight:700;color:#ffffff;text-align:center;justify-content:center;line-height:1;letter-spacing:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+/* Prices (LTR: Left=Super 95, Center=Premium 91, Right=Diesel) */
+.fp-price{font-family:dinm,sans-serif;font-weight:500;color:#d19928;direction:ltr;text-align:center;justify-content:center;line-height:1;display:flex;align-items:center}
+
+/* Bottom summary statement */
+.fp-summary{font-family:dinm,sans-serif;font-weight:500;color:#ffffff;text-align:center;justify-content:center;line-height:1.35;white-space:pre-line;display:flex;align-items:center}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+</head><body><main id="infographicCanvas">
+
+<div class="fp-card-banner">
+  <div class="layer label fp-card-text" data-field="monthEn" data-prefix="Announced the fuel prices for " data-size="36" style="left:0px;top:0px;width:732px;height:71px"></div>
+</div>
+
+<!-- Super 95 (Left nozzle) -->
+<div class="layer label fp-price" data-field="price95" data-size="54.6" style="left:112px;top:627px;width:142px;height:64px"></div>
+
+<!-- Premium 91 (Center nozzle) -->
+<div class="layer label fp-price" data-field="price91" data-size="54.6" style="left:469px;top:627px;width:142px;height:64px"></div>
+
+<!-- Diesel (Right nozzle) -->
+<div class="layer label fp-price" data-field="priceDiesel" data-size="54.6" style="left:825px;top:627px;width:142px;height:64px"></div>
+
+<!-- Lower statement / summary -->
+<div class="layer label fp-summary" data-field="summaryEn" data-size="26" style="left:140px;top:875px;width:800px;height:75px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js"></script>
+</body></html>

@@ -1,0 +1,129 @@
+{
+  "name": "infographic-currencies-daily-en",
+  "displayNameAr": "أسعار أهم العملات (إنجليزي)",
+  "displayName": "Exchange Rates (EN)",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/أسعار أهم العملات مقابل الريال القطري/english/اسعار العملات  - انجليزي.idml",
+  "fields": {
+    "date": {
+      "type": "auto-date",
+      "label": "Date",
+      "default": "",
+      "multiline": false
+    },
+    "sell_usd": {
+      "type": "text",
+      "label": "US Dollar — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_usd": {
+      "type": "text",
+      "label": "US Dollar — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_eur": {
+      "type": "text",
+      "label": "Euro — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_eur": {
+      "type": "text",
+      "label": "Euro — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_gbp": {
+      "type": "text",
+      "label": "Sterling Pound — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_gbp": {
+      "type": "text",
+      "label": "Sterling Pound — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_sar": {
+      "type": "text",
+      "label": "Saudi Riyal — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_sar": {
+      "type": "text",
+      "label": "Saudi Riyal — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_try": {
+      "type": "text",
+      "label": "Turkish Lira — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_try": {
+      "type": "text",
+      "label": "Turkish Lira — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_egp": {
+      "type": "text",
+      "label": "Egyptian Pound — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_egp": {
+      "type": "text",
+      "label": "Egyptian Pound — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_inr": {
+      "type": "text",
+      "label": "Indian Rupee — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_inr": {
+      "type": "text",
+      "label": "Indian Rupee — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_cny": {
+      "type": "text",
+      "label": "Chinese Yuan — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_cny": {
+      "type": "text",
+      "label": "Chinese Yuan — Buying",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_jpy": {
+      "type": "text",
+      "label": "Japanese Yen — Selling",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_jpy": {
+      "type": "text",
+      "label": "Japanese Yen — Buying",
+      "default": "0.00000",
+      "multiline": false
+    }
+  }
+}

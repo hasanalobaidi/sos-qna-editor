@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>استوديو ومحرر الفيديو — QNA Video Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/sos-qna-editor/public/video.css?v=20261114_v31434"><link rel="stylesheet" href="/sos-qna-editor/public/css/video-studio.css?v=20261111_v31411">
+</head>
+<body class="video-editor-modern">
+  <header class="studio-topbar">
+    <div class="studio-brand">
+      <span class="studio-brand-icon" aria-hidden="true">🎬</span>
+      <div>
+        <div class="studio-eyebrow">وكالة الأنباء القطرية • QNA MOTION &amp; VIDEO STUDIO</div>
+        <h1>محرر واستوديو الفيديو — QNA</h1>
+      </div>
+    </div>
+    <nav class="studio-nav">
+      <a class="studio-nav-link" href="/admin">⚙️ لوحة الإدارة</a>
+      <a class="studio-nav-link" href="/sos-qna-editor/">🖼️ محرر البوستات</a>
+      <a class="btn-video-archive-light" href="/video-archive">🎬 أرشيف الفيديو Desk</a>
+      <a class="btn-video-archive-light" href="/video-archive?page=languages">🌐 ارشيف فيديوهات اللغات</a>
+    </nav>
+  </header>
+
+  <p id="adminGateStatus" class="notice studio-gate-banner" role="status">جارٍ التحقق من صلاحية المشرف (Admin)…</p>
+
+  <div id="videoEditorNotice" class="notice studio-top-shell" hidden style="display:none">
+    <div class="studio-mode-switcher" role="tablist" aria-label="وضع محرر الفيديو">
+      <button type="button" id="modeTabWeatherClips" class="studio-mode-tab active">
+        <span class="studio-mode-icon">🌤️</span>
+        <span>
+          <strong>قوالب الطقس الجاهزة (12 مقطعاً: عربي · إنجليزي · وحدة اللغات)</strong>
+          <small>سير العمل الحالي والتوقيتات اليومية ومزامنة جسر الماك + الفرنسية والألمانية والإسبانية</small>
+        </span>
+      </button>
+      <button type="button" id="modeTabCustomStudio" class="studio-mode-tab">
+        <span class="studio-mode-icon">🆕</span>
+        <span>
+          <strong>مقطع / فيديو جديد من الصفر (General Video Studio)</strong>
+          <small>رفع خلفية MP4 وصوت + إضافة نصوص وأشكال بتأثيرات دخول وخروج (منفصل تماماً عن الطقس)</small>
+        </span>
+      </button>
+    </div>
+    <div class="studio-defaults-strip">
+      <span class="studio-pill studio-pill-qna">✅ الافتراضي النشط: محرر فيديو QNA (QNA Video Editor) مفعّل تلقائياً لجميع اللغات</span>
+      <span class="studio-pill studio-pill-ae">⏸️ جسر After Effects (Mac): خيار ثانوي متوقف افتراضياً</span>
+    </div>
+  </div>
+
+  <!-- WORKSPACE 1: READY-TO-USE WEATHER CLIPS TEMPLATES (EXISTING WORKFLOW 100% PRESERVED) -->
+  <div id="weatherClipsWorkspace">
+    <main id="videoEditorMain" class="editor" hidden style="display:none">
+      <section class="controls studio-controls-col">
+        <div class="studio-card">
+          <div class="studio-card-head">
+            <span class="studio-step-badge">01</span>
+            <div>
+              <h2>مصادر التصدير والمزامنة المشتركة (Cloud Default ↔ Local Bridge)</h2>
+              <p class="studio-card-sub">محرر فيديو QNA هو المسار الافتراضي النشط لجميع اللغات الـ 5، وجسر After Effects خيار ثانوي متوقف افتراضياً</p>
+            </div>
+          </div>
+          <div class="studio-toggles-stack">
+            <label class="studio-check-card studio-check-ae">
+              <input type="checkbox" id="qnaEditorEnabled" checked>
+              <span><strong>تشغيل محرر الفيديو الداخلي QNA Video Editor تلقائياً (المسار الأساسي لجميع اللغات)</strong> <em>(افتراضي: مفعّل ✅)</em></span>
+            </label>
+            <label class="studio-check-card">
+              <input type="checkbox" id="afterEffectsEnabled">
+              <span><strong>تشغيل تصدير مقاطع After Effects تلقائياً من جهاز الماك</strong> <em>(خيار ثانوي: متوقف افتراضياً ⏸️)</em></span>
+            </label>
+            <label class="studio-check-card">
+              <input type="checkbox" id="languagesAfterAeEnabled">
+              <span><strong>تشغيل مقاطع اللغات (فرنسي · ألماني · إسباني) تلقائياً واحداً تلو الآخر بعد انتهاء جسر After Effects</strong> <em>(خيار ثانوي عند تفعيل After Effects: متوقف افتراضياً ⏸️)</em></span>
+            </label>
+            <label class="studio-field" style="margin:2px 0 6px">
+              <span>مهلة الانتظار بعد انتهاء العربي والإنجليزي (After Effects) قبل بدء مقاطع اللغات بالتتابع (واحداً تلو الآخر)</span>
+              <select id="languagesAfterAeDelaySec">
+                <option value="120">⏱️ دقيقتان (2 دقائق بعد اكتمال After Effects)</option>
+                <option value="180" selected>⏱️ 3 دقائق (افتراضي موصى به لتخفيف الذاكرة RAM)</option>
+                <option value="240">⏱️ 4 دقائق بعد اكتمال After Effects</option>
+                <option value="300">⏱️ 5 دقائق بعد اكتمال After Effects</option>
+              </select>
+            </label>
+            <label class="studio-check-card">
+              <input type="checkbox" id="fallbackToQnaEditorIfMacOffline">
+              <span><strong>تشغيل محرر الفيديو تلقائياً كبديل احتياطي إذا كان جهاز الماك مغلقاً</strong> <em>(افتراضي: متوقف)</em></span>
+            </label>
+            <label class="studio-check-card">
+              <input type="checkbox" id="warnInfoBotIfMacOffline" checked>
+              <span>تنبيه عبر بوت النظام (@QNAeSYSbot) إذا كان جهاز الماك مغلقاً أو البطارية منخفضة أو تعذّر تصدير الفيديوهات <em>(يتوقف تلقائياً عند تعطيل After Effects)</em></span>
+            </label>
+          </div>
+          <label class="studio-field" style="margin-top:12px">
+            <span>وضع الحفظ والتنبيهات</span>
+            <select id="approval">
+              <option value="schedule">حسب الجدول (للتدريب اليوم وغداً، ومعتمد مع تنبيه من 1 نوفمبر)</option>
+              <option value="training">للتدريب (شارة صفراء) — بدون تنبيه للمستخدمين (تُرسل نسخة للمسؤول عبر @QNAeGRAPHICSbot)</option>
+              <option value="approved">معتمد (شارة خضراء) — تنبيه عند الحفظ + نسخة عبر @QNAeGRAPHICSbot</option>
+              <option value="global">حسب الوضع العام</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-card-head">
+            <span class="studio-step-badge">02</span>
+            <div>
+              <h2>قوالب الطقس (12 مقطعاً: 6 صباحي + 6 مسائي — العربي إنستا وستوري، واللغات إنستا و X فقط)</h2>
+              <p class="studio-card-sub">اختر الفترة والمقاس واللغة لمعاينة القالب أو تعديل توقيتاته (جسر After Effects المستقل يبقى دون تغيير)</p>
+            </div>
+          </div>
+          <div class="studio-grid-2">
+            <label class="studio-field">
+              <span>الفترة</span>
+              <select id="edition">
+                <option value="morning">🌅 حالة الطقس صباحي</option>
+                <option value="evening">🌙 حالة الطقس مسائي</option>
+              </select>
+            </label>
+            <label class="studio-field">
+              <span>المقاس واللغة (6 صيغ × فترتين = 12 مقطعاً)</span>
+              <select id="clipVariant">
+                <option value="insta-ar">📐 مقاس إنستا و X عربي (1080×1350)</option>
+                <option value="story-ar">📱 مقاس ستوري عربي فقط (1080×1920)</option>
+                <option value="insta-en">📐 مقاس إنستا و X إنجليزي (1080×1350)</option>
+                <option value="insta-fr">🇫🇷 مقاس إنستا و X فرنسي (1080×1350)</option>
+                <option value="insta-de">🇩🇪 مقاس إنستا و X ألماني (1080×1350)</option>
+                <option value="insta-es">🇪🇸 مقاس إنستا و X إسباني (1080×1350)</option>
+              </select>
+            </label>
+          </div>
+          <div id="qnaEditorClipsGrid" class="qna-video-clips-grid" aria-label="مقاطع الطقس الاثنا عشر"></div>
+          <label class="studio-check-card">
+            <input type="checkbox" id="enabled">
+            <span>تشغيل هذا المقطع في محرر الفيديو الداخلي <em>(افتراضي: متوقف لجميع المقاطع — فعّله فقط عند الرغبة بالتصدير من المحرر)</em></span>
+          </label>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-card-head">
+            <span class="studio-step-badge">03</span>
+            <div>
+              <h2>خلفية الفيديو MP4 والصوت لقالب الطقس</h2>
+              <p class="studio-card-sub">مجهزة بخلفيات After Effects النظيفة (بدون نصوص مدمجة) وبدون صوت افتراضياً</p>
+            </div>
+          </div>
+          <div class="studio-grid-2">
+            <label class="studio-field">
+              <span>ملف خلفية MP4</span>
+              <input id="background" type="file" accept="video/mp4">
+            </label>
+            <div class="studio-field studio-field-actions">
+              <label class="studio-check-inline"><input type="checkbox" id="testBackground"> <span>خلفية تجريبية تتضمن النص الأصلي</span></label>
+              <button id="upload" type="button" class="btn-secondary-studio">⬆️ رفع الخلفية</button>
+            </div>
+          </div>
+          <div class="row studio-grid-2" style="margin-top:10px">
+            <label class="studio-field"><span>المدة (ثوانٍ)</span><input id="duration" type="number" min="1" max="30" step="0.04"></label>
+            <label class="studio-field"><span>بداية قص الخلفية (ثوانٍ)</span><input id="trim" type="number" min="0" max="600" step="0.04"></label>
+          </div>
+          <hr class="studio-divider">
+          <div class="row studio-grid-2">
+            <label class="studio-field">
+              <span>حالة الصوت (بدون صوت افتراضياً)</span>
+              <select id="soundEnabled">
+                <option value="off">🔇 بدون صوت / كتم (افتراضي)</option>
+                <option value="on">🔊 تشغيل الصوت</option>
+              </select>
+            </label>
+            <label class="studio-field"><span>مستوى الصوت (0–1)</span><input id="volume" type="number" min="0" max="1" step="0.1"></label>
+          </div>
+          <label class="studio-field"><span>ملف صوت (MP3 / WAV / M4A)</span><input id="soundFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.mp4"></label>
+          <div class="row" style="margin-top:8px">
+            <button id="uploadSound" type="button" class="btn-secondary-studio">🎵 رفع ملف الصوت</button>
+            <button id="clearSound" type="button" class="btn-ghost-studio">🔇 إيقاف وحذف ملف الصوت</button>
+          </div>
+          <p id="soundInfo" class="studio-muted-note">الحالة الحالية: بدون صوت (كتم افتراضي)</p>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-card-head">
+            <span class="studio-step-badge">04</span>
+            <div>
+              <h2>النصوص، المواضع، وتأثيرات حركة الطقس</h2>
+              <p class="studio-card-sub">التحكم الدقيق بموضع وتوقيت وتأثير كل طبقة في القالب</p>
+            </div>
+          </div>
+          <div class="studio-grid-2">
+            <label class="studio-field"><span>العنصر / الطبقة</span><select id="layer"></select></label>
+            <label class="studio-field"><span>نص العنوان الرئيسي</span><input id="heading" type="text"></label>
+          </div>
+          <div id="layerControls" class="row studio-layer-metrics"></div>
+          <div class="studio-grid-2" style="margin-top:10px">
+            <label class="studio-field">
+              <span>تأثير الحركة</span>
+              <select id="effect">
+                <option value="reveal">كشف من الأسفل</option>
+                <option value="blur">وضوح تدريجي من التمويه</option>
+                <option value="fade">ظهور تدريجي</option>
+                <option value="none">بدون تأثير</option>
+              </select>
+            </label>
+            <label class="studio-field"><span>لون النص</span><input id="color" type="color"></label>
+          </div>
+          <button id="save" type="button" class="btn-primary-studio" style="width:100%;margin-top:12px">💾 حفظ القالب والإعدادات ومزامنتها</button>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-card-head">
+            <span class="studio-step-badge">05</span>
+            <div>
+              <h2>جلب بيانات الأرصاد، وضع الاعتماد، والتنفيذ</h2>
+              <p class="studio-card-sub">الحد الأقصى للملف النهائي: 25 MB — يُحفظ مباشرة في أرشيف الفيديو (العربي والإنجليزي في الصفحة الرئيسية، والفرنسي والألماني والإسباني في «ارشيف فيديوهات اللغات»)</p>
+            </div>
+          </div>
+          <fieldset class="studio-export-approval-fieldset">
+            <legend>وضع الاعتماد عند التصدير (اختر قبل التنفيذ)</legend>
+            <div class="studio-export-radio-grid">
+              <div class="studio-export-radio-option is-training-opt">
+                <input type="radio" id="exportApprovalTraining" name="exportApprovalMode" value="training">
+                <label for="exportApprovalTraining">
+                  <strong>⚠️ غير معتمد / للتدريب (شارة صفراء)</strong>
+                  <small>يُحفظ بشارة صفراء بدون إرسال تنبيه للمحررين (ويمكن للمشرف اعتماده لاحقاً من الأرشيف)</small>
+                </label>
+              </div>
+              <div class="studio-export-radio-option is-approved-opt">
+                <input type="radio" id="exportApprovalApproved" name="exportApprovalMode" value="approved" checked>
+                <label for="exportApprovalApproved">
+                  <strong>✅ معتمد (شارة خضراء)</strong>
+                  <small>الوضع الافتراضي لجميع اللغات — يُحفظ بشارة خضراء معتمدة للنشر مع إرسال التنبيه المعتاد</small>
+                </label>
+              </div>
+            </div>
+            <div><span id="exportApprovalCurrentPill" class="video-export-mode-pill is-approved">✅ معتمد — شارة خضراء (مع تنبيه)</span></div>
+          </fieldset>
+          <div class="studio-grid-2" style="margin-top:12px">
+            <label class="studio-field"><span>تاريخ تقرير الأرصاد</span><input id="reportDate" type="date"></label>
+            <div class="studio-field studio-field-actions">
+              <button id="fetch" type="button" class="btn-secondary-studio">🌤️ جلب البيانات الصحيحة للمعاينة</button>
+              <button id="run" type="button" class="btn-primary-studio">⚡ تنفيذ وحفظ MP4 (✅ معتمد — شارة خضراء)</button>
+            </div>
+          </div>
+          <p id="status" role="status" class="studio-status-line"></p>
+          <pre id="source" class="studio-code-box"></pre>
+          <details class="studio-details"><summary>حالة المهام الآلية وموارد الخادم</summary><pre id="jobs" class="studio-code-box"></pre></details>
+        </div>
+      </section>
+
+      <section class="studio-preview-panel">
+        <div class="studio-preview-card">
+          <div class="studio-preview-header">
+            <strong>👁️ المعاينة الحية لقالب الطقس</strong>
+            <span class="studio-badge-subtle">تزامن لحظي مع التوقيت</span>
+          </div>
+          <div id="previewWrap">
+            <div id="videoStage">
+              <video id="backgroundVideo" muted playsinline loop></video>
+              <audio id="previewAudio" loop preload="auto"></audio>
+              <div id="overlay"></div>
+            </div>
+          </div>
+          <div class="row studio-transport-bar">
+            <button id="play" type="button" class="btn-primary-studio">▶ تشغيل المعاينة</button>
+            <input type="range" id="scrub" min="0" max="13" step="0.04" value="0">
+            <output id="time" class="studio-time-readout">0.00</output>
+          </div>
+          <p class="studio-muted-note">المعاينة تعرض مواضع وتأثيرات البيانات المجلوبة. لا تُستخدم أرقام افتراضية.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- WORKSPACE 2: NEW CLIP / GENERAL VIDEO STUDIO (SEPARATE FROM WEATHER CLIPS WORKFLOW) -->
+  <div id="customVideoStudioWorkspace" class="studio-workspace studio-nle-workspace" hidden>
+    <!-- 1. TOP COMPACT PROJECT & FORMAT BAR (FULL PAGE WIDTH) -->
+    <section class="studio-card studio-nle-project-bar" aria-label="إعدادات المشروع والمقاس">
+      <div class="studio-nle-project-head">
+        <div class="studio-card-head" style="margin-bottom:0">
+          <span class="studio-step-badge">🆕</span>
+          <div>
+            <h2>استوديو المونتاج الاحترافي متعدد المسارات (QNA Multi-Track Video Studio)</h2>
+            <p class="studio-card-sub">مساحة عمل مستقلة عن قوالب الطقس — توليد مقاطع بـ Omni 1.2، مكتبة مقاطع محفوظة، وتايم لاين بعرض الصفحة الكامل</p>
+          </div>
+        </div>
+        <div class="studio-field-actions">
+          <button type="button" id="customNewProjectBtn" class="btn-secondary-studio">➕ مشروع جديد</button>
+          <button type="button" id="customSaveProjectBtn" class="btn-primary-studio">💾 حفظ المشروع</button>
+          <button type="button" id="customDeleteProjectBtn" class="btn-ghost-studio">🗑️ حذف</button>
+        </div>
+      </div>
+      <div class="studio-nle-project-fields">
+        <label class="studio-field">
+          <span>المشروع المحفوظ</span>
+          <select id="customProjectSelect"></select>
+        </label>
+        <label class="studio-field">
+          <span>عنوان الفيديو (لأرشيف الفيديو)</span>
+          <input type="text" id="customProjectTitle" placeholder="عنوان الفيديو الجديد…">
+        </label>
+        <label class="studio-field">
+          <span>مقاس الفيديو (Resolution)</span>
+          <select id="customProjectResolution">
+            <option value="1080x1350">📐 بوست إنستا و X عمودي (1080×1350)</option>
+            <option value="1080x1920">📱 ستوري / ريلز كامل (1080×1920)</option>
+            <option value="1080x1080">⏹️ مربع (1080×1080)</option>
+            <option value="1920x1080">🖥️ عرضي شاشة كاملة HD (1920×1080)</option>
+          </select>
+        </label>
+        <label class="studio-field"><span>المدة الكلية (ث)</span><input type="number" id="customProjectDuration" min="2" max="60" step="0.1" value="12.36"></label>
+        <label class="studio-field">
+          <span>الإطارات</span>
+          <select id="customProjectFps">
+            <option value="25" selected>25 FPS</option>
+            <option value="30">30 FPS</option>
+          </select>
+        </label>
+        <label class="studio-field"><span>قص البداية (ث)</span><input type="number" id="customProjectSs" min="0" max="120" step="0.1" value="0"></label>
+        <label class="studio-field">
+          <span>ملء الكانفس</span>
+          <select id="customProjectFit">
+            <option value="cover" selected>ملء (Cover)</option>
+            <option value="contain">احتواء (Contain)</option>
+          </select>
+        </label>
+        <label class="studio-field"><span>لون الأرضية</span><input type="color" id="customProjectBgColor" value="#8A1538"></label>
+        <label class="studio-field">
+          <span>وضع الاعتماد عند التصدير</span>
+          <select id="customProjectApproval">
+            <option value="training">🟡 للتدريب — بدون إشعار</option>
+            <option value="approved">✅ معتمد — مع إشعار فوري</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. MIDDLE NLE WORKSPACE: TABBED TOOLS DOCK + STICKY INTERACTIVE PREVIEW MONITOR -->
+    <div class="editor studio-editor-grid studio-nle-main-grid">
+      <section class="controls studio-controls-col studio-nle-dock-col">
+        <div class="studio-nle-dock-tabs" role="tablist" aria-label="أقسام أدوات المونتاج">
+          <button type="button" class="studio-dock-tab active" data-studio-dock-tab="ai">🤖 الذكاء الاصطناعي والمكتبة (Omni 1.2)</button>
+          <button type="button" class="studio-dock-tab" data-studio-dock-tab="layers">✏️ النصوص والأشكال والخلفية</button>
+          <button type="button" class="studio-dock-tab" data-studio-dock-tab="media">🎞️ مسارات الفيديو والصوت</button>
+          <button type="button" class="studio-dock-tab" data-studio-dock-tab="all">📋 عرض الكل</button>
+        </div>
+
+        <div class="studio-dock-pane" data-studio-dock-pane="ai">
+          <div class="studio-card studio-card-vertex">
+            <div class="studio-card-head">
+              <span class="studio-step-badge">🤖</span>
+              <div style="flex:1">
+                <div class="vertex-head-row">
+                  <h2>توليد مقاطع الفيديو بالذكاء الاصطناعي (Google Vertex AI · Omni 1.2)</h2>
+                  <span id="vertexAuthBadge" class="vertex-auth-badge" dir="ltr">Checking Vertex AI…</span>
+                </div>
+                <p class="studio-card-sub">متصل وموحّد مع بوت تيليجرام <bdi dir="ltr">@QNAeSYSbot</bdi> وNano Banana وتطبيق <bdi dir="ltr">VertexAgents</bdi> (<bdi dir="ltr">h.hussein@qna.org.qa · qna-gen-ai-media</bdi>)</p>
+              </div>
+            </div>
+            <div class="studio-field-actions" style="margin-bottom:10px">
+              <button type="button" id="vertexLoginBtn" class="btn-secondary-studio">🔑 تجديد دخول Google Vertex (المتصفح + تيليجرام)</button>
+              <button type="button" id="vertexTelegramRenewBtn" class="btn-secondary-studio">📲 تجديد عبر رابط الهاتف / @QNAeSYSbot</button>
+              <button type="button" id="vertexCheckAuthBtn" class="btn-ghost-studio">🔄 فحص ومزامنة جميع الأنظمة</button>
+            </div>
+            <div id="vertexPhoneRenewBox" class="vertex-phone-renew-box" hidden>
+              <div class="vertex-phone-renew-steps">
+                <strong>📲 التجديد الموحّد (يعمل للمستقرة + التجريبية + محرر الفيديو + VertexAgents معاً):</strong>
+                <span>١) اضغط «🌐 فتح Google» واختر <bdi dir="ltr">h.hussein@qna.org.qa</bdi> ثم Allow. ٢) انسخ رابط <bdi dir="ltr">http://localhost:8085/?...</bdi> من شريط العنوان والصقه هنا أو أرسله في تيليجرام لبوت <bdi dir="ltr">@QNAeSYSbot</bdi>.</span>
+              </div>
+              <div class="vertex-phone-renew-row">
+                <a id="vertexOpenGoogleUrlLink" href="#" target="_blank" rel="noopener" class="btn-secondary-studio">🌐 فتح Google للموافقة</a>
+                <input type="text" id="vertexPhoneRedirectInput" dir="ltr" placeholder="http://localhost:8085/?state=...&code=...">
+                <button type="button" id="vertexPhoneCompleteBtn" class="btn-primary-studio">✅ تفعيل ومزامنة الكل</button>
+              </div>
+            </div>
+            <div class="studio-grid-2">
+              <label class="studio-field">
+                <span>النموذج (Vertex AI Model — تم التحديث إلى Omni 1.2)</span>
+                <select id="vertexModelSelect">
+                  <option value="gemini-omni-1.2-flash" selected>Gemini Omni 1.2 Flash — فيديو + صوت متزامن (الأحدث والافتراضي)</option>
+                  <option value="gemini-omni-1.1-flash-preview">Gemini Omni 1.1 Flash — فيديو + صوت متزامن</option>
+                  <option value="veo-3.1-generate-001">Veo 3.1 Cinematic — جودة سينمائية عالية</option>
+                  <option value="veo-3.1-fast-generate-001">Veo 3.1 Fast — توليد سريع للمعاينة</option>
+                </select>
+              </label>
+              <label class="studio-field">
+                <span>اسم مختصر للمقطع في المكتبة (اختياري)</span>
+                <input type="text" id="vertexTitleInput" placeholder="مثال: أبراج الدوحة عند الغروب…">
+              </label>
+            </div>
+            <label class="studio-field" style="margin-top:8px">
+              <span>وصف مشهد الفيديو المطلوب توليده (Prompt بالعربية أو الإنجليزية)</span>
+              <textarea id="vertexPromptInput" rows="2" placeholder="مثال: لقطة جوية سينمائية لأبراج الدوحة وكورنيش قطر عند الغروب مع إضاءة دافئة وحركة كاميرا انسيابية هادئة بدون نصوص…"></textarea>
+            </label>
+            <div class="studio-grid-4" style="margin-top:8px">
+              <label class="studio-field">
+                <span>أبعاد التوليد</span>
+                <select id="vertexAspectRatio">
+                  <option value="9:16" selected>عمودي (9:16)</option>
+                  <option value="16:9">عرضي (16:9)</option>
+                </select>
+              </label>
+              <label class="studio-field">
+                <span>الدقة</span>
+                <select id="vertexResolution">
+                  <option value="720p" selected>720p HD</option>
+                  <option value="1080p">1080p Full HD</option>
+                </select>
+              </label>
+              <label class="studio-field">
+                <span>مدة المقطع المولّد</span>
+                <select id="vertexDuration">
+                  <option value="4">4 ثوانٍ</option>
+                  <option value="6">6 ثوانٍ</option>
+                  <option value="8" selected>8 ثوانٍ</option>
+                  <option value="10">10 ثوانٍ (Omni)</option>
+                </select>
+              </label>
+              <label class="studio-check-card" style="margin-top:18px">
+                <input type="checkbox" id="vertexGenerateAudio" checked>
+                <span>🔊 توليد صوت متزامن</span>
+              </label>
+            </div>
+            <div class="studio-field-actions" style="margin-top:10px">
+              <button type="button" id="vertexGenerateBtn" class="btn-primary-studio">✨ توليد المقطع بالذكاء الاصطناعي وحفظه في المكتبة</button>
+            </div>
+            <p id="vertexStatusText" class="studio-muted-note" role="status"></p>
+          </div>
+
+          <div class="studio-card" style="margin-top:14px">
+            <div class="studio-card-head">
+              <span class="studio-step-badge">📚</span>
+              <div style="flex:1">
+                <div class="vertex-head-row">
+                  <h2>مكتبة المقاطع المولّدة والمحفوظة (Generated Clips Library)</h2>
+                  <div class="studio-field-actions">
+                    <button type="button" id="importVertexAgentsClipsBtn" class="btn-secondary-studio">📥 استيراد مقاطع VertexAgents</button>
+                    <button type="button" id="refreshClipLibraryBtn" class="btn-ghost-studio">🔄 تحديث</button>
+                  </div>
+                </div>
+                <p class="studio-card-sub">اضغط «➕ إضافة للتايم لاين» لإدراج أي مقطع في التايم لاين بالأسفل واستخدام عدة مقاطع في نفس الفيديو</p>
+              </div>
+            </div>
+            <div id="customClipLibraryGrid" class="clip-library-grid" aria-label="مكتبة المقاطع المحفوظة"></div>
+          </div>
+        </div>
+
+        <div class="studio-dock-pane" data-studio-dock-pane="media" hidden>
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-step-badge">🎞️</span>
+              <div>
+                <h2>مسارات الفيديو والصوت المتعددة (Multi-Clip & Multi-Sound Tracks)</h2>
+                <p class="studio-card-sub">رتّب عدة مقاطع فيديو MP4 وعدة ملفات صوتية مع تحديد وقت البداية والنهاية لكل مقطع ولكل صوت</p>
+              </div>
+            </div>
+            <div class="studio-grid-2">
+              <label class="studio-field">
+                <span>رفع ملف فيديو جديد (MP4) للمكتبة والتايم لاين</span>
+                <input type="file" id="customBgUpload" accept="video/mp4">
+              </label>
+              <div class="studio-field studio-field-actions">
+                <button type="button" id="customBgUploadBtn" class="btn-secondary-studio">⬆️ رفع MP4 وإضافته</button>
+                <button type="button" id="customAddClipTrackBtn" class="btn-primary-studio">➕ إضافة مسار مقطع فيديو</button>
+                <button type="button" id="customBgSolidBtn" class="btn-ghost-studio" title="استخدام لون الأرضية فقط بدون فيديو">🎨 لون ثابت</button>
+                <button type="button" id="customBgDefaultBtn" class="btn-ghost-studio" title="العودة للخلفية المتحركة الافتراضية">🎞️ افتراضي</button>
+              </div>
+            </div>
+            <p id="customBgFileInfo" class="studio-muted-note">الخلفية الحالية: خلفية قنا النظيفة الافتراضية</p>
+            <div id="customClipsTrackList" class="custom-tracks-editor-list" aria-label="مسارات مقاطع الفيديو"></div>
+
+            <hr class="studio-divider">
+            <div class="studio-grid-2">
+              <label class="studio-field">
+                <span>رفع ملف صوتي (MP3 / WAV / M4A) وإضافته كطبقة صوتية</span>
+                <input type="file" id="customSoundUpload" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.mp4">
+              </label>
+              <div class="studio-field studio-field-actions">
+                <button type="button" id="customSoundUploadBtn" class="btn-secondary-studio">🎵 رفع وإضافة طبقة صوت</button>
+                <button type="button" id="customSoundClearBtn" class="btn-ghost-studio">🔇 مسح كل الأصوات</button>
+              </div>
+            </div>
+            <div class="studio-grid-2" style="margin-top:8px">
+              <label class="studio-check-card">
+                <input type="checkbox" id="customProjectSoundEnabled">
+                <span><strong>تفعيل مزج الصوت في الفيديو المصدّر</strong></span>
+              </label>
+              <label class="studio-field">
+                <span>مستوى الصوت العام: <strong id="customProjectSoundVolumeVal">80%</strong></span>
+                <input type="range" id="customProjectSoundVolume" min="0" max="100" step="5" value="80">
+              </label>
+            </div>
+            <p id="customSoundFileInfo" class="studio-muted-note">بدون ملف صوت خارجي</p>
+            <div id="customSoundsTrackList" class="custom-tracks-editor-list" aria-label="مسارات الصوت"></div>
+          </div>
+        </div>
+
+        <div class="studio-dock-pane" data-studio-dock-pane="layers" hidden>
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-step-badge">✏️</span>
+              <div>
+                <h2>إضافة النصوص والأشكال والهوية البصرية (طبقات متعددة)</h2>
+                <p class="studio-card-sub">أضف عدداً غير محدود من صناديق النصوص والأشكال أو شعار وفوتر قنا المعتمد (نوفمبر 2026)، واسحب أي عنصر بالماوس</p>
+              </div>
+            </div>
+            <div class="custom-toolbox-grid">
+              <button type="button" id="customAddTextBtn" class="custom-tool-btn">🔤 + نص جديد</button>
+              <button type="button" id="customAddBoxedTextBtn" class="custom-tool-btn">🏷️ + نص مع خلفية ملونة</button>
+              <button type="button" id="customAddPillBtn" class="custom-tool-btn">💊 + كبسولة / شريط</button>
+              <button type="button" id="customAddRectBtn" class="custom-tool-btn">▭ + مستطيل / بطاقة</button>
+              <button type="button" id="customAddCircleBtn" class="custom-tool-btn">⚪ + دائرة / شارة</button>
+              <button type="button" id="customAddLineBtn" class="custom-tool-btn">➖ + خط فاصل</button>
+              <button type="button" id="customAddLogoBtn" class="custom-tool-btn">🏛️ + شعار قنا</button>
+              <button type="button" id="customAddFooterBtn" class="custom-tool-btn">📌 + فوتر قنا نوفمبر 2026</button>
+            </div>
+            <div id="customLayersList" class="custom-layers-list" aria-label="قائمة طبقات الفيديو"></div>
+          </div>
+
+          <div class="studio-card" id="customLayerInspectorBody" style="margin-top:14px">
+            <div class="studio-card-head">
+              <span class="studio-step-badge">🎨</span>
+              <div>
+                <h2>خصائص العنصر المحدد وخلفية صندوق النص وتأثيرات الدخول والخروج</h2>
+                <p class="studio-card-sub">تحكم بالنص، الخط، لون وشفافية خلفية صندوق النص، وتوقيت وحركة الدخول والخروج</p>
+              </div>
+            </div>
+            <div class="studio-grid-2">
+              <label class="studio-field"><span>اسم الطبقة</span><input type="text" id="customLayerLabel"></label>
+              <label class="studio-field">
+                <span>نسخة الشعار / الفوتر (عند اختيار شعار أو فوتر قنا)</span>
+                <select id="customLayerLogoVariant">
+                  <option value="white">أبيض (للخلفيات الداكنة / العنابية)</option>
+                  <option value="anabi">عنابي #8A1538 (للخلفيات الفاتحة)</option>
+                </select>
+              </label>
+            </div>
+            <label class="studio-field" style="margin-top:8px">
+              <span>النص المعروض داخل العنصر</span>
+              <input type="text" id="customLayerText" placeholder="اكتب النص هنا…">
+            </label>
+            <div class="studio-grid-4" style="margin-top:8px">
+              <label class="studio-field"><span>أفقي X</span><input type="number" id="customLayerX" step="2"></label>
+              <label class="studio-field"><span>رأسي Y</span><input type="number" id="customLayerY" step="2"></label>
+              <label class="studio-field"><span>العرض W</span><input type="number" id="customLayerW" min="20" max="2400" step="4"></label>
+              <label class="studio-field"><span>الارتفاع H</span><input type="number" id="customLayerH" min="4" max="2400" step="4"></label>
+            </div>
+            <div class="studio-grid-4" style="margin-top:8px">
+              <label class="studio-field"><span>حجم الخط</span><input type="number" id="customLayerFontSize" min="14" max="180"></label>
+              <label class="studio-field">
+                <span>وزن الخط</span>
+                <select id="customLayerFontWeight">
+                  <option value="400">عادي (400)</option>
+                  <option value="500">متوسط (500)</option>
+                  <option value="700" selected>عريض Bold (700)</option>
+                  <option value="800">ثقيل Heavy (800)</option>
+                </select>
+              </label>
+              <label class="studio-field">
+                <span>محاذاة النص</span>
+                <select id="customLayerAlign">
+                  <option value="right">يمين</option>
+                  <option value="center" selected>وسط</option>
+                  <option value="left">يسار</option>
+                </select>
+              </label>
+              <label class="studio-field">
+                <span>اتجاه النص</span>
+                <select id="customLayerDirection">
+                  <option value="rtl" selected>عربي (RTL)</option>
+                  <option value="ltr">إنجليزي / أرقام (LTR)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="text-bg-inspector-panel" style="margin-top:10px">
+              <div class="text-bg-inspector-head">
+                <label class="studio-check-card">
+                  <input type="checkbox" id="customLayerTextBgEnabled">
+                  <span><strong>🎨 تفعيل خلفية لصندوق النص (Text Box Background)</strong></span>
+                </label>
+                <span class="studio-badge-subtle">اللون + الشفافية + الهوامش</span>
+              </div>
+              <div class="studio-grid-3" style="margin-top:8px">
+                <div class="studio-field">
+                  <span>لون النص</span>
+                  <div class="studio-color-row">
+                    <input type="color" id="customLayerColor" value="#FFFFFF">
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerColor" data-custom-swatch-color="#FFFFFF" style="background:#FFFFFF" title="أبيض"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerColor" data-custom-swatch-color="#8A1538" style="background:#8A1538" title="عنابي قنا"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerColor" data-custom-swatch-color="#F4D06F" style="background:#F4D06F" title="ذهبي"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerColor" data-custom-swatch-color="#1D1D1B" style="background:#1D1D1B" title="داكن"></button>
+                  </div>
+                </div>
+                <div class="studio-field">
+                  <span>لون خلفية صندوق النص / الشكل</span>
+                  <div class="studio-color-row">
+                    <input type="color" id="customLayerBgColor" value="#8A1538">
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerBgColor" data-custom-swatch-color="#8A1538" style="background:#8A1538" title="عنابي قنا #8A1538"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerBgColor" data-custom-swatch-color="#0F172A" style="background:#0F172A" title="كحلي إخباري داكن"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerBgColor" data-custom-swatch-color="#000000" style="background:#000000" title="أسود"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerBgColor" data-custom-swatch-color="#FFFFFF" style="background:#FFFFFF" title="أبيض"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerBgColor" data-custom-swatch-color="#F4D06F" style="background:#F4D06F" title="ذهبي"></button>
+                    <button type="button" class="swatch-dot" data-custom-swatch-target="customLayerBgColor" data-custom-swatch-color="#065F46" style="background:#065F46" title="أخضر زمردي"></button>
+                  </div>
+                </div>
+                <div class="studio-field">
+                  <span>شفافية الخلفية: <strong id="customLayerBgOpacityVal">85%</strong></span>
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <input type="range" id="customLayerBgOpacityRange" min="0" max="100" step="5" value="85" style="flex:1">
+                    <input type="number" id="customLayerBgOpacity" min="0" max="100" step="5" value="85" style="width:68px">
+                  </div>
+                </div>
+              </div>
+              <div class="studio-grid-4" style="margin-top:8px">
+                <label class="studio-field"><span>هامش النص الأفقي (px)</span><input type="number" id="customLayerPadX" min="0" max="160" step="2" value="24"></label>
+                <label class="studio-field"><span>هامش النص العمودي (px)</span><input type="number" id="customLayerPadY" min="0" max="120" step="2" value="14"></label>
+                <label class="studio-field"><span>استدارة الحواف (px)</span><input type="number" id="customLayerBorderRadius" min="0" max="999" step="2" value="16"></label>
+                <label class="studio-field"><span>ضبابية الزجاج (Blur)</span><input type="number" id="customLayerBlur" min="0" max="30" step="1" value="0"></label>
+              </div>
+              <div class="studio-grid-2" style="margin-top:8px">
+                <label class="studio-field"><span>سمك إطار الصندوق (px)</span><input type="number" id="customLayerBorderWidth" min="0" max="24" step="1" value="0"></label>
+                <label class="studio-field"><span>لون الإطار</span><input type="color" id="customLayerBorderColor" value="#FFFFFF"></label>
+              </div>
+            </div>
+
+            <hr class="studio-divider">
+            <div class="studio-grid-3">
+              <label class="studio-field">
+                <span>✨ خيار الدخول (In Edit / Effect)</span>
+                <select id="customLayerInEffect">
+                  <option value="none">✂️ قطع مباشر (Cut — دخول فوري)</option>
+                  <option value="ae-title-mask">قناع إضاءة After Effects (Light Mask)</option>
+                  <option value="slide-up-clip">صعود تدريجي مع قناع (Slide Up)</option>
+                  <option value="slide-down-clip">هبوط تدريجي مع قناع (Slide Down)</option>
+                  <option value="slide-right">انزلاق من اليمين</option>
+                  <option value="slide-left">انزلاق من اليسار</option>
+                  <option value="scale-pop">تكبير مرن (Pop Scale)</option>
+                  <option value="blur">وضوح من التمويه (Blur In)</option>
+                  <option value="fade">ظهور ناعم (Fade In)</option>
+                </select>
+              </label>
+              <label class="studio-field"><span>بداية الظهور In (ثانية)</span><input type="number" id="customLayerStart" min="0" max="60" step="0.05" value="0"></label>
+              <label class="studio-field"><span>مدة حركة الدخول (ث)</span><input type="number" id="customLayerInDuration" min="0.05" max="5" step="0.05" value="0.6"></label>
+            </div>
+            <div class="studio-grid-4" style="margin-top:8px">
+              <label class="studio-field">
+                <span>🚪 خيار الخروج (Out Edit / Effect)</span>
+                <select id="customLayerOutEffect">
+                  <option value="none">✂️ قطع مباشر (Cut — خروج فوري عند وقت النهاية)</option>
+                  <option value="fade-out">تلاشي ناعم (Fade Out)</option>
+                  <option value="slide-down-out">هبوط للأسفل مع إخفاء</option>
+                  <option value="slide-up-out">صعود للأعلى مع إخفاء</option>
+                  <option value="slide-right-out">خروج لليمين</option>
+                  <option value="slide-left-out">خروج لليسار</option>
+                  <option value="scale-out">تصغير وإخفاء (Scale Out)</option>
+                  <option value="blur-out">تمويه وتلاشي (Blur Out)</option>
+                </select>
+              </label>
+              <label class="studio-field"><span>نهاية الظهور Out (ثانية)</span><input type="number" id="customLayerEnd" min="0.2" max="60" step="0.05" value="12"></label>
+              <label class="studio-field"><span>مدة حركة الخروج (ث)</span><input type="number" id="customLayerOutDuration" min="0.05" max="5" step="0.05" value="0.5"></label>
+              <label class="studio-field"><span>شفافية العنصر الكلية (%)</span><input type="number" id="customLayerOpacity" min="5" max="100" step="5" value="100"></label>
+            </div>
+            <div class="studio-field-actions" style="margin-top:10px">
+              <button type="button" id="inspectorSetInBtn" class="btn-secondary-studio">⏮️ [ قص بداية الطبقة عند المؤشر (In)</button>
+              <button type="button" id="inspectorSplitLayerBtn" class="btn-primary-studio">✂️ تقسيم / قص الطبقة عند المؤشر (Cut / Split)</button>
+              <button type="button" id="inspectorSetOutBtn" class="btn-secondary-studio">⏭️ ] قص نهاية الطبقة عند المؤشر (Out)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-preview-panel studio-nle-preview-col">
+        <div class="studio-preview-card">
+          <div class="studio-preview-header">
+            <strong>🎬 شاشة المعاينة والتحريك المباشر (اسحب أي عنصر بالماوس)</strong>
+            <span class="studio-badge-subtle">معاينة حية 1:1</span>
+          </div>
+          <div id="customStudioStage" class="custom-studio-stage-wrap">
+            <div id="customStudioCanvas" class="custom-studio-canvas">
+              <video id="customStudioBgVideo" muted playsinline loop></video>
+              <audio id="customStudioAudio" loop preload="auto"></audio>
+              <div id="customStudioOverlayStage" class="custom-studio-overlay"></div>
+            </div>
+          </div>
+          <div class="row studio-transport-bar">
+            <button type="button" id="customPlayToggleBtn" class="btn-primary-studio">▶ تشغيل المعاينة</button>
+            <input type="range" id="customTimelineRange" min="0" max="12.36" step="0.04" value="1.5">
+            <output id="customTimelineLabel" class="studio-time-readout">1.50s / 12.36s</output>
+          </div>
+          <button type="button" id="customExportBtn" class="btn-export-hero">⚡ تصدير الفيديو الجديد MP4 إلى أرشيف الفيديو</button>
+          <p id="customStudioStatusText" role="status" class="studio-status-line"></p>
+          <div id="customExportResultBox" class="custom-export-result-box" hidden></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. BOTTOM FULL-PAGE-WIDTH MULTI-TRACK NLE TIMELINE -->
+    <section id="customTimelineFullWidthCard" class="studio-card studio-nle-timeline-fullwidth" aria-label="التايم لاين متعدد المسارات بعرض الصفحة">
+      <div class="nle-fullwidth-toolbar">
+        <div class="nle-fullwidth-title-group">
+          <span class="studio-step-badge">⏱️</span>
+          <div>
+            <h2>التايم لاين متعدد المسارات بعرض الصفحة الكامل (Full-Width Multi-Track Timeline)</h2>
+            <p class="studio-card-sub">حدد أي طبقة (فيديو، نص، أو صوت) لقص البداية In، قص النهاية Out، أو تقسيم الطبقة Cut/Split عند المؤشر الأحمر</p>
+          </div>
+        </div>
+        <div class="nle-fullwidth-quick-actions">
+          <button type="button" id="timelineQuickAddClipBtn" class="btn-secondary-studio">🎬 + مسار فيديو</button>
+          <button type="button" id="timelineQuickAddBoxedTextBtn" class="btn-secondary-studio">🏷️ + نص مع خلفية</button>
+          <button type="button" id="timelineQuickAddTextBtn" class="btn-secondary-studio">🔤 + نص جديد</button>
+          <button type="button" id="timelineQuickOpenAudioBtn" class="btn-ghost-studio">🎵 مسارات الصوت</button>
+        </div>
+      </div>
+
+      <!-- NLE PER-LAYER IN / OUT / CUT EDIT BAR -->
+      <div class="nle-cut-edit-bar" aria-label="أدوات القص وتحديد نقطة الدخول والخروج للطبقة المحددة">
+        <div class="nle-cut-active-target">
+          <span class="nle-cut-target-label">🎯 الطبقة المحددة:</span>
+          <strong id="nleActiveItemBadge" class="nle-cut-target-badge">اختر طبقة من التايم لاين</strong>
+        </div>
+        <div class="nle-cut-buttons-group">
+          <button type="button" id="nleTrimInAtPlayheadBtn" class="btn-secondary-studio nle-cut-btn" title="قص بداية الطبقة المحددة لتبدأ عند موقع المؤشر الأحمر الحالي">⏮️ [ قص البداية هنا (Set In)</button>
+          <button type="button" id="nleSplitAtPlayheadBtn" class="btn-primary-studio nle-cut-btn" title="قص وتقسيم الطبقة المحددة إلى جزأين عند المؤشر الأحمر">✂️ تقسيم / قص عند المؤشر (Cut / Split)</button>
+          <button type="button" id="nleTrimOutAtPlayheadBtn" class="btn-secondary-studio nle-cut-btn" title="قص نهاية الطبقة المحددة لتنتهي عند موقع المؤشر الأحمر الحالي">⏭️ ] قص النهاية هنا (Set Out)</button>
+          <button type="button" id="nleDuplicateSelectedBtn" class="btn-ghost-studio nle-cut-btn" title="تكرار الطبقة المحددة">⧉ تكرار</button>
+          <button type="button" id="nleDeleteSelectedBtn" class="btn-ghost-studio nle-cut-btn" title="حذف الطبقة المحددة">🗑️ حذف</button>
+        </div>
+        <div class="nle-cut-inout-fields">
+          <label class="nle-inline-field">
+            <span>دخول In (ث)</span>
+            <input type="number" id="nleQuickInSec" min="0" max="60" step="0.1" value="0">
+          </label>
+          <label class="nle-inline-field">
+            <span>خروج Out (ث)</span>
+            <input type="number" id="nleQuickOutSec" min="0.2" max="60" step="0.1" value="12.36">
+          </label>
+          <label class="nle-inline-field">
+            <span>قص الأصل Trim (ث)</span>
+            <input type="number" id="nleQuickTrimSec" min="0" max="120" step="0.1" value="0">
+          </label>
+          <label class="nle-inline-field">
+            <span>حركة الدخول (In)</span>
+            <select id="nleQuickInEffect">
+              <option value="none">✂️ قطع مباشر (Cut)</option>
+              <option value="fade">ظهور ناعم (Fade In)</option>
+              <option value="ae-title-mask">قناع إضاءة (Light Mask)</option>
+              <option value="slide-up-clip">صعود تدريجي (Slide Up)</option>
+              <option value="slide-down-clip">هبوط تدريجي (Slide Down)</option>
+              <option value="slide-right">انزلاق من اليمين</option>
+              <option value="slide-left">انزلاق من اليسار</option>
+              <option value="scale-pop">تكبير مرن (Pop)</option>
+              <option value="blur">وضوح من التمويه (Blur)</option>
+            </select>
+          </label>
+          <label class="nle-inline-field">
+            <span>حركة الخروج (Out)</span>
+            <select id="nleQuickOutEffect">
+              <option value="none">✂️ قطع مباشر (Cut)</option>
+              <option value="fade-out">تلاشي ناعم (Fade Out)</option>
+              <option value="slide-down-out">هبوط للأسفل</option>
+              <option value="slide-up-out">صعود للأعلى</option>
+              <option value="slide-right-out">خروج لليمين</option>
+              <option value="slide-left-out">خروج لليسار</option>
+              <option value="scale-out">تصغير وإخفاء (Scale Out)</option>
+              <option value="blur-out">تمويه وتلاشي (Blur Out)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="customMultiTimeline" class="custom-multi-timeline custom-multi-timeline-fullwidth" aria-label="التايم لاين متعدد المسارات"></div>
+    </section>
+  </div>
+
+  <script src="/sos-qna-editor/public/js/video/is-latin-weather-video-lang.js?v=20261111_v31411"></script>
+  <script src="/sos-qna-editor/public/js/video/format-weather-video-date-for-lang.js?v=20261111_v31411"></script>
+  <script src="/sos-qna-editor/public/js/video/build-foreign-insta-weather-video-specs.js?v=20261111_v31412"></script>
+  <script src="/sos-qna-editor/public/js/video/get-weather-video-clip-specs.js?v=20261111_v31411"></script>
+  <script src="/sos-qna-editor/public/js/video/compute-weather-video-layer-motion.js?v=20261106_v31371_studio"></script>
+  <script src="/sos-qna-editor/public/js/video/prepare-weather-title-raster.js"></script>
+  <script src="/sos-qna-editor/public/js/video/get-weather-title-motion.js"></script>
+  <script src="/sos-qna-editor/public/js/video/paint-video-frame.js?v=20261106_v31371_studio"></script>
+  <script src="/sos-qna-editor/public/js/video/sync-video-workflow-pills.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/video/describe-video-workflow-status.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/video/sync-post-ae-languages-ui.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/video/save-video-shared-source-toggles.js?v=20261114_v31439"></script>
+  <script src="/sos-qna-editor/public/js/video/describe-video-template-save-result.js?v=20261108_v31389"></script>
+  <script src="/sos-qna-editor/public/js/video/resolve-video-auto-template-enabled.js?v=20261108_v31389"></script>
+  <script src="/sos-qna-editor/public/js/video/sync-video-export-approval-ui.js?v=20261113_v31432"></script>
+  <script src="/sos-qna-editor/public/js/video/init-video-editor.js?v=20261114_v31439"></script>
+  <script src="/sos-qna-editor/public/js/video/compute-custom-video-layer-motion.js?v=20261106_v31371_studio"></script>
+  <script src="/sos-qna-editor/public/js/video/paint-custom-video-frame.js?v=20261106_v31371_studio"></script>
+  <script src="/sos-qna-editor/public/js/video/create-custom-video-layer.js?v=20261106_v31371_studio"></script>
+  <script src="/sos-qna-editor/public/js/video/render-custom-studio-timeline.js?v=20261106_v31371_studio"></script>
+  <script src="/sos-qna-editor/public/js/video/init-custom-video-studio.js?v=20261106_v31371_studio"></script>
+  <!-- v3.12.88 video activity → info bot -->
+  <script src="/sos-qna-editor/public/js/infographics/activity/should-log-infographic-control.js?v=20261031_v31288_video_activity"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/get-infographic-control-label.js?v=20261031_v31288_video_activity"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/get-infographic-control-value.js?v=20261031_v31288_video_activity"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/get-infographic-control-kind.js?v=20261031_v31288_video_activity"></script>
+  <script src="/sos-qna-editor/public/js/video/activity/send-video-activity.js?v=20261114_v31436"></script>
+  <script src="/sos-qna-editor/public/js/video/activity/install-video-editor-activity-logger.js?v=20261031_v31288_video_activity"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/array-buffer-to-base64.js?v=20261028_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/relay-met-forecast-once.js?v=20261028_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/run-met-relay-check.js?v=20261028_1"></script>
+  <script src="/sos-qna-editor/socket.io/socket.io.js?v=20261114_v31436b"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/run-emergency-met-relay-param.js?v=20261114_v31436"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/install-met-relay-watch.js?v=20261114_v31436b"></script>
+</body>
+</html>

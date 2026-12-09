@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script>
+<meta charset="UTF-8">
+<title>الإحاطة الأسبوعية - إنفوجرافيك عام</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Medium';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf') format('truetype');
+    font-weight: 500;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Heavy';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf') format('opentype');
+    font-weight: 800;
+    font-display: block;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: 'DINNextArabic-Medium', 'Segoe UI', Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #f7f7f9;
+  }
+
+  .canvas-texture {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1350px;
+    opacity: 0.18;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* Top Logos Header */
+  .header-logos {
+    position: absolute;
+    top: 36px;
+    left: 0;
+    right: 0;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .header-logo-qna {
+    height: 60px;
+    object-fit: contain;
+  }
+  .header-divider {
+    width: 1px;
+    height: 46px;
+    background: #8a1538;
+    opacity: 0.35;
+  }
+  .header-logo-mofa {
+    height: 52px;
+    object-fit: contain;
+  }
+
+  /* Top Category / Speaker Org line */
+  .speaker-category {
+    position: absolute;
+    top: 134px;
+    left: 60px;
+    right: 60px;
+    text-align: center;
+    font-family: 'DINNextArabic-Medium';
+    font-size: 23px;
+    color: #4b4b4b;
+    line-height: 1.3;
+    z-index: 2;
+  }
+
+  /* Main Headline */
+  .headline-wrap {
+    position: absolute;
+    top: 172px;
+    left: 60px;
+    right: 60px;
+    text-align: center;
+    z-index: 2;
+  }
+  .headline-text {
+    font-family: 'DINNextArabic-Heavy';
+    font-size: 38px;
+    line-height: 1.28;
+    color: #8a1538;
+    white-space: pre-line;
+  }
+
+  /* Center Speaker & Quote Container */
+  .middle-section {
+    position: absolute;
+    top: 278px;
+    left: 55px;
+    right: 55px;
+    height: 250px;
+    z-index: 2;
+  }
+
+  /* Speaker Column (Right) */
+  .speaker-column {
+    position: absolute;
+    top: 0;
+    right: 35px;
+    width: 250px;
+    /* below .headline-wrap and .cards-section (both z-index 2): a scaled-up
+       portrait passes behind the text, never over it */
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .speaker-dome {
+    width: 216px;
+    height: 154px;
+    border-radius: 108px 108px 0 0;
+    background: #8a1538;
+    /* The أنابي shape is read as two halves:
+         UPPER HALF (y 0..77)  - background only. The photo is free here: it may
+                                 rise above the shape and spread past its sides,
+                                 because a cut-out's head and shoulders must never
+                                 meet a straight edge.
+         LOWER HALF (y 77..154) - the picture frame. The photo is confined to the
+                                 shape's own width and cut off at its bottom edge.
+       The polygon is exactly that: an unbounded rectangle down to the midline,
+       then the shape's own box (0..216 wide) down to the bottom at 154. */
+    overflow: visible;
+    clip-path: polygon(
+      -400px -400px, 616px -400px, 616px 77px,
+      216px 77px, 216px 154px,
+      0px 154px, 0px 77px, -400px 77px
+    );
+    position: relative;
+    box-shadow: 0 6px 16px rgba(138, 21, 56, 0.18);
+  }
+  .speaker-dome img {
+    width: 100%;
+    height: 100%;
+    /* «حجم الصورة» and «موضع الصورة» each own one custom property; the transform is
+       composed here so neither control can overwrite the other. Applied right to
+       left: scale about the top edge first, then a plain pixel nudge that does not
+       grow with the zoom. */
+    transform: translateY(var(--qna-offset-y, 0px)) scale(var(--qna-scale, 1));
+    /* Top origin, so growing the photo keeps the head pinned inside the shape and
+       pushes the body down past the base of the half circle. This lived in the
+       scale function before the two controls moved to custom properties. */
+    transform-origin: center top;
+    /* contain + top, not cover: cover filled the 216x154 dome by cropping, which is
+       exactly what was slicing the head off. The photo now sits with its top at the
+       dome's top and «حجم الصورة» grows it downward past the bottom edge. */
+    object-fit: contain;
+    object-position: center top;
+    display: block;
+  }
+  .speaker-info {
+    margin-top: 8px;
+    width: 100%;
+  }
+  .speaker-title {
+    font-family: 'DINNextArabic-Regular';
+    font-size: 18px;
+    color: #555555;
+    line-height: 1.2;
+  }
+  .speaker-name {
+    font-family: 'DINNextArabic-Heavy';
+    font-size: 23px;
+    color: #8a1538;
+    line-height: 1.25;
+    margin: 2px 0;
+  }
+  .speaker-role {
+    font-family: 'DINNextArabic-Medium';
+    font-size: 17px;
+    color: #444444;
+    line-height: 1.25;
+    white-space: pre-line;
+  }
+
+  /* Quote Column (Left) */
+  .quote-column {
+    position: absolute;
+    top: 15px;
+    left: 30px;
+    right: 320px;
+    display: flex;
+    align-items: center;
+    min-height: 180px;
+  }
+  .quote-text-wrap {
+    font-family: 'DINNextArabic-Bold';
+    font-size: 28px;
+    line-height: 1.42;
+    color: #1a1a1a;
+    text-align: right;
+    white-space: pre-line;
+  }
+  .quote-text-wrap .quote-mark {
+    color: #8a1538;
+    font-size: 38px;
+    vertical-align: -4px;
+  }
+
+  /* 5 Information Cards Section */
+  .cards-section {
+    position: absolute;
+    top: 550px;
+    left: 55px;
+    right: 55px;
+    z-index: 2;
+  }
+
+  .card-block {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card-dots {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .dot-maroon {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #8a1538;
+  }
+  .dot-gold {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #b89e6f;
+  }
+  .card-box {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 116px;
+  }
+  .card-text {
+    font-family: 'DINNextArabic-Medium';
+    font-size: 22px;
+    line-height: 1.42;
+    color: #222222;
+    white-space: pre-line;
+  }
+
+  /* Exact Positions of the 5 cards */
+  /* Row 1 */
+  .card-1 {
+    right: 0;
+    top: 0;
+    width: 470px;
+  }
+  .card-2 {
+    left: 0;
+    top: 0;
+    width: 470px;
+  }
+  /* Row 2 */
+  .card-3 {
+    right: 0;
+    top: 172px;
+    width: 470px;
+  }
+  .card-4 {
+    left: 0;
+    top: 172px;
+    width: 470px;
+  }
+  /* Row 3 (Bottom Center Wide) */
+  .card-5 {
+    left: 0;
+    right: 0;
+    top: 344px;
+    width: 970px;
+  }
+  .card-5 .card-box {
+    padding: 18px 40px;
+  }
+
+  /* Footer Social Image */
+  .footer-container {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .footer-img {
+    height: 32px;
+    max-width: 90%;
+    object-fit: contain;
+  }
+</style>
+<link rel="stylesheet" href="/sos-qna-editor/templates/infographic-weekly-briefing/reference-layout.css?v=20261006_quote_up_20">
+<link rel="stylesheet" href="/sos-qna-editor/templates/infographic-weekly-briefing/weekly-text-controls.css?v=20261006_text_controls_1">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-image-scale.js?v=1796804420088">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-image-offset.js?v=1796804420088">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/apply-weekly-photo-from-url.js?v=1796804420068">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-quote-layout.js?v=1796804420088">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-speaker-role.js?v=1796804420088">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-card.js?v=1796804420088">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/find-weekly-safe-area-collisions.js?v=1796804420087">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/clamp-weekly-quote-layout.js?v=1796804420087">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/get-weekly-safe-area-boxes.js?v=1796804420087">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-weekly-briefing/get-weekly-text-rect.js?v=1796804420087">
+</head>
+<body>
+
+<div class="canvas post-canvas" id="infographicCanvas">
+  <img src="/sos-qna-editor/templates/infographic-weekly-briefing/assets/texture-reference.png?v=1796804420076" alt="" class="canvas-texture">
+
+  <!-- Header Logos -->
+  <div class="header-logos">
+    <img src="/sos-qna-editor/templates/infographic-weekly-briefing/assets/qna-logo.png?v=1796804420070" alt="وكالة الأنباء القطرية" class="header-logo-qna">
+    <div class="header-divider"></div>
+    <img src="/sos-qna-editor/templates/infographic-weekly-briefing/assets/mofa-reference.png?v=1796804420069" alt="وزارة الخارجية" class="header-logo-mofa">
+  </div>
+
+  <!-- Category / Speaker org line -->
+  <div class="speaker-category" id="speakerCategory" data-field="speakerCategory">الصفة الصفة الصفة الصفة الصفة الصفة الصفة</div>
+
+  <!-- Headline -->
+  <div class="headline-wrap">
+    <div class="headline-text" id="headline" data-field="headline">العنوان الرئيسي العنوان الرئيسي
+العنوان الرئيسي العنوان الرئيسي</div>
+  </div>
+
+  <!-- Center Speaker & Quote -->
+  <div class="middle-section">
+    <!-- Left Quote -->
+    <div class="quote-column">
+      <div class="quote-text-wrap" id="highlightQuote" data-field="highlightQuote">
+        <span class="quote-mark">”</span><span id="quoteText">التصريح الأول التصريح الأول
+التصريح الأول التصريح الأول
+التصريح الأول</span><span class="quote-mark">“</span>
+      </div>
+    </div>
+
+    <!-- Right Speaker -->
+    <div class="speaker-column">
+      <div class="speaker-dome" id="speakerDome">
+        <img id="speakerImage" alt="صورة المتحدث" style="display: none;">
+      </div>
+      <div class="speaker-info">
+        <div class="speaker-title" id="speakerTitle" data-field="speakerTitle">اللقب</div>
+        <div class="speaker-name" id="speakerName" data-field="speakerName">الاسم الاسم الاسم</div>
+        <div class="speaker-role" id="speakerRole" data-field="speakerRole">المنصب المنصب المنصب المنصب
+المنصب المنصب</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 Cards Section -->
+  <div class="cards-section">
+    <!-- Card 1 -->
+    <div class="card-block card-1">
+      <div class="card-dots"><div class="dot-maroon"></div><div class="dot-gold"></div></div>
+      <div class="card-box"><div class="card-text" id="card1" data-field="card1">التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني</div></div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card-block card-2">
+      <div class="card-dots"><div class="dot-maroon"></div><div class="dot-gold"></div></div>
+      <div class="card-box"><div class="card-text" id="card2" data-field="card2">التصريح الثالث التصريح الثالث التصريح الثالث التصريح الثالث التصريح الثالث التصريح الثالث</div></div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card-block card-3">
+      <div class="card-dots"><div class="dot-maroon"></div><div class="dot-gold"></div></div>
+      <div class="card-box"><div class="card-text" id="card3" data-field="card3">التصريح الرابع التصريح الرابع التصريح الرابع التصريح الرابع التصريح الرابع</div></div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card-block card-4">
+      <div class="card-dots"><div class="dot-maroon"></div><div class="dot-gold"></div></div>
+      <div class="card-box"><div class="card-text" id="card4" data-field="card4">التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس</div></div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card-block card-5">
+      <div class="card-dots"><div class="dot-maroon"></div><div class="dot-gold"></div></div>
+      <div class="card-box"><div class="card-text" id="card5" data-field="card5">التصريح السادس التصريح السادس التصريح السادس التصريح السادس التصريح السادس التصريح السادس</div></div>
+    </div>
+  </div>
+
+  <!-- Footer Social Image -->
+  <div class="footer-container">
+    <img src="/sos-qna-editor/public/qna-brand/footer-nov-2026-anabi.png" alt="QNA Social Media" class="footer-img">
+  </div>
+</div>
+
+<script>
+  window.QNA = {
+    setImage(src) {
+      const el = document.getElementById('speakerImage');
+      if (el) {
+        el.style.display = src ? '' : 'none';
+        if (src) el.src = src;
+        else el.removeAttribute('src');
+      }
+    },
+    setSpeakerCategory(txt) {
+      const el = document.getElementById('speakerCategory');
+      if (el) el.textContent = txt;
+    },
+    setHeadline(txt) {
+      const el = document.getElementById('headline');
+      if (el) el.textContent = txt;
+    },
+    setQuote(txt) {
+      const el = document.getElementById('quoteText');
+      if (el) el.textContent = txt;
+    },
+    setSpeakerTitle(txt) {
+      const el = document.getElementById('speakerTitle');
+      if (el) el.textContent = txt;
+    },
+    setSpeakerName(txt) {
+      const el = document.getElementById('speakerName');
+      if (el) el.textContent = txt;
+    },
+    setSpeakerRole(txt) {
+      const el = document.getElementById('speakerRole');
+      if (el) el.textContent = txt;
+    },
+    setCard(idx, txt) {
+      const el = document.getElementById('card' + idx);
+      if (el) el.textContent = txt;
+    },
+    setAll(data) {
+      if (!data) return;
+      if (data.image !== undefined) this.setImage(data.image);
+      if (data.imageScale !== undefined) {
+        // Remembered as well as applied: the setters are modules and may still be
+        // loading the first time the editor pushes values in.
+        this._imageScale = data.imageScale;
+        if (this.setImageScale) this.setImageScale(data.imageScale);
+      }
+      if (data.imageOffsetY !== undefined) {
+        this._imageOffsetY = data.imageOffsetY;
+        if (this.setImageOffsetY) this.setImageOffsetY(data.imageOffsetY);
+      }
+      // v3.10.63 — quote size / position sliders: remembered for the module that applies them.
+      if (data.highlightQuoteScale !== undefined || data.highlightQuoteX !== undefined || data.highlightQuoteY !== undefined) {
+        this._quoteLayout = Object.assign({}, this._quoteLayout, data);
+        if (this.setQuoteLayout) this.setQuoteLayout(this._quoteLayout);
+      }
+      if (data.speakerCategory !== undefined) this.setSpeakerCategory(data.speakerCategory);
+      if (data.headline !== undefined) this.setHeadline(data.headline);
+      if (data.highlightQuote !== undefined) this.setQuote(data.highlightQuote);
+      if (data.speakerTitle !== undefined) this.setSpeakerTitle(data.speakerTitle);
+      if (data.speakerName !== undefined) this.setSpeakerName(data.speakerName);
+      if (data.speakerRole !== undefined) this.setSpeakerRole(data.speakerRole);
+      for (let i = 1; i <= 5; i++) {
+        if (data['card' + i] !== undefined) this.setCard(i, data['card' + i]);
+      }
+      // v3.10.98 — «إظهار / إخفاء» per text box.
+      window.applyInfographicHiddenTexts?.(data);
+      window.applyInfographicTextBoxLayout?.(data);
+      // v3.10.63 — protection area: re-check the quote once every text above is in place.
+      if (this.setQuoteLayout) this.setQuoteLayout(this._quoteLayout || {});
+    },
+    async ready() {
+      const imgs = Array.from(document.images).filter(img => img.src);
+      await Promise.all(imgs.map(img => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise(res => {
+          img.addEventListener('load', res, { once: true });
+          img.addEventListener('error', res, { once: true });
+        });
+      }));
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+    }
+  };
+
+  // Support URL params
+  const p = new URLSearchParams(location.search);
+  if (p.has('image')) window.QNA.setImage(p.get('image'));
+  if (p.has('speakerCategory')) window.QNA.setSpeakerCategory(p.get('speakerCategory'));
+  if (p.has('headline')) window.QNA.setHeadline(p.get('headline'));
+  if (p.has('highlightQuote')) window.QNA.setQuote(p.get('highlightQuote'));
+  if (p.has('speakerTitle')) window.QNA.setSpeakerTitle(p.get('speakerTitle'));
+  if (p.has('speakerName')) window.QNA.setSpeakerName(p.get('speakerName'));
+  if (p.has('speakerRole')) window.QNA.setSpeakerRole(p.get('speakerRole'));
+  for (let i = 1; i <= 5; i++) {
+    if (p.has('card' + i)) window.QNA.setCard(i, p.get('card' + i));
+  }
+</script>
+
+<script data-inline-src="/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-hidden-texts.js">// v3.10.98 — «إظهار / إخفاء» for «عام» text boxes (template side).
+// A box whose value `<key>Hidden` is '1' (or true) is hidden on the canvas, in the export and in the
+// archive copy. The box keeps its place (visibility, not display), so nothing else on the design moves.
+// Keys without a `<key>Hidden` value are left as they are. Loaded as a plain script by the «عام»
+// templates (they replace window.QNA, so it lives on window like fixArabicMondayHamza).
+function applyInfographicHiddenTexts(data, root) {
+  const scope = root || (typeof document !== 'undefined' ? document : null);
+  if (!scope || !data || typeof data !== 'object') return;
+  for (const el of scope.querySelectorAll('[data-field]')) {
+    const flag = data[el.dataset.field + 'Hidden'];
+    if (flag === undefined || flag === null) continue;
+    const hidden = flag === true || flag === '1';
+    el.style.visibility = hidden ? 'hidden' : '';
+    el.classList.toggle('qna-text-hidden', hidden);
+  }
+  // v3.11.01 — a background element (ribbon, card box) marked data-field-unit="key [key…]" disappears
+  // when ALL its texts are hidden (a card box holding two texts stays while one of them is shown).
+  const isHidden = (k) => data[k + 'Hidden'] === true || data[k + 'Hidden'] === '1';
+  for (const unit of scope.querySelectorAll('[data-field-unit]')) {
+    const keys = unit.dataset.fieldUnit.split(/\s+/).filter(Boolean);
+    if (!keys.some((k) => data[k + 'Hidden'] !== undefined && data[k + 'Hidden'] !== null)) continue;
+    unit.style.visibility = keys.length && keys.every(isHidden) ? 'hidden' : '';
+  }
+}
+
+if (typeof window !== 'undefined') window.applyInfographicHiddenTexts = applyInfographicHiddenTexts;
+if (typeof module !== 'undefined' && module.exports) module.exports = applyInfographicHiddenTexts;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-hidden-texts.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-text-box-layout.js">// v3.10.99 — «⚙️ خيارات» per «عام» text box (template side): position and size.
+//   <key>BoxX / <key>BoxY  moves the box (px on the 1080×1350 canvas; + = right / down)
+//   <key>BoxSize           box size in % (100 = as designed), grows from the text's own edge
+// Uses the CSS `translate` / `scale` properties, not `transform`, so it adds to a template's own
+// transform (the builder's baseline fit) and never changes the layout the fit loops measure.
+// Boxes without any of the three values are left exactly as the template drew them.
+function applyInfographicTextBoxLayout(data, root) {
+  const scope = root || (typeof document !== 'undefined' ? document : null);
+  if (!scope || !data || typeof data !== 'object') return;
+  const num = (v, d) => { const n = Number(v); return v === '' || v === null || v === undefined || !Number.isFinite(n) ? d : n; };
+  for (const el of scope.querySelectorAll('[data-field], .builder-text[data-key], .builder-unit[data-key], [data-field-unit]')) {
+    const key = el.dataset.field || el.dataset.key || (el.dataset.fieldUnit && !/\s/.test(el.dataset.fieldUnit.trim()) ? el.dataset.fieldUnit.trim() : '');
+    if (!key || !['BoxSize', 'BoxX', 'BoxY'].some((s) => data[key + s] !== undefined)) continue;
+    // v3.11.01: a text that owns its background element alone (data-field-unit="<key>", e.g. a ribbon)
+    // moves / sizes that element — the text inside goes with it — instead of the text by itself.
+    const owner = el.closest('[data-field-unit]');
+    if (owner && owner !== el && owner.dataset.fieldUnit.trim() === key) continue;
+    const size = Math.min(200, Math.max(50, num(data[key + 'BoxSize'], 100))) / 100;
+    const x = num(data[key + 'BoxX'], 0);
+    const y = num(data[key + 'BoxY'], 0);
+    el.style.translate = x || y ? `${x}px ${y}px` : '';
+    el.style.scale = size !== 1 ? String(size) : '';
+    const align = getComputedStyle(el).textAlign;
+    const ltr = getComputedStyle(el).direction === 'ltr';
+    const edge = align === 'center' ? 'center' : (align === 'left' || (align === 'start' && ltr) || (align === 'justify' && ltr)) ? 'left' : 'right';
+    el.style.transformOrigin = size !== 1 ? `${edge} top` : '';
+  }
+}
+
+if (typeof window !== 'undefined') window.applyInfographicTextBoxLayout = applyInfographicTextBoxLayout;
+if (typeof module !== 'undefined' && module.exports) module.exports = applyInfographicTextBoxLayout;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-text-box-layout.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/hidden-text/install-infographic-hidden-texts-from-url.js">// v3.10.98 — the export / server render / archive preview open the template from the URL and never
+// call setAll(), so the hidden boxes are read from `infographicFields` here (after the page's own
+// values are in place, and once more on load for templates that fill boxes late).
+function installInfographicHiddenTextsFromUrl() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  let fields = null;
+  try {
+    const raw = new URLSearchParams(location.search).get('infographicFields');
+    fields = raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    console.warn('[QNA] hidden texts: infographicFields could not be read', e);
+    return;
+  }
+  if (!fields || typeof fields !== 'object') return;
+  // v3.10.99: position / size of the «⚙️ خيارات» menu travel the same way.
+  const apply = () => { window.applyInfographicHiddenTexts?.(fields); window.applyInfographicTextBoxLayout?.(fields); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
+  else apply();
+  window.addEventListener('load', apply, { once: true });
+}
+
+installInfographicHiddenTextsFromUrl();
+if (typeof module !== 'undefined' && module.exports) module.exports = installInfographicHiddenTextsFromUrl;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/hidden-text/install-infographic-hidden-texts-from-url.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/split-text-into-word-lines.js">// v3.10.63 — breaks text into lines of at most `maxWords` words.
+//
+// Shared by the editor panel (word-limit warning) and by the الإحاطة الأسبوعية
+// templates (المنصب: 5 words a line, البطاقة 5: 8 words a line), so the preview,
+// the export and the warning always count words the same way.
+//
+// Line breaks the editor typed are kept: each typed line is split on its own,
+// so a typed break never joins two lines. Empty typed lines are dropped.
+// Returns an array of lines (never null). maxWords < 1 leaves each line whole.
+function splitTextIntoWordLines(text, maxWords) {
+  const limit = Math.floor(Number(maxWords));
+  const lines = [];
+  String(text == null ? '' : text).split(/\r?\n/).forEach(typedLine => {
+    const words = typedLine.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    if (!(limit >= 1)) { lines.push(words.join(' ')); return; }
+    for (let i = 0; i < words.length; i += limit) lines.push(words.slice(i, i + limit).join(' '));
+  });
+  return lines;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.splitTextIntoWordLines = splitTextIntoWordLines;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = splitTextIntoWordLines;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/split-text-into-word-lines.js
+</script>
+<script type="module" src="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-image-scale.js?v=1796804420088"></script>
+<script type="module" src="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-image-offset.js?v=1796804420088"></script>
+<script type="module" src="/sos-qna-editor/templates/infographic-weekly-briefing/apply-weekly-photo-from-url.js?v=20261006_text_controls_1"></script>
+<script type="module" src="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-quote-layout.js?v=20261006_text_controls_1"></script>
+<script type="module" src="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-speaker-role.js?v=20261006_text_controls_1"></script>
+<script type="module" src="/sos-qna-editor/templates/infographic-weekly-briefing/set-weekly-card.js?v=20261006_text_controls_1"></script>
+<script type="module" src="/sos-qna-editor/templates/infographic-weekly-briefing/find-weekly-safe-area-collisions.js?v=20261006_text_controls_1"></script>
+</body>
+</html>

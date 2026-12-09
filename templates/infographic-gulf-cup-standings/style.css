@@ -1,0 +1,105 @@
+/* DIN Next LT W23 Arabic typography for Gulf Cup 27 Standings */
+@font-face { font-family: dingulfmedium;  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');  font-display: block; }
+@font-face { font-family: dingulfregular; src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf'); font-display: block; }
+@font-face { font-family: dingulfbold;    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf');   font-display: block; }
+@font-face { font-family: dingulfblack;   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_BLACK.otf');  font-display: block; }
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background-image: url('/sos-qna-editor/templates/infographic-gulf-cup-standings/assets/background.jpg');
+  background-size: 1080px 1350px;
+  background-repeat: no-repeat;
+  direction: rtl;
+}
+
+/* Subtitle under "ترتيب المجموعتين": "بعد انتهاء الجولة (1)" */
+.subtitle {
+  position: absolute;
+  top: 284px;
+  left: 0;
+  width: 1080px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: dingulfmedium, Arial, sans-serif;
+  font-size: 36px;
+  color: #8A1538;
+  line-height: 1;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+/* Standings row container */
+.standings-row {
+  position: absolute;
+  left: 0;
+  width: 1080px;
+  height: 65.85px;
+  display: flex;
+  align-items: center;
+}
+
+/* Fluttering flag on the right */
+.row-flag {
+  position: absolute;
+  left: 895.8px;
+  width: 50.2px;
+  height: 37.7px;
+  object-fit: contain;
+}
+
+/* Team name with kashida elongation to 154.2px */
+.row-name {
+  position: absolute;
+  left: 725.9px;
+  width: 154.2px;
+  font-family: dingulfmedium, Arial, sans-serif;
+  font-size: 23.5px;
+  color: #8A1538;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+/* Column numbers */
+.row-col {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: dingulfregular, Arial, sans-serif;
+  font-size: 28.75px;
+  color: #1a1a1a;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.col-played   { left: 689.1px; }
+.col-won      { left: 619.2px; }
+.col-drawn    { left: 549.8px; }
+.col-lost     { left: 479.9px; }
+.col-for      { left: 410.7px; }
+.col-against  { left: 340.8px; }
+.col-diff     { left: 269.6px; }
+
+/* Points column centered in the left maroon vertical bar */
+.col-points {
+  left: 181.3px;
+  font-family: dingulfbold, Arial, sans-serif;
+  font-size: 32.75px;
+  color: #ffffff;
+}

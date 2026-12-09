@@ -1,0 +1,22 @@
+{
+  "name": "amir-x-post",
+  "displayName": "Amir X Post",
+  "displayNameAr": "منشور الأمير على X",
+  "variant": "generated",
+  "canvas": {"width":1080,"height":1350},
+  "background": "background.png?v=20261102_amirx34",
+  "languages": {"en":{"background":"background-ltr.png?v=20261112_amirx_ltr"}},
+  "fields": {"postText":{"type":"text","label":"نص منشور أكس","labelEn":"X Post Text","multiline":true,"placeholderText":"اكتب نص منشور الأمير هنا","placeholderEn":"Write His Highness the Amir's X post text here"}},
+  "source": {
+    "workspaceWidth":1080,"workspaceHeight":1350,
+    "layers":[{
+      "id":"amir-x-post-text","type":"text","name":"نص المنشور",
+      "templateRole":"text-field","fieldName":"postText","text":"",
+      "x":182,"y":382,"width":726,"boxWidth":726,"height":650,"maxHeight":650,
+      "fontFamily":"DINNextArabic-Regular","fontSize":48,"minFontSize":24,
+      "lineHeight":1.6666666667,"direction":"rtl","align":"justify","justifyMethod":"auto",
+      "color":"#ffffff","opacity":100,"scale":100,"zIndex":1,
+      "referenceFirstBaseline":435,"autoHeight":false
+    }]
+  }
+}

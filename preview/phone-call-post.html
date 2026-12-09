@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script>
+<meta charset="UTF-8">
+<title>QNA Phone Call Gray Template</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .canvas-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+  }
+
+  .photo-wrap {
+    position: absolute;
+    left: var(--photo-left, 52px);
+    top: var(--photo-top, 331px);
+    width: var(--photo-width, 365px);
+    height: var(--photo-height, 258px);
+    border-radius: 0px 32px 0px 32px;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-wrap img.user-photo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(calc(-50% + var(--image-shift-x, 0px)), calc(-50% + var(--image-shift-y, 0px))) scale(var(--image-scale, 1));
+    width: auto;
+    height: 100%;
+    display: block;
+    user-select: none;
+    z-index: 1;
+  }
+
+  .photo-wrap.no-image {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-family: 'DINNextArabic-Regular', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 26px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .headline {
+    position: absolute;
+    left: 70px;
+    top: 765px;
+    width: 940px;
+    height: 310px;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: var(--headline-font-size, 38px);
+    line-height: 1.7;
+    color: #1d1d1d;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    z-index: 3;
+  }
+
+  .date {
+    position: absolute;
+    left: 600px;
+    top: 1260px;
+    width: 438px;
+    height: 40px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-size: 20px;
+    line-height: 29px;
+    color: #ffffff;
+    /* Stays on the right in English too. This box spans 600->1038px and the
+       social-handles footer runs along the bottom left, so left-aligning the
+       date in English drops it straight on top of the handles. Pinned right in
+       both languages, matching the Arabic edition. */
+    text-align: right;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg" src="/sos-qna-editor/templates/phone-call-post/background.png?v=1796804420105" alt="">
+
+    <div class="photo-wrap no-image" id="photoWrap">
+      <img class="user-photo" id="userPhoto" src="" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="📷 Click to update the flag">📷 اضغط لتحديث العلم</div>
+    </div>
+
+    <div class="headline" id="headline">سمو الأمير يتلقى اتصالاً هاتفياً من فخامة رئيس الولايات المتحدة الأمريكية</div>
+    <div class="date" id="date">الأربعاء 15 يوليو 2026</div>
+  </div>
+
+  <!-- Modular script setters (strictly one function per file) -->
+  <script>window.QNA = {};</script>
+  <script data-inline-src="/sos-qna-editor/public/js/is-ltr-content.js">// Single predicate used by every content-direction branch in the editor and in
+// the templates. Anything that needs to know "is the post text English?" asks
+// this function, so the definition of LTR lives in exactly one place.
+function isLtrContent(contentLang) {
+  const lang = String(contentLang || '').toLowerCase();
+  return ['en', 'fr', 'de', 'es', 'ru'].includes(lang);
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.isLtrContent = isLtrContent;
+  window.isLtrContent = isLtrContent;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/is-ltr-content.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/get-content-direction-vars.js">// Maps a content language to the two CSS custom properties every template uses
+// for text direction. Templates never test the language themselves - they only
+// consume --content-dir and --content-align-edge, so adding a third language
+// later means changing this map and nothing else.
+//
+// alignEdge is the "start" edge of the text: right for RTL, left for LTR. It is
+// used wherever a template aligns text to the reading edge (51 T2 badge, the
+// last line of a justified headline, the phone-call date).
+function getContentDirectionVars(contentLang) {
+  const ltr = window.QNA && window.QNA.isLtrContent
+    ? window.QNA.isLtrContent(contentLang)
+    : String(contentLang || '').toLowerCase() === 'en';
+
+  return ltr
+    ? { dir: 'ltr', alignEdge: 'left', oppositeEdge: 'right' }
+    : { dir: 'rtl', alignEdge: 'right', oppositeEdge: 'left' };
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.getContentDirectionVars = getContentDirectionVars;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/get-content-direction-vars.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-content-direction-to-document.js">// Applies a content language to a template document by setting the two CSS
+// custom properties that every template's stylesheet reads.
+//
+// This is the single point where direction reaches the rendered post. Templates
+// contain no language logic of their own - they declare
+// direction: var(--content-dir, rtl) and text-align: var(--content-align-edge,
+// right), and the rtl/right fallbacks mean a template that never calls this
+// function renders exactly as it did before English support existed.
+function applyContentDirectionToDocument(contentLang) {
+  const vars = window.QNA.getContentDirectionVars(contentLang);
+  const root = document.documentElement;
+
+  root.style.setProperty('--content-dir', vars.dir);
+  root.style.setProperty('--content-align-edge', vars.alignEdge);
+  root.setAttribute('dir', vars.dir);
+  root.setAttribute('lang', vars.dir === 'ltr' ? 'en' : 'ar');
+  document.body && document.body.classList.toggle('content-ltr', vars.dir === 'ltr');
+
+  window.QNA.contentLang = vars.dir === 'ltr' ? 'en' : 'ar';
+  return vars;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyContentDirectionToDocument = applyContentDirectionToDocument;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-content-direction-to-document.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js">// Mirrors the QNA mark to the opposite top corner for English posts, on any
+// template that delivers the logo as its own element rather than baked into the
+// background image.
+//
+// The mark is mirrored by *inset*, never by copying a coordinate: an element
+// whose left edge is at 890.101px has its right edge 82.499px from the canvas
+// edge, and that inset is what has to be preserved on the other side. Copying
+// the 890.101px would drop the logo into the middle of the post.
+//
+// The inset is measured rather than tabled because templates size and place
+// their mark differently (and the 51 gray section overrides both at runtime).
+// The measurement is taken with the mirror cleared, so it always reads the
+// underlying Arabic layout instead of a previously mirrored value.
+//
+// Templates whose logo is part of background.png cannot be handled here at all
+// — there is no element to move. Those use an English background asset instead;
+// see apply-background-language.js.
+function applyMirroredQnaLogo(contentLang) {
+  const CANVAS_WIDTH = 1080;
+  const root = document.documentElement;
+
+  if (!window.QNA.isLtrContent(contentLang)) {
+    root.style.removeProperty('--qna-logo-inline-start');
+    return null;
+  }
+
+  const logo = document.querySelector('.qna-logo');
+  if (!logo) return null;
+
+  root.style.removeProperty('--qna-logo-inline-start');
+  const styles = getComputedStyle(logo);
+  const baseLeft = parseFloat(styles.left) || 0;
+  const width = parseFloat(styles.width) || 0;
+  const mirroredLeft = CANVAS_WIDTH - baseLeft - width;
+
+  root.style.setProperty('--qna-logo-inline-start', mirroredLeft + 'px');
+  return mirroredLeft;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyMirroredQnaLogo = applyMirroredQnaLogo;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-mirrored-qna-logo.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-background-language.js">// Swaps in an English background asset on templates whose QNA mark is baked
+// into the background image.
+//
+// Six templates (post, amir-post, amir-post-grey, amir-call-post,
+// excellency-call-post, phone-call-post) have no logo element at all — the mark
+// is painted into background.png. There is nothing for CSS to move, so English
+// needs its own artwork with the mark already on the left.
+//
+// The swap is probe-then-apply, never apply-then-hope: the English file is
+// loaded into a detached Image first and the visible background is only
+// repointed once that load succeeds. A template with no English asset yet keeps
+// its Arabic background and renders exactly as it does today, so this can ship
+// before any artwork exists and each file starts working the moment it is
+// dropped in. A failed probe is remembered so a missing asset is not re-fetched
+// on every language flip.
+//
+// Naming convention for the artwork: alongside `background.png`, add
+// `background-en.png` in the same folder (same size, same everything, mark
+// mirrored). The extension is taken from whatever the template already uses.
+const englishBackgroundProbes = {};
+
+function applyBackgroundLanguage(contentLang) {
+  const canvasBackgrounds = document.querySelectorAll('.canvas-bg');
+  if (!canvasBackgrounds.length) return;
+
+  canvasBackgrounds.forEach(img => {
+    // Remember the authored source once, so Arabic can always be restored
+    // exactly rather than reconstructed.
+    if (!img.dataset.bgDefault) img.dataset.bgDefault = img.getAttribute('src') || '';
+    const original = img.dataset.bgDefault;
+    if (!original) return;
+
+    if (!window.QNA.isLtrContent(contentLang)) {
+      if (img.getAttribute('src') !== original) img.setAttribute('src', original);
+      return;
+    }
+
+    const englishSource = original.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '-en$1$2');
+    if (englishBackgroundProbes[englishSource] === false) return;   // known missing
+    if (englishBackgroundProbes[englishSource] === true) {
+      img.setAttribute('src', englishSource);
+      return;
+    }
+
+    const probe = new Image();
+    probe.onload = () => {
+      englishBackgroundProbes[englishSource] = true;
+      if (window.QNA.isLtrContent(window.QNA.contentLang)) {
+        img.setAttribute('src', englishSource);
+      }
+    };
+    probe.onerror = () => {
+      // No English artwork for this template yet — keep the Arabic background.
+      englishBackgroundProbes[englishSource] = false;
+    };
+    probe.src = englishSource;
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyBackgroundLanguage = applyBackgroundLanguage;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-background-language.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-image-placeholder-language.js">// Translates the "drop an image here" prompt shown inside an empty photo frame.
+//
+// This prompt is never exported - it disappears the moment an image is added,
+// and is hidden during render - but it is the largest piece of text on an empty
+// canvas, so leaving it in Arabic made the whole preview look untranslated even
+// when everything around it had been done.
+//
+// The wording differs per template (a flag, one image, several images), so the
+// English text lives in the template's own markup as data-placeholder-en rather
+// than in a table here. This function only performs the swap. The authored
+// Arabic is captured into data-placeholder-ar on first run, so switching back
+// restores it exactly rather than reconstructing it.
+function applyImagePlaceholderLanguage(contentLang) {
+  const el = document.getElementById('placeholder');
+  if (!el) return;
+
+  if (!el.dataset.placeholderAr) el.dataset.placeholderAr = el.textContent.trim();
+
+  const lang = String(contentLang || '').toLowerCase();
+  if (window.QNA && typeof window.QNA.getForeignImagePlaceholderPrompt === 'function') {
+    const foreignPrompt = window.QNA.getForeignImagePlaceholderPrompt(lang);
+    if (foreignPrompt) {
+      el.textContent = foreignPrompt;
+      return;
+    }
+  }
+
+  const english = el.dataset.placeholderEn;
+  if (!english) return;
+
+  el.textContent = window.QNA.isLtrContent(lang)
+    ? english
+    : el.dataset.placeholderAr;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyImagePlaceholderLanguage = applyImagePlaceholderLanguage;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-image-placeholder-language.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/set-template-content-language.js">// The setter every template exposes so the editor (and the server renderers)
+// can switch a post between English and Arabic through the same window.QNA.set*
+// interface used by every other field.
+//
+// Templates with extra direction-sensitive parts register a hook by defining
+// window.QNA.applyT2AnchorDirection (51) - this function calls whatever hooks
+// exist, so templates without them need no code at all.
+window.QNA = window.QNA || {};
+window.QNA.setContentLanguage = function setTemplateContentLanguage(lang) {
+  const validLangs = ['en', 'ar', 'fr', 'de', 'es', 'ru'];
+  const normalized = validLangs.includes(String(lang || '').toLowerCase()) ? String(lang || '').toLowerCase() : 'ar';
+
+  window.QNA.contentLang = normalized;
+
+  window.QNA.applyContentDirectionToDocument(normalized);
+
+  if (typeof window.QNA.applyT2AnchorDirection === 'function') {
+    window.QNA.applyT2AnchorDirection(normalized);
+  }
+  // Logo and background are how a template expresses direction outside of text:
+  // templates with a logo element mirror it, templates with the mark baked into
+  // background.png swap to English artwork instead.
+  window.QNA.applyMirroredQnaLogo(normalized);
+  window.QNA.applyBackgroundLanguage(normalized);
+  window.QNA.applyImagePlaceholderLanguage(normalized);
+  if (typeof window.QNA.applyMirroredDatePill === 'function') {
+    window.QNA.applyMirroredDatePill(normalized);
+  }
+  if (typeof window.QNA.applyPreviewPlaceholderLanguage === 'function') {
+    window.QNA.applyPreviewPlaceholderLanguage(normalized);
+  }
+
+  // Text already on the page was laid out for the previous direction, so any
+  // template that measures and re-wraps its own text must redo that work now.
+  if (typeof window.QNA.setHeadline === 'function' && window.QNA.currentHeadlineText !== undefined) {
+    window.QNA.setHeadline(window.QNA.currentHeadlineText);
+  }
+  if (typeof window.QNA.adjustT2FontSize === 'function') {
+    window.QNA.adjustT2FontSize();
+  }
+  if (typeof window.QNA.fitDateText === 'function') {
+    window.QNA.fitDateText();
+  }
+
+  return normalized;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/set-template-content-language.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-image.js?v=1796804420105">window.QNA.setImage = function(dataUrlOrPath) {
+  const photo = document.getElementById('userPhoto');
+  const ph = document.getElementById('placeholder');
+  const wrap = document.getElementById('photoWrap');
+  if (!dataUrlOrPath) {
+    if (photo) {
+      photo.style.display = 'none';
+      photo.removeAttribute('src');
+    }
+    if (wrap) wrap.classList.add('no-image');
+    if (ph) ph.style.display = '';
+    return;
+  }
+  if (photo) {
+    photo.onload = function() {
+      // Read current scale and update frame shifting variables based on the new image aspect ratio
+      const picScaleEl = window.parent.document.getElementById('picScale');
+      const scaleVal = picScaleEl ? (parseFloat(picScaleEl.value) || 100) : 100;
+      if (window.QNA.setPhotoFrame) {
+        window.QNA.setPhotoFrame(0, scaleVal, 0);
+      }
+    };
+    photo.src = dataUrlOrPath;
+    photo.style.display = '';
+  }
+  if (wrap) wrap.classList.remove('no-image');
+  if (ph) ph.style.display = 'none';
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-image.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-headline.js?v=1796804420105">window.QNA.setHeadline = function(text) {
+  const headline = document.getElementById('headline');
+  if (headline) {
+    headline.textContent = text || '';
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-headline.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-date.js?v=1796804420105">window.QNA.setDate = function(text) {
+  const dateEl = document.getElementById('date');
+  if (dateEl) {
+    dateEl.textContent = text || '';
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-date.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-headline-size.js?v=1796804420105">window.QNA.setHeadlineSize = function(pt) {
+  const headline = document.getElementById('headline');
+  if (!headline) return;
+  const value = parseFloat(pt);
+  const safe = Math.max(11, Math.min(15, isNaN(value) ? 13 : value));
+  headline.style.setProperty('--headline-font-size', (38 * (safe / 13)) + 'px');
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-headline-size.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-photo-frame.js?v=1796804420105">window.QNA.setPhotoFrame = function(heightPx, scalePercent, gapPx) {
+  const wrap = document.getElementById('photoWrap');
+  if (!wrap) return;
+  const scale = Math.max(0.5, Math.min(2.0, (parseFloat(scalePercent) || 100) / 100));
+  
+  // Outer frame dimensions must remain fixed to perfectly fit the background white space
+  wrap.style.setProperty('--photo-width', '365px');
+  wrap.style.setProperty('--photo-height', '258px');
+  wrap.style.setProperty('--photo-left', '52px');
+  wrap.style.setProperty('--photo-top', '331px');
+  
+  // Dynamic scale is applied as a CSS transform scale inside the fixed frame container
+  wrap.style.setProperty('--image-scale', scale);
+  
+  // Also recalculate shift X and Y based on new scale
+  const photo = document.getElementById('userPhoto');
+  if (photo) {
+    const xPct = parseFloat(photo.getAttribute('data-x-pct')) || 50;
+    const yPct = parseFloat(photo.getAttribute('data-y-pct')) || 50;
+    const aspect = (photo.naturalWidth && photo.naturalHeight) ? (photo.naturalWidth / photo.naturalHeight) : (365 / 258);
+    const renderedWidth = 258 * aspect;
+    const shiftX = (0.5 - xPct / 100) * Math.max(0, renderedWidth * scale - 365);
+    const shiftY = (0.5 - yPct / 100) * Math.max(0, 258 * scale - 258);
+    photo.style.setProperty('--image-shift-x', shiftX + 'px');
+    photo.style.setProperty('--image-shift-y', shiftY + 'px');
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-photo-frame.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-photo-height.js?v=1796804420105">window.QNA.setPhotoHeight = function(px) {
+  if (window.QNA.setPhotoFrame) {
+    window.QNA.setPhotoFrame(px, 100);
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-photo-height.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-image-position.js?v=1796804420105">window.QNA.setImagePosition = function(yPercent) {
+  const photo = document.getElementById('userPhoto');
+  if (!photo) return;
+  const y = Math.max(0, Math.min(100, parseFloat(yPercent)));
+  const pct = isNaN(y) ? 50 : y;
+  photo.setAttribute('data-y-pct', pct);
+
+  // Read current scale from parent slider or default to 100
+  const picScaleEl = window.parent.document.getElementById('picScale');
+  const scaleVal = picScaleEl ? (parseFloat(picScaleEl.value) || 100) : 100;
+  const scale = scaleVal / 100;
+
+  // Calculate shift in pixels (height is 258px)
+  const shiftY = (0.5 - pct / 100) * Math.max(0, 258 * scale - 258);
+  photo.style.setProperty('--image-shift-y', shiftY + 'px');
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-image-position.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-image-x-position.js?v=1796804420105">window.QNA.setImageXPosition = function(xPercent) {
+  const photo = document.getElementById('userPhoto');
+  if (!photo) return;
+  const x = Math.max(0, Math.min(100, parseFloat(xPercent)));
+  const pct = isNaN(x) ? 50 : x;
+  photo.setAttribute('data-x-pct', pct);
+
+  // Read current scale from parent slider or default to 100
+  const picScaleEl = window.parent.document.getElementById('picScale');
+  const scaleVal = picScaleEl ? (parseFloat(picScaleEl.value) || 100) : 100;
+  const scale = scaleVal / 100;
+
+  // Calculate shift in pixels using aspect-ratio-scaled width (height is 258px)
+  const aspect = (photo.naturalWidth && photo.naturalHeight) ? (photo.naturalWidth / photo.naturalHeight) : (365 / 258);
+  const renderedWidth = 258 * aspect;
+  const shiftX = (0.5 - pct / 100) * Math.max(0, renderedWidth * scale - 365);
+  photo.style.setProperty('--image-shift-x', shiftX + 'px');
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-image-x-position.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-render-mode.js?v=1796804420105">window.QNA.setRenderMode = function(on) {
+  const ph = document.getElementById('placeholder');
+  if (ph) {
+    ph.style.display = on ? 'none' : '';
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-render-mode.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/set-all.js?v=1796804420105">window.QNA.setAll = function(data) {
+  if ('headline' in data) {
+    this.setHeadline(data.headline);
+  }
+  if ('date' in data) {
+    this.setDate(data.date);
+  }
+  if ('image' in data) {
+    this.setImage(data.image);
+  }
+  if ('photoHeight' in data || 'picScale' in data || 'textGap' in data) {
+    this.setPhotoFrame(data.photoHeight, data.picScale || 100, data.textGap || 0);
+  }
+  if ('imageY' in data) {
+    this.setImagePosition(data.imageY);
+  }
+  if ('imageX' in data) {
+    this.setImageXPosition(data.imageX);
+  }
+  if ('textSize' in data) {
+    this.setHeadlineSize(data.textSize);
+  }
+  if ('renderMode' in data) {
+    this.setRenderMode(data.renderMode);
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/set-all.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/ready.js?v=1796804420105">window.QNA.ready = async function() {
+  for (const image of document.images) {
+    if (!image.src || image.src.endsWith('/')) continue;
+    try {
+      await image.decode();
+    } catch (_) {
+      // Failed decodes must not block rendering of other content
+    }
+  }
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/ready.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/phone-call-post/js/apply-query-params.js?v=1796804420105">(function() {
+  const params = new URLSearchParams(location.search);
+  const data = {};
+  // Direction first: the 51 headline measures and wraps its own text, so it must
+  // know which script it is laying out before setAll supplies the text.
+  if (window.QNA && typeof window.QNA.setContentLanguage === 'function') {
+    window.QNA.setContentLanguage(params.get('contentLang') || 'ar');
+  }
+  if (params.has('headline')) data.headline = params.get('headline');
+  if (params.has('date')) data.date = params.get('date');
+  if (params.has('image')) data.image = params.get('image');
+  if (params.has('photoHeight')) data.photoHeight = params.get('photoHeight');
+  if (params.has('picScale')) data.picScale = params.get('picScale');
+  if (params.has('textGap')) data.textGap = params.get('textGap');
+  if (params.has('imageY')) data.imageY = params.get('imageY');
+  if (params.has('imageX')) data.imageX = params.get('imageX');
+  if (params.has('textSize')) data.textSize = params.get('textSize');
+  if (params.has('renderMode')) data.renderMode = params.get('renderMode') === '1';
+
+  if (window.QNA && window.QNA.setAll) {
+    window.QNA.setAll(data);
+  }
+})();
+
+//# sourceURL=/sos-qna-editor/templates/phone-call-post/js/apply-query-params.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/install-date-text-fitter.js">// Keeps the printed date inside its box on every template.
+//
+// The date boxes were sized for Arabic: 114px on the Amir templates, 166px on
+// post, 186px on the 51 pill. English dates are considerably longer -
+// "Wednesday 19 September 2026" against "الأربعاء 19 سبتمبر 2026" - so at the
+// authored font size they either spill outside the box (the templates using
+// white-space: nowrap without overflow: hidden) or are silently clipped (the 51
+// pill, which does hide overflow). Both are wrong; the font is stepped down
+// until the text fits instead.
+//
+// Width is measured with a Range over the element's own text rather than
+// scrollWidth, because scrollWidth only reports overflow on elements that clip
+// it - which most of these boxes do not.
+//
+// This installs an observer instead of calling into each template's setDate.
+// Every template gets the behaviour without a single existing setter being
+// edited, and the fit re-runs whenever the date changes for any reason: the
+// user picking a date, the language flipping, or the daily auto-refresh.
+window.QNA.installDateTextFitter = function installDateTextFitter() {
+  const box = document.getElementById('dateBox') || document.getElementById('date');
+  if (!box) return;
+
+  const baseFontSize = parseFloat(getComputedStyle(box).fontSize) || 20;
+  const MIN_FONT_SIZE = 11;
+
+  function textWidth() {
+    const range = document.createRange();
+    range.selectNodeContents(box);
+    return range.getBoundingClientRect().width;
+  }
+
+  function fit() {
+    if (!box.textContent.trim()) return;
+
+    const styles = getComputedStyle(box);
+    const inner = box.clientWidth
+      - parseFloat(styles.paddingLeft || 0)
+      - parseFloat(styles.paddingRight || 0);
+    if (!inner || inner <= 0) return;
+
+    let fontSize = baseFontSize;
+    box.style.fontSize = fontSize + 'px';
+
+    // Arabic dates already fit at the authored size, so this loop does not run
+    // for them and Arabic rendering is untouched.
+    while (textWidth() > inner && fontSize > MIN_FONT_SIZE) {
+      fontSize -= 0.5;
+      box.style.fontSize = fontSize + 'px';
+    }
+  }
+
+  window.QNA.fitDateText = fit;
+  fit();
+
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(fit).observe(box, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  }
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-date-text-fitter.js
+</script>
+  <script>window.QNA.installDateTextFitter();</script>
+</body>
+</html>

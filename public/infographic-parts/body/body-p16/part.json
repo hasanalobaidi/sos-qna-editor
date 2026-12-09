@@ -1,0 +1,106 @@
+{
+ "id": "body-p16",
+ "area": "body",
+ "nameAr": "شريطان عنابي وبيج",
+ "groups": [
+  "general"
+ ],
+ "band": [
+  447,
+  897
+ ],
+ "sourcePage": 24,
+ "decor": "/sos-qna-editor/public/infographic-parts/body/body-p16/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "body_sub1",
+   "label": "العنوان الفرعي 1",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    157.19,
+    477.0,
+    771.17,
+    52.02
+   ],
+   "font": "regular",
+   "size": 33.126,
+   "lead": 69.164,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 33.9,
+   "lines": 1,
+   "shapes": [
+    {
+     "box": [
+      146.0,
+      477.0,
+      793.5,
+      52.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p16/shape-body_sub1-1.png?v=909d1e37",
+     "z": 1,
+     "link": "shape"
+    }
+   ]
+  },
+  {
+   "key": "body_sub2",
+   "label": "العنوان الفرعي 2",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    235.1,
+    553.91,
+    615.35,
+    52.02
+   ],
+   "font": "regular",
+   "size": 33.126,
+   "lead": 69.164,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 33.89,
+   "lines": 1,
+   "shapes": [
+    {
+     "box": [
+      224.0,
+      553.5,
+      637.5,
+      52.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p16/shape-body_sub2-1.png?v=8da93aee",
+     "z": 3,
+     "link": "shape"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [
+  {
+   "key": "body_obj1",
+   "label": "عنصر 1",
+   "box": [
+    148.5,
+    537.0,
+    788.5,
+    2.0
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/body/body-p16/obj-1.png?v=cdfa9cf7",
+   "z": 2
+  },
+  {
+   "key": "body_obj2",
+   "label": "عنصر 2",
+   "box": [
+    226.5,
+    614.0,
+    632.5,
+    2.0
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/body/body-p16/obj-2.png?v=9872a101",
+   "z": 4
+  }
+ ],
+ "objectsSplit": true
+}

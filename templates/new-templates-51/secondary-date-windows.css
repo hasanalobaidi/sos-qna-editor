@@ -1,0 +1,5 @@
+/* Keep the secondary date background fixed; shift its flex text down 3px on Windows only. */
+.canvas.secondary-page .date-box {
+  padding-top: var(--qna-51-secondary-date-text-offset, 0px);
+  padding-bottom: calc(5px - var(--qna-51-secondary-date-text-offset, 0px));
+}

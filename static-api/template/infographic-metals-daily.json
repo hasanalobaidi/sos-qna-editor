@@ -1,0 +1,21 @@
+{
+  "name": "infographic-metals-daily",
+  "displayNameAr": "أسعار المعادن اليوم",
+  "displayName": "أسعار المعادن اليوم",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": { "width": 1080, "height": 1350 },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/أسعــار المعــــادن اليـــــوم/أسعار المعادن يومي info.idml",
+  "fields": {
+    "date": { "type": "auto-date", "label": "التاريخ", "default": "", "multiline": false },
+    "buy1": { "type": "text", "label": "الذهب — سعر الشراء", "default": "0000.00000", "multiline": false },
+    "sell1": { "type": "text", "label": "الذهب — سعر البيع", "default": "0000.00000", "multiline": false },
+    "change1": { "type": "text", "label": "الذهب — نسبة التغير % (تُحسب من سعر البيع مقارنة بنشرة يوم العمل السابق)", "default": "0.00", "multiline": false },
+    "buy2": { "type": "text", "label": "الفضة — سعر الشراء", "default": "00.00000", "multiline": false },
+    "sell2": { "type": "text", "label": "الفضة — سعر البيع", "default": "00.00000", "multiline": false },
+    "change2": { "type": "text", "label": "الفضة — نسبة التغير %", "default": "0.00", "multiline": false },
+    "buy0": { "type": "text", "label": "البلاتين — سعر الشراء", "default": "0000.00000", "multiline": false },
+    "sell0": { "type": "text", "label": "البلاتين — سعر البيع", "default": "0000.00000", "multiline": false },
+    "change0": { "type": "text", "label": "البلاتين — نسبة التغير %", "default": "0.00", "multiline": false }
+  }
+}

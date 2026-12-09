@@ -1,0 +1,86 @@
+{
+  "name": "infographic-qse-index-story",
+  "displayNameAr": "افتتاح البورصة — ستوري",
+  "displayName": "افتتاح البورصة — ستوري",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/البورصة/افتتاح البورصة/ افتتاح بورصــــة قطــــر Story/ افتتاح بورصــــة قطــــر ستوري.idml",
+  "fields": {
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "direction": {
+      "type": "text",
+      "label": "الحركة (ربح / خسر) — تحدد لون السهم",
+      "default": "ربح",
+      "multiline": false
+    },
+    "change": {
+      "type": "text",
+      "label": "عدد النقاط",
+      "default": "00.00",
+      "multiline": false
+    },
+    "arrow": {
+      "type": "text",
+      "label": "اتجاه السهم (تلقائي / أعلى / أسفل)",
+      "default": "تلقائي",
+      "multiline": false
+    },
+    "index": {
+      "type": "text",
+      "label": "مستوى المؤشر العام",
+      "default": "00000",
+      "multiline": false
+    },
+    "sector0": {
+      "type": "text",
+      "label": "قطاع النقل %",
+      "default": "0.00 %",
+      "multiline": false
+    },
+    "sector1": {
+      "type": "text",
+      "label": "قطاع الصناعة %",
+      "default": "0.00 %",
+      "multiline": false
+    },
+    "sector2": {
+      "type": "text",
+      "label": "القطاع العقاري %",
+      "default": "0.00 %",
+      "multiline": false
+    },
+    "sector3": {
+      "type": "text",
+      "label": "الخدمات والسلع الاستهلاكية %",
+      "default": "0.00 %",
+      "multiline": false
+    },
+    "sector4": {
+      "type": "text",
+      "label": "قطاع البنوك والخدمات المالية %",
+      "default": "0.00 %",
+      "multiline": false
+    },
+    "sector5": {
+      "type": "text",
+      "label": "قطاع التأمين %",
+      "default": "0.00 %",
+      "multiline": false
+    },
+    "sector6": {
+      "type": "text",
+      "label": "قطاع الاتصالات %",
+      "default": "0.00 %",
+      "multiline": false
+    }
+  }
+}

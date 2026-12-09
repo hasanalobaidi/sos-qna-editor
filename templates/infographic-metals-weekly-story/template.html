@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-metals-weekly-story"><head><meta charset="utf-8"><title>infographic-metals-weekly-story</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار المعادن في الأسبوع» — ستوري — الثوابت / Nov 2026 / اسبوعي (Arabic Story 1080x1920, Hasan 4 Nov 2026).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/اسبوعي/أسعــار المعــــادن في الأسبوع/المعادن اسبوعي ستوري/أسعــار المعــــادن الاسبوعي ستوري.idml). plate.png = its data-off export: title, «في السوق القطرية», the three metal
+   bars, buy / sell labels and the approved white November 2026 footer. The page draws the week's date line (field
+   «week_date», the THURSDAY of the week: «الخميس 29 أكتوبر 2026») and the six prices of QNA's metals bulletin of that day.
+   Same type and inks as the daily «أسعار المعادن اليوم» (DIN Bold 48.49 px, PANTONE 1955 C #88123D; date DIN Medium
+   24.95 px QNA Gray #595959); the six prices share one size (render-metals-weekly-values.js). Price boxes are 204 px wide (his sample ink is 198 px at 48.49 px),
+   centred on the designer's sample ink (x 809 – 1013; bar x 794 – 1020) inside the price bar, so a 4-digit gold / platinum
+   price keeps his margins and shrinks if needed; every baseline measured on his data-on export (4 Nov 2026). */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{width:1080px;height:1920px;background:url('/sos-qna-editor/templates/infographic-metals-weekly-story/assets/plate.png') center/100% 100% no-repeat}
+.mw-bold{font-family:din;font-weight:700;line-height:1}
+.mw-price{left:809.0px;width:204px;height:110px;color:#88123D}
+.layer[data-field=week_date],.layer[data-field=week_date] .qna-baseline-run{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+<div class="layer label" data-field="week_date" data-baseline="463.0" data-size="24.95" style="font-family:dinmd;line-height:1;left:323.5px;top:432.5px;width:432.9px;height:70px;color:#595959"></div>
+<div class="layer label mw-bold mw-price" data-field="buy1" data-baseline="779.0" data-field-managed="1" data-size="48.49" style="top:718.0px"></div>
+<div class="layer label mw-bold mw-price" data-field="sell1" data-baseline="878.0" data-field-managed="1" data-size="48.49" style="top:817.0px"></div>
+<div class="layer label mw-bold mw-price" data-field="buy2" data-baseline="1181.0" data-field-managed="1" data-size="48.49" style="top:1120.0px"></div>
+<div class="layer label mw-bold mw-price" data-field="sell2" data-baseline="1284.0" data-field-managed="1" data-size="48.49" style="top:1223.0px"></div>
+<div class="layer label mw-bold mw-price" data-field="buy0" data-baseline="1599.0" data-field-managed="1" data-size="48.49" style="top:1538.0px"></div>
+<div class="layer label mw-bold mw-price" data-field="sell0" data-baseline="1697.0" data-field-managed="1" data-size="48.49" style="top:1636.0px"></div>
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/metals-weekly/init-metals-weekly.js?v=20261104_1"></script>
+</body></html>

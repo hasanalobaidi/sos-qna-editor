@@ -1,0 +1,15 @@
+{
+  "name": "infographic-fuel-monthly",
+  "displayNameAr": "أسعار الوقود",
+  "displayName": "أسعار الوقود",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": { "width": 1080, "height": 1350 },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/شهري/أسعار الوقود/أسعار الوقود.idml",
+  "fields": {
+    "month": { "type": "text", "label": "الشهر (مثال: ديسمبر) — «تعلن أسعار الوقود لشهر …»", "default": "", "multiline": false },
+    "price91": { "type": "text", "label": "ممتاز 91 — ر.ق/لتر", "default": "", "multiline": false },
+    "price95": { "type": "text", "label": "سوبر 95 — ر.ق/لتر", "default": "", "multiline": false },
+    "priceDiesel": { "type": "text", "label": "ديزل — ر.ق/لتر", "default": "", "multiline": false }
+  }
+}

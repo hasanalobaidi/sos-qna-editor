@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-stock-weekly"><head><meta charset="utf-8"><title>infographic-stock-weekly</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «بورصة قطر في أسبوع» — v3.10.67, built from Hasan's artwork
+   (Infographics/الثوابت/الأسبوعي/بورصة قطر في أسبوع/بورصة قطر في أسبوع .idml, page 1 = 1080×1350 pt, 1pt = 1px).
+   The background IS the designer's own data-off export (« data off بورصة قطر في أسبوع .jpg"): logos, headline,
+   table headings, rules, gold boxes and footer are the artwork itself. This page only draws the weekly numbers.
+   Positions are calibrated for desktop browsers (macOS Chrome, the Method 1 export, measured on Hasan's Mac
+   2026-10-08); headless Linux (+6 px) and Windows PCs (+2 px, Hasan: 2–3 px higher than his Mac) are moved by apply-stock-weekly-platform-offset.js. The four counters
+   are centred in their gold boxes (Hasan 2026-10-08). Boxes are tall enough that the fit-to-box shrink never
+   triggers on macOS (its DIN line is ~1.37 × the font size).
+   Sizes and fonts from the IDML: week line 35 Regular; market numbers 26 Bold; company names 23 Medium;
+   percentages 26 Medium; counters 34.68 Bold; all white. Positions calibrated against « data on …jpg". */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');font-weight:500}
+#infographicCanvas{position:relative;width:1080px;height:1350px;overflow:hidden;background:url('/sos-qna-editor/templates/infographic-stock-weekly/assets/background.jpg?v=20261007_1') center/100% 100% no-repeat;color:#ffffff}
+.sw-reg{font-family:din;font-weight:400}
+.sw-med{font-family:dinm,din;font-weight:500}
+.sw-bold{font-family:din;font-weight:700}
+.sw-ltr{direction:ltr;unicode-bidi:isolate}
+.sw-right{justify-content:flex-start;text-align:right}
+.sw-left{justify-content:flex-start;text-align:left}
+.sw-line{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+
+<!-- الأسبوع: «13 سبتمبر - 17 سبتمبر 2026» -->
+<div class="layer label sw-reg sw-line" data-field="week_range" data-size="35" style="left:182px;top:272px;width:716px;height:52px;line-height:52px"></div>
+
+<!-- المؤشر العام · التغيير (نقاط + نسبة) · حجم تداول الأسهم · قيمة التداول · عدد الصفقات -->
+<div class="layer label sw-bold sw-line" data-field="index" data-size="26" style="left:866px;top:429px;width:152px;height:40px;line-height:40px"></div>
+<div class="layer label sw-bold sw-line sw-ltr sw-right" data-field="change_points" data-size="26" style="left:723px;top:415px;width:122px;height:40px;line-height:40px;justify-content:flex-end;text-align:right"></div>
+<div class="layer label sw-bold sw-line sw-ltr sw-right" data-field="change_percent" data-size="26" style="left:723px;top:443px;width:122px;height:40px;line-height:40px;justify-content:flex-end;text-align:right"></div>
+<div class="layer label sw-bold sw-line" data-field="volume" data-size="26" style="left:502px;top:429px;width:203px;height:40px;line-height:40px"></div>
+<div class="layer label sw-bold sw-line" data-field="value" data-size="26" style="left:242px;top:429px;width:240px;height:40px;line-height:40px"></div>
+<div class="layer label sw-bold sw-line" data-field="trades" data-size="26" style="left:62px;top:429px;width:151px;height:40px;line-height:40px"></div>
+
+<!-- الشركات الأكثر ربحاً (يمين): الاسم + النسبة -->
+<div class="layer label sw-med sw-line sw-right" data-field="gainer_name_0" data-size="23" style="left:742px;top:602px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="gainer_pct_0" data-size="26" style="left:617px;top:603px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="gainer_name_1" data-size="23" style="left:742px;top:673px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="gainer_pct_1" data-size="26" style="left:617px;top:675px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="gainer_name_2" data-size="23" style="left:742px;top:750px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="gainer_pct_2" data-size="26" style="left:617px;top:751px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="gainer_name_3" data-size="23" style="left:742px;top:832px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="gainer_pct_3" data-size="26" style="left:617px;top:832px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="gainer_name_4" data-size="23" style="left:742px;top:907px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="gainer_pct_4" data-size="26" style="left:617px;top:909px;width:110px;height:40px;line-height:40px"></div>
+
+<!-- الشركات الأكثر خسارة (يسار): الاسم + النسبة -->
+<div class="layer label sw-med sw-line sw-right" data-field="loser_name_0" data-size="23" style="left:172px;top:602px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="loser_pct_0" data-size="26" style="left:46px;top:603px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="loser_name_1" data-size="23" style="left:172px;top:673px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="loser_pct_1" data-size="26" style="left:46px;top:675px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="loser_name_2" data-size="23" style="left:172px;top:750px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="loser_pct_2" data-size="26" style="left:46px;top:751px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="loser_name_3" data-size="23" style="left:172px;top:832px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="loser_pct_3" data-size="26" style="left:46px;top:832px;width:110px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-right" data-field="loser_name_4" data-size="23" style="left:172px;top:907px;width:291px;height:40px;line-height:40px"></div>
+<div class="layer label sw-med sw-line sw-ltr sw-left" data-field="loser_pct_4" data-size="26" style="left:46px;top:909px;width:110px;height:40px;line-height:40px"></div>
+
+<!-- العدادات داخل المربعات الذهبية -->
+<div class="layer label sw-bold sw-line" data-field="traded_count" data-size="35" style="left:784px;top:1026px;width:70px;height:52px;line-height:52px"></div>
+<div class="layer label sw-bold sw-line" data-field="gainers_count" data-size="35" style="left:453px;top:1026px;width:70px;height:52px;line-height:52px"></div>
+<div class="layer label sw-bold sw-line" data-field="unchanged_count" data-size="35" style="left:784px;top:1108px;width:70px;height:52px;line-height:52px"></div>
+<div class="layer label sw-bold sw-line" data-field="losers_count" data-size="35" style="left:453px;top:1108px;width:70px;height:52px;line-height:52px"></div>
+
+</main>
+<script src="/sos-qna-editor/public/js/infographics/apply-stock-weekly-platform-offset.js?v=20261023_v31193"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20261001_en_nog_1"></script>
+</body></html>

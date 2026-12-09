@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-daily-currency"><head><meta charset="utf-8"><title>infographic-daily-currency</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار العملات» — Built on the approved 1080x1350 artwork plate
+   (Infographics/الثوابت/اليومي/أسعار العملات/أسعار العملات data off.png).
+   Coordinates and typography extracted directly from InDesign IDML. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');font-weight:500}
+#infographicCanvas{position:relative;width:1080px;height:1350px;overflow:hidden;background:url('/sos-qna-editor/templates/infographic-daily-currency/assets/background.png') center/100% 100% no-repeat}
+.cr-date{font-family:dinm,din;font-weight:500;color:#58595b;text-align:center;justify-content:center;line-height:40px}
+.cr-price{font-family:din;font-weight:700;color:#8A1538;direction:ltr;text-align:center;justify-content:center;line-height:42px}
+</style>
+</head><body><main id="infographicCanvas">
+
+<!-- التاريخ -->
+<div class="layer label cr-date" data-field="date" data-size="29" style="left:0px;top:219px;width:1080px;height:40px"></div>
+
+<!-- الصف الأول: الدولار الأمريكي (يمين) | يورو الاتحاد الأوروبي (وسط) | الجنيه الإسترليني (يسار) -->
+<div class="layer label cr-price" data-field="sell_usd" data-size="33" style="left:756.5px;top:467px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_usd" data-size="33" style="left:756.5px;top:518px;width:130px;height:42px"></div>
+
+<div class="layer label cr-price" data-field="sell_eur" data-size="33" style="left:425px;top:467px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_eur" data-size="33" style="left:425px;top:518px;width:130px;height:42px"></div>
+
+<div class="layer label cr-price" data-field="sell_gbp" data-size="33" style="left:94px;top:467px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_gbp" data-size="33" style="left:94px;top:518px;width:130px;height:42px"></div>
+
+<!-- الصف الثاني: الريال السعودي (يمين) | الليرة التركية (وسط) | الجنيه المصري (يسار) -->
+<div class="layer label cr-price" data-field="sell_sar" data-size="33" style="left:756.5px;top:783px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_sar" data-size="33" style="left:756.5px;top:834px;width:130px;height:42px"></div>
+
+<div class="layer label cr-price" data-field="sell_try" data-size="33" style="left:425px;top:783px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_try" data-size="33" style="left:425px;top:834px;width:130px;height:42px"></div>
+
+<div class="layer label cr-price" data-field="sell_egp" data-size="33" style="left:94px;top:783px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_egp" data-size="33" style="left:94px;top:834px;width:130px;height:42px"></div>
+
+<!-- الصف الثالث: الروبية الهندية (يمين) | اليوان الصيني (وسط) | الين الياباني (يسار) -->
+<div class="layer label cr-price" data-field="sell_inr" data-size="33" style="left:756.5px;top:1099px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_inr" data-size="33" style="left:756.5px;top:1150px;width:130px;height:42px"></div>
+
+<div class="layer label cr-price" data-field="sell_cny" data-size="33" style="left:425px;top:1099px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_cny" data-size="33" style="left:425px;top:1150px;width:130px;height:42px"></div>
+
+<div class="layer label cr-price" data-field="sell_jpy" data-size="33" style="left:94px;top:1099px;width:130px;height:42px"></div>
+<div class="layer label cr-price" data-field="buy_jpy" data-size="33" style="left:94px;top:1150px;width:130px;height:42px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js"></script>
+</body></html>

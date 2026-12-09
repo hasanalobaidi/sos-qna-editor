@@ -1,0 +1,71 @@
+{
+  "id": "infographic-lower-image-report",
+  "name": "infographic-lower-image-report",
+  "displayName": "Report with Lower Landmark Image",
+  "displayNameAr": "تقرير محاور مع صورة سفلية",
+  "category": "infographics",
+  "section": "عام",
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "old-doha-port",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "categoryTag": {
+      "label": "الصفة / الوسم التمهيدي",
+      "type": "text",
+      "multiline": false,
+      "default": "تمهيدي تمهيدي تمهيدي تمهيدي"
+    },
+    "headline": {
+      "label": "العنوان الرئيسي",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي"
+    },
+    "highlightQuote": {
+      "label": "التصريح التمهيدي / المربع المنقط (العنوان 1)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1"
+    },
+    "card1": {
+      "label": "1 (يمين — بطاقة 1)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2"
+    },
+    "card2": {
+      "label": "2 (يسار — بطاقة 1)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3"
+    },
+    "card3": {
+      "label": "3 (يمين — على الخلفية)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4"
+    },
+    "card4": {
+      "label": "4 (يسار — على الخلفية)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5"
+    },
+    "card5": {
+      "label": "5 (يمين — بطاقة 2 للخلفية الموحدة)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6"
+    },
+    "card6": {
+      "label": "6 (يسار — بطاقة 2 للخلفية الموحدة)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7"
+    }
+  },
+  "artworkSource": "Infographics/نموذج 1/InfoSample1.idml"
+}

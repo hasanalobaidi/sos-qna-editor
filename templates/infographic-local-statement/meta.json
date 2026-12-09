@@ -1,0 +1,60 @@
+{
+  "name": "infographic-local-statement",
+  "displayName": "Local Statement Infographic",
+  "displayNameAr": "تصريح مسؤول محلي",
+  "category": "infographics",
+  "section": "محلي",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "clean",
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "صورة المتحدث (اختياري)",
+      "default": ""
+    },
+    "categoryBadge": {
+      "label": "التصنيف / الوسم",
+      "default": "محلي",
+      "type": "text"
+    },
+    "headline": {
+      "label": "العنوان الرئيسي",
+      "default": "العنوان الرئيسي للإنفوجرافيك المحلي هنا بالتفصيل",
+      "type": "text",
+      "multiline": true
+    },
+    "speakerName": {
+      "label": "اسم المتحدث والمنصب",
+      "default": "الاسم والمنصب الرسمي للمسؤول",
+      "type": "text"
+    },
+    "card1": {
+      "label": "المحور الأول / التصريح الأول",
+      "default": "نص المحور الأول أو التصريح الرئيسي هنا متضمناً أهم التفاصيل والمستجدات.",
+      "type": "text",
+      "multiline": true
+    },
+    "card2": {
+      "label": "المحور الثاني / التصريح الثاني",
+      "default": "نص المحور الثاني والتفاصيل الإضافية المكملة للموضوع والقرارات ذات الصلة.",
+      "type": "text",
+      "multiline": true
+    },
+    "card3": {
+      "label": "المحور الثالث / التصريح الثالث",
+      "default": "نص المحور الثالث والأهداف أو الإحصاءات المرتبطة بالمشروع أو المبادرة.",
+      "type": "text",
+      "multiline": true
+    },
+    "card4": {
+      "label": "المحور الرابع (إضافي)",
+      "default": "نص المحور الرابع الإضافي في حال استخدام الخلفية الكاملة بدون صورة سفلية.",
+      "type": "text",
+      "multiline": true
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+ "id": "base-p07",
+ "area": "base",
+ "nameAr": "6 تصريحات قصيرة",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  897,
+  1350
+ ],
+ "sourcePage": 11,
+ "decor": "/sos-qna-editor/public/infographic-parts/base/base-p07/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "base_text1",
+   "label": "النص 1",
+   "default": "عنوان عنوان عنوان \nعنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    748.79,
+    924.47,
+    203.61,
+    106.57
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.83,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      963.5,
+      924.0,
+      37.5,
+      37.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/shape-base_text1-1.png?v=a5dddaf2",
+     "z": 3,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text2",
+   "label": "النص 2",
+   "default": "عنوان عنوان عنوان \nعنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    424.04,
+    924.47,
+    203.62,
+    106.57
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.83,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      637.5,
+      924.0,
+      37.5,
+      37.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/shape-base_text2-1.png?v=05d20d18",
+     "z": 4,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text3",
+   "label": "النص 3",
+   "default": "عنوان عنوان عنوان \nعنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    87.51,
+    924.47,
+    203.62,
+    106.57
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.83,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      300.5,
+      924.0,
+      38.0,
+      37.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/shape-base_text3-1.png?v=f134b2bd",
+     "z": 5,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text4",
+   "label": "النص 4",
+   "default": "عنوان عنوان عنوان \nعنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    748.79,
+    1094.75,
+    203.61,
+    106.57
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.85,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      963.5,
+      1095.0,
+      37.5,
+      36.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/shape-base_text4-1.png?v=ecc1673a",
+     "z": 6,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text5",
+   "label": "النص 5",
+   "default": "عنوان عنوان عنوان \nعنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    424.04,
+    1094.75,
+    203.62,
+    106.57
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.85,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      637.5,
+      1095.0,
+      37.5,
+      36.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/shape-base_text5-1.png?v=41fec4ea",
+     "z": 7,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text6",
+   "label": "النص 6",
+   "default": "عنوان عنوان عنوان \nعنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    87.51,
+    1094.75,
+    203.62,
+    106.57
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.85,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      300.5,
+      1094.5,
+      38.0,
+      37.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/shape-base_text6-1.png?v=b906d0ce",
+     "z": 8,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [
+  {
+   "key": "base_obj1",
+   "label": "عنصر 1",
+   "box": [
+    704.5,
+    897.0,
+    2.5,
+    188.5
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/obj-1.png?v=8eb3840c",
+   "z": 1
+  },
+  {
+   "key": "base_obj2",
+   "label": "عنصر 2",
+   "box": [
+    378.0,
+    897.0,
+    2.0,
+    188.5
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/base/base-p07/obj-2.png?v=e8b0e177",
+   "z": 2
+  }
+ ],
+ "objectsSplit": true
+}

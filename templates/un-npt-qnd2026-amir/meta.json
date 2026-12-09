@@ -1,0 +1,332 @@
+{
+  "name": "un-npt-qnd2026-amir",
+  "displayName": "National Day — Amir Post",
+  "displayNameAr": "اليوم الوطني — منشور الأمير",
+  "variant": "generated",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "background": "background.png",
+  "languages": {
+    "en": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "direction": "ltr",
+          "align": "start",
+          "left": 139
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "fr": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "direction": "ltr",
+          "align": "start",
+          "left": 139
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "de": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "direction": "ltr",
+          "align": "start",
+          "left": 139
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "es": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "direction": "ltr",
+          "align": "start",
+          "left": 139
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    },
+    "ru": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "direction": "ltr",
+          "align": "start",
+          "left": 139
+        },
+        "headline": {
+          "direction": "ltr",
+          "align": "center"
+        }
+      }
+    }
+  },
+  "fields": {},
+  "source": {
+    "workspaceWidth": 1080,
+    "workspaceHeight": 1350,
+    "layers": [
+      {
+        "id": "un-nb-top-bar",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "شريط علوي أزرق",
+        "x": 35,
+        "y": 195,
+        "width": 1010,
+        "height": 20,
+        "originalWidth": 1010,
+        "originalHeight": 20,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "fillColor": "#B18B4B",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 0,
+        "zIndex": 1,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-nb-badge-bg",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "خلفية الشارة الزرقاء",
+        "x": 120,
+        "y": 830,
+        "width": 840,
+        "height": 70,
+        "originalWidth": 840,
+        "originalHeight": 70,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "fillColor": "#B88936",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 16,
+        "shadowBlur": 0,
+        "shadowColor": "#000000",
+        "shadowOpacity": 0,
+        "shadowX": 0,
+        "shadowY": 0,
+        "zIndex": 3,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-nb-photo-frame",
+        "type": "frame",
+        "name": "إطار صورة الخبر",
+        "x": 35,
+        "y": 190,
+        "width": 1010,
+        "height": 588,
+        "originalWidth": 1010,
+        "originalHeight": 588,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "frameRadius": 28,
+        "frameShape": "rect",
+        "borderWidth": 3,
+        "borderColor": "#B18B4B",
+        "bgColor": "#E6E7E8",
+        "fitMode": "cover",
+        "zIndex": 2,
+        "templateRole": "image-slot",
+        "fieldName": "image",
+        "src": "/sos-qna-editor/public/images/new-post-template-photo-placeholder.png"
+      },
+      {
+        "id": "un-nb-badge-text",
+        "type": "text",
+        "name": "نص الشارة الزرقاء",
+        "text": "تعاون دولي لتعزيز جاهزية الأنظمة الصحية",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 34,
+        "color": "#FFFFFF",
+        "letterSpacing": 0,
+        "lineHeight": 1.3,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 840,
+        "autoHeight": true,
+        "x": 120,
+        "y": 850,
+        "width": 840,
+        "height": 44,
+        "scale": 100,
+        "zIndex": 6,
+        "templateRole": "text-field",
+        "fieldName": "badge"
+      },
+      {
+        "id": "un-nb-headline-text",
+        "type": "text",
+        "name": "العنوان الرئيسي",
+        "text": "خطط ومبادرات مشتركة لتحقيق التنمية\nوتعزيز الفرص في المجتمعات النامية",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "letterSpacing": 0,
+        "lineHeight": 1.38,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 876,
+        "autoHeight": true,
+        "x": 132.5,
+        "y": 940,
+        "width": 876,
+        "height": 260,
+        "scale": 100,
+        "zIndex": 7,
+        "templateRole": "text-field",
+        "fieldName": "headline",
+        "digitColor": "#B88936"
+      },
+      {
+        "id": "un-nb-date-text",
+        "type": "text",
+        "name": "التاريخ",
+        "text": "الأربعاء 2 سبتمبر 2026",
+        "fontFamily": "DINNextArabic-Medium",
+        "fontSize": 19.7,
+        "color": "#FFFFFF",
+        "letterSpacing": 0,
+        "lineHeight": 1.4,
+        "direction": "rtl",
+        "align": "start",
+        "boxWidth": 290,
+        "autoHeight": true,
+        "x": 721,
+        "y": 1276,
+        "width": 290,
+        "height": 32,
+        "scale": 100,
+        "zIndex": 8,
+        "templateRole": "date-field",
+        "fieldName": "date"
+      }
+    ]
+  },
+  "status": "published",
+  "categoryGroup": "qnd-2026",
+  "categoryAr": "اليوم الوطني 2026",
+  "categoryEn": "Qatar National Day 2026",
+  "createdAt": "2026-12-04T16:42:02.370Z",
+  "updatedAt": "2026-12-04T16:42:02.370Z",
+  "statusChangedAt": "2026-12-04T16:42:02.370Z",
+  "newPostTemplate": {
+    "baseTemplate": "un-news-blue",
+    "options": {
+      "nameAr": "اليوم الوطني — منشور الأمير",
+      "nameEn": "National Day — Amir Post",
+      "groupAr": "اليوم الوطني 2026",
+      "groupEn": "Qatar National Day 2026",
+      "t2Bg": "#B88936",
+      "t2Text": "#FFFFFF",
+      "accent": "#B18B4B",
+      "borderWidth": 3,
+      "frameRadius": 28,
+      "footer": "background"
+    },
+    "files": {
+      "ar": "background.png",
+      "en": "background-en.png"
+    },
+    "frameTop": 190,
+    "frameHeight": 588,
+    "createdAt": "2026-12-04T16:42:02.370Z",
+    "createdBy": "",
+    "updatedAt": "2026-12-04T16:42:02.370Z"
+  },
+  "fullImageFrame": true,
+  "headlineGap": {
+    "visible": 40,
+    "min": 40,
+    "max": 400,
+    "footerTop": 1282
+  },
+  "t2Limit": {
+    "ltrMaxChars": 60,
+    "ltrMinFontSize": 31
+  },
+  "t2CenterBySize": true,
+  "t2TextShift": 0,
+  "mainTextLtrMin": 8,
+  "t2Toggle": true,
+  "t2HideDefault": true,
+  "layerOverridesLtr": {
+    "un-nb-date-text": {
+      "x": 139,
+      "y": 1281.5
+    }
+  },
+  "layerOverrides": {
+    "un-nb-date-text": {
+      "y": 1281.5
+    }
+  },
+  "contentArea": {
+    "centerX": 570.5,
+    "frameWidth": 908,
+    "textWidth": 876
+  },
+  "logoModeTextBox": {
+    "x": 132.5,
+    "width": 876
+  },
+  "t2Tab": {
+    "width": 848.5,
+    "hidden": 44.5,
+    "visible": 78,
+    "radius": 50,
+    "fontSize": 44.9,
+    "textWidth": 742.5,
+    "tracking": -0.025,
+    "textShift": -4,
+    "logo": {
+      "top": 711.7,
+      "width": 874,
+      "height": 80,
+      "radius": 50,
+      "fontSize": 46.9,
+      "textWidth": 742.5,
+      "tracking": -0.025,
+      "textShift": 0
+    },
+    "textOnly": {
+      "maxWidth": 826,
+      "padding": 57,
+      "height": 86.7,
+      "radius": 47.6,
+      "fontSize": 46.9,
+      "textWidth": 742.5,
+      "tracking": 0,
+      "textShift": 0
+    },
+    "hugPadding": 57
+  }
+}

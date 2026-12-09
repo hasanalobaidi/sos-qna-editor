@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QNA Phone Call Gray Template</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .canvas-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+  }
+
+  .photo-wrap {
+    position: absolute;
+    left: var(--photo-left, 52px);
+    top: var(--photo-top, 331px);
+    width: var(--photo-width, 365px);
+    height: var(--photo-height, 258px);
+    border-radius: 0px 32px 0px 32px;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-wrap img.user-photo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(calc(-50% + var(--image-shift-x, 0px)), calc(-50% + var(--image-shift-y, 0px))) scale(var(--image-scale, 1));
+    width: auto;
+    height: 100%;
+    display: block;
+    user-select: none;
+    z-index: 1;
+  }
+
+  .photo-wrap.no-image {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-family: 'DINNextArabic-Regular', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 26px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .headline {
+    position: absolute;
+    left: 70px;
+    top: 765px;
+    width: 940px;
+    height: 310px;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: var(--headline-font-size, 38px);
+    line-height: 1.7;
+    color: #1d1d1d;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    z-index: 3;
+  }
+
+  .date {
+    position: absolute;
+    left: 600px;
+    top: 1260px;
+    width: 438px;
+    height: 40px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-size: 20px;
+    line-height: 29px;
+    color: #ffffff;
+    /* Stays on the right in English too. This box spans 600->1038px and the
+       social-handles footer runs along the bottom left, so left-aligning the
+       date in English drops it straight on top of the handles. Pinned right in
+       both languages, matching the Arabic edition. */
+    text-align: right;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg" src="/sos-qna-editor/templates/phone-call-post/background.png" alt="">
+
+    <div class="photo-wrap no-image" id="photoWrap">
+      <img class="user-photo" id="userPhoto" src="" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="📷 Click to update the flag">📷 اضغط لتحديث العلم</div>
+    </div>
+
+    <div class="headline" id="headline">سمو الأمير يتلقى اتصالاً هاتفياً من فخامة رئيس الولايات المتحدة الأمريكية</div>
+    <div class="date" id="date">الأربعاء 15 يوليو 2026</div>
+  </div>
+
+  <!-- Modular script setters (strictly one function per file) -->
+  <script>window.QNA = {};</script>
+  <script src="/sos-qna-editor/public/js/is-ltr-content.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/get-content-direction-vars.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-content-direction-to-document.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-background-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-image-placeholder-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/set-template-content-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-image.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-headline.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-date.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-headline-size.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-photo-frame.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-photo-height.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-image-position.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-image-x-position.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-render-mode.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/set-all.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/ready.js"></script>
+  <script src="/sos-qna-editor/templates/phone-call-post/js/apply-query-params.js"></script>
+  <script src="/sos-qna-editor/public/js/install-date-text-fitter.js?v=20260719_content_lang_1"></script>
+  <script>window.QNA.installDateTextFitter();</script>
+</body>
+</html>

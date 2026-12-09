@@ -1,0 +1,43 @@
+{
+  "name": "infographic-sport-standings",
+  "displayName": "League Standings",
+  "displayNameAr": "ترتيب الفرق بعد نهاية الجولة",
+  "category": "infographics",
+  "section": "رياضة",
+  "competition": "دوري نجوم بنك الدوحة",
+  "competitionFolder": "الدوري القطري",
+  "canvas": { "width": 1080, "height": 1350 },
+  "geometry": {
+    "note": "Measured from Infographics/رياضة/table after round.psd (6000x7500), scale 6000/1080 = 5.5556. Do not re-derive by eye.",
+    "rowFirstCenterY": 433.2,
+    "rowPitch": 70.87,
+    "rowCount": 12,
+    "logoCenterX": 896,
+    "nameRightX": 849.6,
+    "nameBoxWidth": 108,
+    "columns": {
+      "played": 671.6,
+      "won": 588.8,
+      "lost": 506.4,
+      "drawn": 426.1,
+      "forGoals": 344.0,
+      "against": 266.6,
+      "goalDiff": 183.9,
+      "points": 102.6
+    },
+    "headline": { "rightX": 839.9, "centerY": 255.2 }
+  },
+  "fields": {
+    "round": {
+      "type": "number",
+      "label": "رقم الجولة",
+      "min": 1,
+      "default": "4"
+    },
+    "standings": {
+      "type": "standings-table",
+      "label": "جدول الترتيب",
+      "default": ""
+    }
+  }
+}

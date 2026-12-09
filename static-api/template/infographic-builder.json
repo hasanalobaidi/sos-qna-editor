@@ -1,0 +1,13 @@
+{
+  "id": "infographic-builder",
+  "name": "infographic-builder",
+  "displayName": "Infographic builder (3 parts)",
+  "displayNameAr": "بناء الإنفوجرافيك",
+  "category": "infographics",
+  "section": "عام",
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "clean",
+  "builder": true,
+  "canvas": { "width": 1080, "height": 1350 },
+  "fields": {}
+}

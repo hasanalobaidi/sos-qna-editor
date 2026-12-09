@@ -1,0 +1,114 @@
+/* v3.10.49 — responsive topbar for the editor page (Post + Infographics share it).
+   Loaded after editor.css and the topbar CSS files; only layout, no colours. */
+
+/* Narrow laptops / tablets landscape: the two centre rows no longer fit beside the brand and the
+   user box, so they move to their own full-width line under them (no overlap). */
+@media (max-width: 1180px) {
+  .topbar-main {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .topbar-center {
+    order: 3;
+    flex: 1 0 100%;
+  }
+}
+
+/* Tablets / phones: the menus never get wider than the screen. A native <select> is as wide as
+   its longest option unless it is allowed to shrink. */
+@media (max-width: 900px) {
+  .topbar-center,
+  .topbar-row,
+  .topbar-row-templates,
+  .topbar-row-actions {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .topbar-row-templates {
+    flex-wrap: wrap;
+    white-space: normal;
+    width: 100%;
+  }
+  .topbar-row-templates .template-picker {
+    flex: 1 1 260px;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: space-between;
+  }
+  .topbar-row-templates .template-picker select {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .topbar-row-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    white-space: normal;
+    justify-content: center;
+    row-gap: 8px;
+  }
+  .topbar-row-actions .topbar-actions {
+    flex: 1 1 160px;
+  }
+  .topbar-row-actions .topbar-actions > .btn-anabi,
+  .topbar-row-actions #btnExportMethod1 {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  .topbar-row-actions .language-picker {
+    flex: 0 1 auto;
+    justify-content: center;
+    margin-inline-start: 0;
+  }
+  .topbar-row-actions .topbar-reset {
+    flex: 1 1 200px;
+    min-height: 44px;
+  }
+}
+
+/* Phones: every control on its own full-width line, in this order:
+   Post templates · Infographics · Save/Export · Language · Clear/New. */
+@media (max-width: 600px) {
+  .topbar-row-templates .template-picker {
+    flex: 1 1 100%;
+  }
+  .topbar-row-actions .topbar-actions,
+  .topbar-row-actions .language-picker,
+  .topbar-row-actions .topbar-reset {
+    flex: 1 1 100%;
+  }
+  .topbar-row-actions .language-picker .chip {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .topbar-row-actions .foreign-lang-dropdown {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .topbar-row-actions .foreign-lang-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Hasan: "we can make each button in 2 lines of text, when needed" — on narrow screens a long
+   label wraps to a second line instead of pushing the row wider than the screen. */
+@media (max-width: 1180px) {
+  .topbar-row-actions .btn,
+  .topbar-row-actions .chip {
+    white-space: normal;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 900px) {
+  /* The menu titles («قوالب المنشورات:», «الانفوجرافيك:») stay on one line; the chosen name gets the room. */
+  .topbar-row-templates .template-picker-label {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+}

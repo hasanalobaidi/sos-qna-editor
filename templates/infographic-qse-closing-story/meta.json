@@ -1,0 +1,194 @@
+{
+  "name": "infographic-qse-closing-story",
+  "displayNameAr": "اغلاق البورصة — ستوري",
+  "displayName": "اغلاق البورصة — ستوري",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/البورصة/اغلاق البورصة/بورصــــة قطــــر Story/بورصــــة قطــــر ستوري.idml",
+  "fields": {
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "index": {
+      "type": "text",
+      "label": "المؤشر العام",
+      "default": "00,000.00",
+      "multiline": false
+    },
+    "change_points": {
+      "type": "text",
+      "label": "نقاط التغيير",
+      "default": "00.000-",
+      "multiline": false
+    },
+    "change_percent": {
+      "type": "text",
+      "label": "نسبة التغيير %",
+      "default": "%0.000-",
+      "multiline": false
+    },
+    "volume": {
+      "type": "text",
+      "label": "حجم التداول",
+      "default": "000,000,000",
+      "multiline": false
+    },
+    "value": {
+      "type": "text",
+      "label": "قيمة التداول (ر.ق)",
+      "default": "000,000,000.000",
+      "multiline": false
+    },
+    "trades": {
+      "type": "text",
+      "label": "عدد الصفقات",
+      "default": "00,000",
+      "multiline": false
+    },
+    "gainer_name_0": {
+      "type": "text",
+      "label": "الرابحة 1 - الشركة",
+      "default": "الاهلي",
+      "multiline": false
+    },
+    "gainer_pct_0": {
+      "type": "text",
+      "label": "الرابحة 1 - النسبة %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_1": {
+      "type": "text",
+      "label": "الرابحة 2 - الشركة",
+      "default": "الاجارة",
+      "multiline": false
+    },
+    "gainer_pct_1": {
+      "type": "text",
+      "label": "الرابحة 2 - النسبة %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_2": {
+      "type": "text",
+      "label": "الرابحة 3 - الشركة",
+      "default": "دلالة",
+      "multiline": false
+    },
+    "gainer_pct_2": {
+      "type": "text",
+      "label": "الرابحة 3 - النسبة %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_3": {
+      "type": "text",
+      "label": "الرابحة 4 - الشركة",
+      "default": "كيو إل إم",
+      "multiline": false
+    },
+    "gainer_pct_3": {
+      "type": "text",
+      "label": "الرابحة 4 - النسبة %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_4": {
+      "type": "text",
+      "label": "الرابحة 5 - الشركة",
+      "default": "بيمه",
+      "multiline": false
+    },
+    "gainer_pct_4": {
+      "type": "text",
+      "label": "الرابحة 5 - النسبة %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "loser_name_0": {
+      "type": "text",
+      "label": "الخاسرة 1 - الشركة",
+      "default": "QNB",
+      "multiline": false
+    },
+    "loser_pct_0": {
+      "type": "text",
+      "label": "الخاسرة 1 - النسبة %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_1": {
+      "type": "text",
+      "label": "الخاسرة 2 - الشركة",
+      "default": "زاد",
+      "multiline": false
+    },
+    "loser_pct_1": {
+      "type": "text",
+      "label": "الخاسرة 2 - النسبة %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_2": {
+      "type": "text",
+      "label": "الخاسرة 3 - الشركة",
+      "default": "صناعات قطر",
+      "multiline": false
+    },
+    "loser_pct_2": {
+      "type": "text",
+      "label": "الخاسرة 3 - النسبة %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_3": {
+      "type": "text",
+      "label": "الخاسرة 4 - الشركة",
+      "default": "Ooredoo",
+      "multiline": false
+    },
+    "loser_pct_3": {
+      "type": "text",
+      "label": "الخاسرة 4 - النسبة %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_4": {
+      "type": "text",
+      "label": "الخاسرة 5 - الشركة",
+      "default": "الفالح",
+      "multiline": false
+    },
+    "loser_pct_4": {
+      "type": "text",
+      "label": "الخاسرة 5 - النسبة %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "gainers_count": {
+      "type": "text",
+      "label": "عدد الشركات الرابحة",
+      "default": "00",
+      "multiline": false
+    },
+    "losers_count": {
+      "type": "text",
+      "label": "عدد الشركات الخاسرة",
+      "default": "00",
+      "multiline": false
+    },
+    "unchanged_count": {
+      "type": "text",
+      "label": "عدد الشركات المستقرة",
+      "default": "00",
+      "multiline": false
+    }
+  }
+}

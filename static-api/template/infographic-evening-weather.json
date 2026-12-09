@@ -1,0 +1,115 @@
+{
+  "name": "infographic-evening-weather",
+  "displayNameAr": "الطقس المسائي",
+  "displayName": "الطقس المسائي",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "headline": {
+      "type": "text",
+      "label": "العنوان",
+      "default": "الطقس المسائي",
+      "multiline": false
+    },
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "period": {
+      "type": "text",
+      "label": "الفترة",
+      "default": "مساءً",
+      "multiline": false
+    },
+    "high0": {
+      "type": "text",
+      "label": "الدوحة العظمى",
+      "default": "—",
+      "multiline": true
+    },
+    "low0": {
+      "type": "text",
+      "label": "الدوحة الصغرى",
+      "default": "—",
+      "multiline": true
+    },
+    "high1": {
+      "type": "text",
+      "label": "الرويس العظمى",
+      "default": "—",
+      "multiline": true
+    },
+    "low1": {
+      "type": "text",
+      "label": "الرويس الصغرى",
+      "default": "—",
+      "multiline": true
+    },
+    "high2": {
+      "type": "text",
+      "label": "الخور العظمى",
+      "default": "—",
+      "multiline": true
+    },
+    "low2": {
+      "type": "text",
+      "label": "الخور الصغرى",
+      "default": "—",
+      "multiline": true
+    },
+    "high3": {
+      "type": "text",
+      "label": "الوكرة العظمى",
+      "default": "—",
+      "multiline": true
+    },
+    "low3": {
+      "type": "text",
+      "label": "الوكرة الصغرى",
+      "default": "—",
+      "multiline": true
+    },
+    "high4": {
+      "type": "text",
+      "label": "مسيعيد العظمى",
+      "default": "—",
+      "multiline": true
+    },
+    "low4": {
+      "type": "text",
+      "label": "مسيعيد الصغرى",
+      "default": "—",
+      "multiline": true
+    },
+    "high5": {
+      "type": "text",
+      "label": "دخان العظمى",
+      "default": "—",
+      "multiline": true
+    },
+    "low5": {
+      "type": "text",
+      "label": "دخان الصغرى",
+      "default": "—",
+      "multiline": true
+    },
+    "high6": {
+      "type": "text",
+      "label": "أبوسمرة العظمى",
+      "default": "—",
+      "multiline": true
+    },
+    "low6": {
+      "type": "text",
+      "label": "أبوسمرة الصغرى",
+      "default": "—",
+      "multiline": true
+    }
+  }
+}

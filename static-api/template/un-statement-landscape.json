@@ -1,0 +1,603 @@
+{
+  "name": "un-statement-landscape",
+  "displayName": "UN — Statement (Landscape)",
+  "displayNameAr": "UN — تصريح وحوار (صورة عرضية)",
+  "variant": "generated",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "background": "background.png",
+  "languages": {
+    "en": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "quote": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text"
+        },
+        "name": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "The Name"
+        },
+        "position": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Position Position Position Position Position Position Position Position"
+        },
+        "badge": {
+          "left": 411.9045,
+          "width": 261.803424,
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Speaking to QNA"
+        }
+      },
+      "fixedElements": {
+        "un-sl-quote-open-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": true
+        },
+        "un-sl-quote-close-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": false
+        }
+      }
+    },
+    "fr": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "quote": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text"
+        },
+        "name": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "The Name"
+        },
+        "position": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Position Position Position Position Position Position Position Position"
+        },
+        "badge": {
+          "left": 411.9045,
+          "width": 261.803424,
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Speaking to QNA"
+        }
+      },
+      "fixedElements": {
+        "un-sl-quote-open-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": true
+        },
+        "un-sl-quote-close-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": false
+        }
+      }
+    },
+    "de": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "quote": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text"
+        },
+        "name": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "The Name"
+        },
+        "position": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Position Position Position Position Position Position Position Position"
+        },
+        "badge": {
+          "left": 411.9045,
+          "width": 261.803424,
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Speaking to QNA"
+        }
+      },
+      "fixedElements": {
+        "un-sl-quote-open-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": true
+        },
+        "un-sl-quote-close-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": false
+        }
+      }
+    },
+    "es": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "quote": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text"
+        },
+        "name": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "The Name"
+        },
+        "position": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Position Position Position Position Position Position Position Position"
+        },
+        "badge": {
+          "left": 411.9045,
+          "width": 261.803424,
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Speaking to QNA"
+        }
+      },
+      "fixedElements": {
+        "un-sl-quote-open-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": true
+        },
+        "un-sl-quote-close-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": false
+        }
+      }
+    },
+    "ru": {
+      "background": "background-en.png",
+      "fields": {
+        "date": {
+          "left": 50,
+          "top": 1266,
+          "direction": "ltr",
+          "align": "start"
+        },
+        "quote": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text"
+        },
+        "name": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "The Name"
+        },
+        "position": {
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Position Position Position Position Position Position Position Position"
+        },
+        "badge": {
+          "left": 411.9045,
+          "width": 261.803424,
+          "direction": "ltr",
+          "align": "center",
+          "previewText": "Speaking to QNA"
+        }
+      },
+      "fixedElements": {
+        "un-sl-quote-open-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": true
+        },
+        "un-sl-quote-close-mark": {
+          "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+          "flipX": false
+        }
+      }
+    }
+  },
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "الصورة العرضية (Landscape)",
+      "labelEn": "Speaker Photo (Landscape)",
+      "fixedFrame": true,
+      "photoControls": true
+    },
+    "name": {
+      "type": "text",
+      "label": "الاسم",
+      "labelEn": "Name",
+      "placeholder": "الاسم",
+      "placeholderEn": "Speaker Name",
+      "previewText": "الاسم الاسم الاسم الاسم",
+      "previewTextEn": "The Name",
+      "protectedBox": {
+        "left": 75,
+        "width": 930,
+        "plateId": "un-sl-name-badge-bg",
+        "padding": 48,
+        "minWidth": 120,
+        "note": "Canvas px. The maroon plate grows from the centre with the name and stops at these margins — the same 75px the statement text keeps on both sides."
+      }
+    },
+    "position": {
+      "type": "text",
+      "label": "المنصب",
+      "labelEn": "Position",
+      "placeholder": "المنصب",
+      "placeholderEn": "Official Role / Position",
+      "previewText": "المنصب المنصب المنصب المنصب المنصب المنصب المنصب المنصب",
+      "previewTextEn": "Position Position Position Position Position Position Position Position"
+    },
+    "badge": {
+      "type": "text",
+      "label": "تصريح / حوار",
+      "labelEn": "Statement / Interview",
+      "default": "في تصريح خاص لـ \"قنا\"",
+      "defaultEn": "Speaking to QNA",
+      "previewText": "في تصريح خاص لـ \"قنا\"",
+      "previewTextEn": "Speaking to QNA",
+      "presets": [
+        "في تصريح خاص لـ \"قنا\"",
+        "في حوار خاص مع \"قنا\":"
+      ],
+      "presetsEn": [
+        "Speaking to QNA",
+        "Exclusive Interview with QNA"
+      ]
+    },
+    "quote": {
+      "type": "text",
+      "label": "نص التصريح",
+      "labelEn": "Statement Text",
+      "placeholder": "نص التصريح...",
+      "placeholderEn": "Statement text...",
+      "multiline": true,
+      "previewText": "نص التصريح نص الحوار نص التصريح نص الحوار نص التصريح نص الحوار نص التصريح نص الحوار نص التصريح نص الحوار نص التصريح نص الحوار",
+      "previewTextEn": "Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text Statement text Interview text",
+      "fontSizeSlider": {
+        "valueKey": "quoteFontSize",
+        "label": "حجم خط نص التصريح",
+        "labelEn": "Statement text size",
+        "min": 48,
+        "max": 68,
+        "default": 58,
+        "note": "Canvas px. Sets the size the text starts from; a statement too long for its box is still shrunk to fit."
+      },
+      "verticalSlider": {
+        "valueKey": "quoteYOffset",
+        "label": "تحريك نص التصريح عمودياً",
+        "labelEn": "Move statement text vertically",
+        "protectTop": 879,
+        "protectBottom": 1226,
+        "note": "Canvas px. Clear of the block above and of the footer date row. Value -100..100 = share of the room; 0 = design position."
+      }
+    },
+    "date": {
+      "type": "date",
+      "label": "التاريخ",
+      "labelEn": "Date"
+    }
+  },
+  "source": {
+    "workspaceWidth": 1080,
+    "workspaceHeight": 1350,
+    "layers": [
+      {
+        "id": "un-sl-photo-accent-shadow",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "ظل الإطار الأزرق",
+        "x": 166.124365,
+        "y": 171.826772,
+        "width": 742.523622,
+        "height": 442.948819,
+        "originalWidth": 742.523622,
+        "originalHeight": 442.948819,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "fillColor": "#6799d8",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 0,
+        "zIndex": 1,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-sl-photo-frame",
+        "type": "frame",
+        "name": "إطار الصورة العرضية",
+        "x": 180.317278,
+        "y": 186.208661,
+        "width": 746.182722,
+        "height": 445.247559,
+        "originalWidth": 746.182722,
+        "originalHeight": 445.247559,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "frameRadius": 0,
+        "frameShape": "rect",
+        "borderWidth": 1,
+        "borderColor": "#ffffff",
+        "bgColor": "#2a2a2a",
+        "fitMode": "cover",
+        "zIndex": 2,
+        "templateRole": "image-slot",
+        "fieldName": "image"
+      },
+      {
+        "id": "un-sl-name-badge-bg",
+        "type": "shape",
+        "shapeType": "rectangle",
+        "name": "خلفية اسم المتحدث",
+        "x": 278.945737,
+        "y": 660.971799,
+        "width": 527.720949,
+        "height": 63.471002,
+        "originalWidth": 527.720949,
+        "originalHeight": 63.471002,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "fillColor": "#8a1538",
+        "fillOpacity": 100,
+        "strokeWidth": 0,
+        "borderRadius": 0,
+        "zIndex": 3,
+        "templateRole": "fixed-element"
+      },
+      {
+        "id": "un-sl-name-text",
+        "type": "text",
+        "name": "اسم المتحدث وصفته",
+        "text": "السيد أنطونيو غوتيريش",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 42.815956,
+        "color": "#ffffff",
+        "letterSpacing": 0,
+        "lineHeight": 1.4,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 527.720949,
+        "autoHeight": false,
+        "x": 278.945737,
+        "y": 660.971799,
+        "width": 527.720949,
+        "height": 63.471002,
+        "scale": 100,
+        "zIndex": 4,
+        "templateRole": "text-field",
+        "fieldName": "name",
+        "maxHeight": 63.471002
+      },
+      {
+        "id": "un-sl-badge-text",
+        "type": "text",
+        "name": "تصريح / حوار",
+        "text": "في تصريح خاص لـ \"قنا\"",
+        "fontFamily": "DINNextArabic-Medium",
+        "fontSize": 26,
+        "color": "#444444",
+        "letterSpacing": 0,
+        "lineHeight": 1.2,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 328.793036,
+        "autoHeight": false,
+        "x": 411.9045,
+        "y": 799,
+        "width": 261.803424,
+        "originalWidth": 340,
+        "originalHeight": 71,
+        "height": 54.670715,
+        "scale": 100,
+        "zIndex": 5,
+        "templateRole": "text-field",
+        "fieldName": "badge",
+        "maxHeight": 54.670715,
+        "referenceBadgeImage": true
+      },
+      {
+        "id": "un-sl-quote-close-mark",
+        "name": "q2.png",
+        "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q2.png",
+        "originalWidth": 142,
+        "originalHeight": 142,
+        "x": 120,
+        "y": 930,
+        "width": 62,
+        "height": 62,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "cropTop": 0,
+        "cropBottom": 0,
+        "cropLeft": 0,
+        "cropRight": 0,
+        "featherTop": 0,
+        "featherBottom": 0,
+        "featherLeft": 0,
+        "featherRight": 0,
+        "featherRadial": 0,
+        "flipX": false,
+        "flipY": false,
+        "borderRadius": 0,
+        "strokeWidth": 0,
+        "strokeColor": "#8a1538",
+        "strokeRoundness": 0,
+        "shadowBlur": 0,
+        "shadowColor": "#000000",
+        "shadowOpacity": 50,
+        "shadowX": 0,
+        "shadowY": 4,
+        "invert": 0,
+        "brightness": 100,
+        "contrast": 100,
+        "grayscale": 0,
+        "zIndex": 5.6,
+        "templateRole": "fixed-element",
+        "anchor": {
+          "field": "quote",
+          "edge": "end",
+          "gap": 10
+        }
+      },
+      {
+        "id": "un-sl-quote-open-mark",
+        "name": "q1.png",
+        "src": "/sos-qna-editor/templates/un-statement-landscape/assets/q1.png",
+        "originalWidth": 142,
+        "originalHeight": 142,
+        "x": 880,
+        "y": 720,
+        "width": 62,
+        "height": 62,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "cropTop": 0,
+        "cropBottom": 0,
+        "cropLeft": 0,
+        "cropRight": 0,
+        "featherTop": 0,
+        "featherBottom": 0,
+        "featherLeft": 0,
+        "featherRight": 0,
+        "featherRadial": 0,
+        "flipX": false,
+        "flipY": false,
+        "borderRadius": 0,
+        "strokeWidth": 0,
+        "strokeColor": "#8a1538",
+        "strokeRoundness": 0,
+        "shadowBlur": 0,
+        "shadowColor": "#000000",
+        "shadowOpacity": 50,
+        "shadowX": 0,
+        "shadowY": 4,
+        "invert": 0,
+        "brightness": 100,
+        "contrast": 100,
+        "grayscale": 0,
+        "zIndex": 5.5,
+        "templateRole": "fixed-element",
+        "anchor": {
+          "field": "quote",
+          "edge": "start",
+          "gap": 10
+        }
+      },
+      {
+        "id": "un-sl-quote-text",
+        "type": "text",
+        "name": "نص التصريح",
+        "text": "يجب أن يكون لأفريقيا صوت أقوى\nفي صياغة القرارات التي تؤثر في\nمستقبلها ويشمل ذلك إصلاح مجلس\nالأمن المتأخر منذ أمد طويل",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 58,
+        "color": "#222222",
+        "letterSpacing": -1.4500000000000002,
+        "lineHeight": 1.4482758620689655,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 935.501211,
+        "autoHeight": false,
+        "x": 75.055606,
+        "y": 880.952756,
+        "width": 935.501211,
+        "height": 355,
+        "scale": 100,
+        "zIndex": 6,
+        "templateRole": "text-field",
+        "fieldName": "quote",
+        "maxHeight": 355,
+        "minFontSize": 26.1,
+        "referenceVerticalAlign": "center",
+        "digitColor": "#8A1538"
+      },
+      {
+        "id": "un-sl-date-text",
+        "type": "text",
+        "name": "التاريخ",
+        "text": "الأربعاء 2 سبتمبر 2026",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 24,
+        "color": "#555555",
+        "letterSpacing": 0,
+        "lineHeight": 1.4,
+        "direction": "rtl",
+        "align": "start",
+        "boxWidth": 290,
+        "autoHeight": true,
+        "x": 740,
+        "y": 1266,
+        "width": 290,
+        "height": 32,
+        "scale": 100,
+        "zIndex": 7,
+        "templateRole": "date-field",
+        "fieldName": "date"
+      },
+      {
+        "id": "un-sl-position-text",
+        "type": "text",
+        "name": "المنصب",
+        "text": "الأمين العام للأمم المتحدة",
+        "fontFamily": "DINNextArabic-Regular",
+        "fontSize": 23.568027,
+        "color": "#444444",
+        "letterSpacing": 0,
+        "lineHeight": 1.4054,
+        "direction": "rtl",
+        "align": "center",
+        "boxWidth": 930,
+        "autoHeight": false,
+        "x": 75,
+        "y": 748.798421,
+        "width": 930,
+        "height": 33.932299,
+        "scale": 100,
+        "zIndex": 4.2,
+        "templateRole": "text-field",
+        "fieldName": "position",
+        "maxHeight": 33.932299
+      }
+    ]
+  }
+}

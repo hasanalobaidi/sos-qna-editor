@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-metals-daily-story"><head><meta charset="utf-8"><title>infographic-metals-daily-story</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار المعادن اليوم» — Story 1080x1920 (Arabic), companion of infographic-metals-daily (v3.12.96).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/أسعــار المعــــادن اليـــــوم/Story size المعادن/
+   أسعــار المعــــادن اليـــــوم story.idml, 31 Oct 2026). 1pt = 1px. plate.png = the artwork's data-off export (story2.png).
+   Draws only the date, six prices and three changes — the same fields as the Instagram copy, handed over on export
+   (no own data fetch). Same type, boxes and protection areas as the Instagram copy (see its template.html); the
+   page script is the Instagram's own (metals-daily/init-metals-daily.js: change format, one size for all six prices,
+   baseline watch). Rows from the Story IDML frames; baseline = frame top + the Instagram's offsets (date +19.2,
+   change +29.9, prices +36.0 / +35.9). Platinum's change frame sits 4.2 px further right in this artwork. */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{width:1080px;height:1920px;background:url('/sos-qna-editor/templates/infographic-metals-daily-story/assets/plate.png') center/100% 100% no-repeat}
+.md-bold{font-family:din;font-weight:700;line-height:1}
+.md-price{left:803.5px;width:196px;height:110px;color:#88123D}
+.md-change{width:109px;height:90px;color:#FFFFFF;direction:ltr;unicode-bidi:isolate;justify-content:flex-start}
+/* v3.12.98 — the date stays on ONE line: the editor's browser export (تصدير / حفظ, modern-screenshot) copies the
+   date line at its exact measured width, and on Hasan's Mac Chrome the copy drew a hair wider, so «2026» wrapped
+   (31 Oct 2026). nowrap = never a second line; the fit loop still shrinks a date that is really too wide. */
+.layer[data-field=date],.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label" data-field="date" data-baseline="411.0" data-size="24.95" style="font-family:dinmd;line-height:1;left:323.5px;top:380.5px;width:432.9px;height:70px;color:#595959"></div>
+
+<!-- الذهب -->
+<div class="layer label md-bold md-change" data-field="change1" data-baseline="638.4" data-field-managed="1" data-size="40.94" style="left:597.0px;top:590.9px"></div>
+<div class="layer label md-bold md-price" data-field="buy1" data-baseline="752.2" data-field-managed="1" data-size="48.49" style="top:690.4px"></div>
+<div class="layer label md-bold md-price" data-field="sell1" data-baseline="852.6" data-field-managed="1" data-size="48.49" style="top:791.9px"></div>
+
+<!-- الفضة -->
+<div class="layer label md-bold md-change" data-field="change2" data-baseline="1054.8" data-field-managed="1" data-size="40.94" style="left:597.0px;top:1007.3px"></div>
+<div class="layer label md-bold md-price" data-field="buy2" data-baseline="1166.8" data-field-managed="1" data-size="48.49" style="top:1105.0px"></div>
+<div class="layer label md-bold md-price" data-field="sell2" data-baseline="1266.3" data-field-managed="1" data-size="48.49" style="top:1205.6px"></div>
+
+<!-- البلاتين -->
+<div class="layer label md-bold md-change" data-field="change0" data-baseline="1428.2" data-field-managed="1" data-size="40.94" style="left:601.2px;top:1380.7px"></div>
+<div class="layer label md-bold md-price" data-field="buy0" data-baseline="1553.8" data-field-managed="1" data-size="48.49" style="top:1492.0px"></div>
+<div class="layer label md-bold md-price" data-field="sell0" data-baseline="1666.2" data-field-managed="1" data-size="48.49" style="top:1605.5px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/metals-daily/init-metals-daily.js?v=20261031_story"></script>
+</body></html>

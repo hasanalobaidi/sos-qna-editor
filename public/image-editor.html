@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="ar" class="ui-ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- v3.10.49: phones render at real width -->
+  <title data-i18n="logoEditorTitle">استوديو التصميم (Design Studio) - QNA</title>
+  <link rel="stylesheet" href="/sos-qna-editor/public/editor.css">
+  <link rel="stylesheet" href="/sos-qna-editor/public/admin.css">
+  <style>
+    /* QNA brand fonts — the same faces the post editor uses, so text placed here
+       matches text placed on a post. Design Studio previously declared none at
+       all, which would have left every text layer in system-ui. */
+    @font-face {
+      font-family: 'DINNextArabic-Regular';
+      src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+      font-weight: normal; font-style: normal; font-display: block;
+    }
+    @font-face {
+      font-family: 'DINNextArabic-Medium';
+      src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf') format('truetype');
+      font-weight: 500; font-style: normal; font-display: block;
+    }
+    @font-face {
+      font-family: 'DINNextArabic-Bold';
+      src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+      font-weight: bold; font-style: normal; font-display: block;
+    }
+    @font-face {
+      font-family: 'DINNextArabic-Heavy';
+      src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf') format('opentype');
+      font-weight: 800; font-style: normal; font-display: block;
+    }
+    @font-face {
+      font-family: 'DINNextArabic-Black';
+      src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_BLACK.otf') format('opentype');
+      font-weight: 900; font-style: normal; font-display: block;
+    }
+
+    /* A text layer is edited in place. It keeps no visible chrome until selected,
+       so the canvas still reads as the finished post while you type. */
+    .layer-text-element .text-inner {
+      width: 100%;
+      height: 100%;
+      outline: none;
+      box-sizing: border-box;
+      padding: 2px 4px;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      cursor: text;
+    }
+    .layer-text-element .text-inner:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.35;
+    }
+    .layer-text-element.is-editing {
+      outline: 1px dashed rgba(138, 21, 56, 0.9);
+      outline-offset: 2px;
+    }
+    /* Premium layout styles for the logo/image editor */
+    body {
+      background-color: #1a1a1a;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    
+    .editor-container {
+      display: flex;
+      flex: 1;
+      /* No hard-coded height: the topbar may wrap to two lines, and body is already
+         a full-height flex column, so flex:1 + min-height:0 sizes this correctly
+         whatever the bar ends up being. calc(100vh - 70px) would overflow the page
+         the moment the bar grew. */
+      min-height: 0;
+      overflow: hidden;
+    }
+    
+    /* Left sidebar - Upload & Layers */
+    .sidebar-left {
+      width: 320px;
+      background: #242424;
+      border-left: 1px solid #333;
+      border-right: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-sizing: border-box;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    
+    /* Right sidebar - Adjustments */
+    .sidebar-right {
+      width: 340px;
+      background: #242424;
+      border-left: 1px solid #333;
+      border-right: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-sizing: border-box;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    
+    /* Center workspace */
+    .workspace {
+      flex: 1;
+      background-color: #151515;
+      background-image: radial-gradient(#262626 1px, transparent 0);
+      background-size: 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: auto;
+      padding: 40px;
+    }
+    
+    /* 4:3 White Canvas Workspace */
+    .canvas-container {
+      position: relative;
+      width: 800px;
+      height: 600px;
+      background: #ffffff;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      overflow: hidden;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    
+    /* Floating helper container inside the canvas workspace */
+    .canvas-overlay-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99999;
+    }
+
+    /* Measurement grid — editing aid only, never part of the export */
+    .grid-guides {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99998;
+      display: none;
+    }
+    .grid-guides.is-visible { display: block; }
+    .grid-step-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .grid-step-btn {
+      background: transparent;
+      border: 1px solid #3c3c3c;
+      color: #b8b8b8;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .grid-step-btn:hover { color: #fff; border-color: #666; }
+    .grid-step-btn.is-active {
+      background: var(--qna-maroon);
+      border-color: var(--qna-maroon);
+      color: #fff;
+    }
+
+    /* Center guidelines — editing aid only, never part of the export */
+    .center-guides {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100000;
+      display: none;
+    }
+    .center-guides.is-visible { display: block; }
+    .center-guide-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      height: 100%;
+      border-left: 1px dashed rgba(122, 31, 61, 0.75);
+      transform: translateX(-50%);
+    }
+    .center-guide-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      border-top: 1px dashed rgba(122, 31, 61, 0.75);
+      transform: translateY(-50%);
+    }
+    
+    .layer-element {
+      position: absolute;
+      cursor: move;
+      transform-origin: center center;
+      user-select: none;
+      touch-action: none;
+    }
+    
+    .layer-element img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    
+    .layer-element.is-active::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border: 2px dashed var(--qna-maroon);
+      box-shadow: 0 0 8px rgba(135, 25, 67, 0.4);
+      pointer-events: none;
+    }
+    
+    /* File Drag & Drop */
+    .upload-zone {
+      border: 2px dashed #444;
+      background: #2b2b2b;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #aaa;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--qna-maroon);
+      background: rgba(135, 25, 67, 0.05);
+      color: #fff;
+    }
+    
+    /* Alignment tools */
+    .align-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+    .align-btn {
+      background:#2d2d2d; border:1px solid #3c3c3c; color:#d0d0d0;
+      border-radius:8px; padding:8px 0; font-size:15px; cursor:pointer;
+      transition:all .15s ease;
+    }
+    .align-btn:hover { background:#3a3a3a; border-color:var(--qna-maroon); color:#fff; }
+    .align-btn-wide { grid-column:span 3; font-size:11.5px; padding:7px 0; }
+    .align-hint { font-size:10.5px; color:#7d7d7d; margin-top:8px; text-align:center; }
+
+    /* Icon library */
+    .icon-search {
+      width:100%; box-sizing:border-box; margin-bottom:8px;
+      background:#1e1e1e; border:1px solid #3c3c3c; color:#e0e0e0;
+      border-radius:8px; padding:6px 10px; font-size:12px;
+    }
+    .icon-search:focus { outline:none; border-color:var(--qna-maroon); }
+    .icon-cat-tabs { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px; }
+    .icon-cat-btn {
+      background:#2d2d2d; border:1px solid #3c3c3c; color:#b0b0b0;
+      border-radius:6px; padding:3px 8px; font-size:10.5px; cursor:pointer;
+      transition:all .15s ease;
+    }
+    .icon-cat-btn:hover { color:#fff; border-color:#666; }
+    .icon-cat-btn.is-active { background:var(--qna-maroon); border-color:var(--qna-maroon); color:#fff; }
+    .icon-lib-empty { grid-column:1/-1; text-align:center; color:#7d7d7d; font-size:11.5px; padding:14px 0; }
+    .icon-lib-grid { max-height:230px; overflow-y:auto; }
+
+    .icon-lib-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+
+    /* QNA brand marks. Each tile carries its own swatch: a white logo on a light tile
+       is invisible, which would make the picker useless. */
+    .sidebar-left .sidebar-submenu { flex-shrink: 0; }
+    /* ONE scroll container for this sidebar: the aside itself.
+       The lower column used to be flex:1, so it was sized by the sidebar rather than by
+       its contents; its children do not shrink, so they painted OUTSIDE its box and
+       overlapped whatever followed — which is what happened to the two logo pickers.
+       Giving the COLUMN its own scroll fixed the overlap but left 292px of viewport for
+       935px of panels, which is worse. It now sizes to its content and the aside scrolls,
+       so every panel is full height and there is a single scrollbar. */
+    .sidebar-left-column { display: flex; flex-direction: column; margin-top: 15px; }
+    .sidebar-left-column > * { flex-shrink: 0; }
+    /* The layers list can grow without limit once the column is content-sized, pushing
+       everything else off; it keeps its own scroll instead. */
+    .sidebar-left .layers-list { max-height: 240px; }
+    .fx-toggle-row { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12.5px; color:#e0e0e0; }
+    .fx-toggle-row input { width:15px; height:15px; accent-color:var(--qna-maroon); cursor:pointer; }
+    .fx-hint { font-size:10.5px; color:#8a8a8a; line-height:1.45; margin:6px 0 10px; }
+    .qna-brand-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+    .qna-brand-btn {
+      background:#f2f2f2; border:1px solid #3c3c3c; border-radius:8px;
+      padding:8px 6px; cursor:pointer; display:flex; flex-direction:column;
+      align-items:center; gap:5px; transition:all .15s ease;
+    }
+    .qna-brand-btn.is-on-dark { background:#2a2a2a; }
+    .qna-brand-btn:hover { border-color:var(--qna-maroon); }
+    .qna-brand-btn:disabled { opacity:.45; cursor:progress; }
+    .qna-brand-btn img { max-width:100%; max-height:34px; display:block; pointer-events:none; object-fit:contain; }
+    /* The footer is a 650x32 strip — it spans the full row or it renders as a sliver. */
+    .qna-brand-btn-wide { grid-column:1/-1; }
+    .qna-brand-btn-wide img { max-height:18px; }
+    .qna-brand-label { font-size:10px; color:#8a8a8a; text-align:center; line-height:1.25; pointer-events:none; }
+    .qna-brand-btn.is-on-dark .qna-brand-label { color:#a8a8a8; }
+
+    /* Official logos. Marks are supplied on white, so the tile stays light in both
+       interface themes rather than following the dark sidebar. */
+    .gov-logos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-height:230px; overflow-y:auto; }
+    .gov-logo-btn {
+      background:#f2f2f2; border:1px solid #3c3c3c; border-radius:8px;
+      padding:6px 4px; cursor:pointer; display:flex; flex-direction:column;
+      align-items:center; gap:4px; transition:all .15s ease;
+    }
+    .gov-logo-btn:hover { border-color:var(--qna-maroon); }
+    .gov-logo-btn:disabled { opacity:.45; cursor:progress; }
+    .gov-logo-btn img { width:100%; height:34px; object-fit:contain; display:block; pointer-events:none; }
+    .gov-logo-label {
+      font-size:9px; color:#6a6a6a; text-align:center; line-height:1.2; pointer-events:none;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }
+    .icon-lib-btn {
+      background:#2d2d2d; border:1px solid #3c3c3c; border-radius:8px;
+      padding:6px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:all .15s ease;
+    }
+    .icon-lib-btn:hover { background:#3a3a3a; border-color:var(--qna-maroon); }
+    .icon-lib-btn img { width:22px; height:22px; display:block; pointer-events:none; }
+
+    /* A layer included in a multi-selection */
+    .layer-element.is-multi-selected::before {
+      content:''; position:absolute; inset:-3px;
+      border:2px solid var(--qna-gold, #f0d7a8);
+      pointer-events:none; z-index:1;
+    }
+
+    /* Pages panel — same visual language as the layers list */
+    .pages-list { display:flex; flex-direction:column; gap:6px; }
+    .page-item {
+      display:flex; align-items:center; gap:8px;
+      background:#2d2d2d; border:1px solid #3c3c3c; border-radius:8px;
+      padding:8px 10px; cursor:pointer; transition:all .15s ease;
+    }
+    .page-item:hover { background:#333; border-color:#555; }
+    .page-item.is-active { border-color: var(--qna-maroon); background: rgba(135,25,67,.12); }
+    .page-item-title { flex:1; font-size:12.5px; color:#e0e0e0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .page-item-count {
+      font-size:11px; color:#9a9a9a; background:#242424;
+      border-radius:99px; padding:1px 7px; flex-shrink:0;
+    }
+    .page-item-actions { display:flex; gap:2px; flex-shrink:0; }
+    .page-btn {
+      background:transparent; border:none; color:#9a9a9a; cursor:pointer;
+      font-size:12px; padding:2px 4px; border-radius:4px;
+    }
+    .page-btn:hover { color:#fff; background:#3a3a3a; }
+    .page-btn-danger:hover { color:#fff; background:var(--qna-maroon); }
+
+    /* Layers List */
+    .layers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #2d2d2d;
+      border: 1px solid #3c3c3c;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .layer-item:hover {
+      background: #333333;
+      border-color: #555;
+    }
+    .layer-item.is-active {
+      border-color: var(--qna-maroon);
+      background: rgba(135, 25, 67, 0.1);
+    }
+    
+    .layer-item-thumb {
+      width: 40px;
+      height: 30px;
+      background: #fff;
+      border-radius: 4px;
+      margin-left: 10px;
+      margin-right: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #444;
+      flex-shrink: 0;
+    }
+    .layer-item-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .layer-item-title {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #e0e0e0;
+      text-align: right;
+    }
+    
+    .btn-layer-delete {
+      background: transparent;
+      border: none;
+      color: #888;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-layer-delete:hover {
+      color: #ff4d4d;
+      background: rgba(255, 77, 77, 0.1);
+    }
+    .btn-layer-action-mini {
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.65;
+    }
+    .btn-layer-action-mini:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .btn-layer-action-mini.is-locked {
+      opacity: 1;
+      color: var(--qna-gold);
+    }
+    .layer-item.is-locked {
+      border-color: #554422;
+      background: #2a261f;
+    }
+    .btn-action-tool.btn-danger:hover:not(:disabled) {
+      background: #8a1515;
+      border-color: #ff4d4d;
+      color: #fff;
+    }
+    
+    /* Control Sections */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: #2d2d2d;
+      border: 1px solid #3c3c3c;
+      padding: 16px;
+      border-radius: 12px;
+    }
+    
+    .control-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #aaa;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    
+    .control-hint {
+      font-size: 12px;
+      font-weight: normal;
+      color: var(--qna-maroon);
+    }
+    
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--qna-maroon);
+      cursor: pointer;
+    }
+    
+    .slider-val {
+      width: 55px;
+      text-align: center;
+      background: #1e1e1e;
+      border: 1px solid #444;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+    
+    /* Depth Controls */
+    .depth-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    
+    .btn-depth {
+      background: #3a3a3a;
+      border: 1px solid #4a4a4a;
+      color: #eee;
+      font-size: 11px;
+      padding: 8px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .btn-depth:hover {
+      background: #444;
+      border-color: #555;
+    }
+    .btn-depth:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    /* Topbar Layout */
+    /* An unconditional `display` beats the `hidden` attribute, which is how "الصورة غير
+       متوفرة" stayed on screen 100% of the time from v0.79 to v0.93. This link carries an
+       inline display:block to match the buttons above it, so it needs the override or it
+       would be visible to every editor before the admin check even returns. */
+    #templateConverterLink[hidden] { display: none !important; }
+
+    /* Per-corner rounding: a 2x2 grid laid out like the corners it controls. */
+    .corner-radius-group { margin-top: 8px; }
+    .corner-radius-group[hidden] { display: none; }
+    .corner-radius-group.is-disabled { opacity: .45; }
+    .corner-radius-link-row { display: flex; align-items: center; gap: 6px;
+      font-size: 11.5px; color: #bdbdbd; cursor: pointer; }
+    .corner-radius-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      margin-top: 8px; max-width: 190px; }
+    .corner-radius-grid[hidden] { display: none; }
+    .corner-radius-input { width: 100%; font: inherit; font-size: 12px; padding: 5px 7px;
+      border: 1px solid #4a4a4a; border-radius: 6px; background: #2b2b2b; color: #eee;
+      text-align: center; }
+
+    .logo-editor-topbar {
+      min-height: 70px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      row-gap: 6px;
+      padding-block: 8px;
+      background: #242424;
+      border-bottom: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-sizing: border-box;
+      z-index: 100;
+    }
+    
+    .logo-editor-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    
+    .logo-editor-logo {
+      height: 40px;
+      max-height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+    
+    .logo-editor-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #fff;
+      white-space: nowrap;
+    }
+    
+    .logo-editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      /* Wrap onto a second line rather than scrolling. A horizontal scrollbar in a
+         toolbar hides controls behind a gesture; wrapping keeps every control
+         visible at any width. The bar is min-height rather than a fixed height so
+         it can grow, and .editor-container no longer subtracts a hard-coded 70px. */
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    /* Nothing in the bar may exceed a single row's height, or it is clipped top and
+       bottom and reads as a broken control. */
+    .logo-editor-actions > * { flex-shrink: 0; max-height: 44px; }
+    .logo-editor-actions > button { white-space: nowrap; line-height: 1.15; padding-block: 8px; }
+    .logo-editor-brand { flex-shrink: 0; }
+    
+    .btn-primary-maroon {
+      background: var(--qna-maroon);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(135,25,67,0.3);
+      transition: background 0.15s ease;
+    }
+    .btn-primary-maroon:hover {
+      background: #701336;
+    }
+    
+    .btn-secondary-dark {
+      background: #333;
+      color: #ccc;
+      border: 1px solid #444;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary-dark:hover {
+      background: #444;
+      color: #fff;
+    }
+    
+    /* Custom style override to fit Arabic/RTL standard layout */
+    html[lang="ar"] body {
+      direction: rtl;
+    }
+    html[lang="en"] body {
+      direction: ltr;
+    }
+    
+    /* Lang button switcher */
+    .lang-switcher-row {
+      display: flex;
+      gap: 6px;
+      background: #1a1a1a;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid #333;
+    }
+    .lang-switcher-btn {
+      background: transparent;
+      border: none;
+      color: #888;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-switcher-btn.is-active {
+      background: var(--qna-maroon);
+      color: #fff;
+    }
+    
+    /* Section headers */
+    .sidebar-section-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+      margin: 0 0 10px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+    }
+    
+    /* Help block */
+    /* Shape Buttons Grid */
+    .shape-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-shape-add {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      color: #eee;
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-shape-add:hover {
+      background: #3a3a3a;
+      border-color: var(--qna-gold);
+      color: #fff;
+    }
+
+    /* Action Buttons Row */
+    .action-buttons-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-action-tool {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      color: #ddd;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-action-tool:hover:not(:disabled) {
+      background: #383838;
+      border-color: #666;
+      color: #fff;
+    }
+    .btn-action-tool.is-active {
+      background: var(--qna-maroon);
+      border-color: var(--qna-gold);
+      color: #fff;
+    }
+    .btn-action-tool:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Color picker & presets */
+    .color-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .color-picker-input {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 34px;
+      background: transparent;
+      border: 1px solid #555;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .color-picker-input::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    .color-picker-input::-webkit-color-swatch {
+      border: none;
+      border-radius: 5px;
+    }
+    /* Color preset dots */
+    .color-presets-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .color-preset-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #666;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .color-preset-dot:hover {
+      transform: scale(1.2);
+      border-color: #fff;
+    }
+    .color-hex-input {
+      width: 75px;
+      background: #1e1e1e;
+      border: 1px solid #4a4a4a;
+      color: #fff;
+      font-size: 12px;
+      font-family: monospace;
+      padding: 6px 8px;
+      border-radius: 6px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .color-hex-input:focus {
+      border-color: var(--qna-gold);
+    }
+    .color-hex-input:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Submenu Accordion Design */
+    .history-bar { display:flex; gap:6px; margin-bottom:10px; }
+    .btn-history {
+      flex:1; background:#2c2c2c; border:1px solid #3c3c3c; color:#d8d8d8;
+      border-radius:8px; padding:8px 6px; font:inherit; font-size:12px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:6px; transition:all .15s ease;
+    }
+    .btn-history:hover { background:#353535; border-color:var(--qna-maroon); color:#fff; }
+    .btn-history:active { transform:translateY(1px); }
+
+    /* ---- Panel polish (v2.69) -------------------------------------------------
+       Every tool in the studio is now an accordion, so the panel IS the interface.
+       These rules are presentation only — no markup, no behaviour. */
+
+    /* Sticky headers: with eight panels the sidebar scrolls, and without this you lose
+       track of which panel the controls you are looking at belong to. */
+    .sidebar-submenu-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      backdrop-filter: blur(6px);
+    }
+    /* An open panel is marked by a maroon accent BAR rather than a maroon wash across
+       the whole header. The wash competed with the controls inside for attention. */
+    .sidebar-submenu.is-open > .sidebar-submenu-header {
+      background: linear-gradient(90deg, rgba(138,21,56,.16), rgba(138,21,56,.04));
+      box-shadow: inset 3px 0 0 var(--qna-maroon);
+    }
+    html[dir="rtl"] .sidebar-submenu.is-open > .sidebar-submenu-header {
+      background: linear-gradient(270deg, rgba(138,21,56,.16), rgba(138,21,56,.04));
+      box-shadow: inset -3px 0 0 var(--qna-maroon);
+    }
+    .sidebar-submenu { border-radius: 8px; margin-bottom: 6px; }
+    .sidebar-submenu:hover { border-color: #4a4a4a; }
+    .sidebar-submenu.is-open { background: #232323; }
+    .sidebar-submenu-header { padding: 10px 13px; }
+    .sidebar-submenu-title { font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
+    .sidebar-submenu-icon { opacity: .9; font-size: 13px; }
+    .sidebar-submenu-arrow { width: 15px; height: 15px; opacity: .55; transition: transform .18s ease, opacity .18s ease; }
+    .sidebar-submenu-header:hover .sidebar-submenu-arrow { opacity: 1; }
+    .sidebar-submenu-body { padding: 12px 13px 14px; }
+
+    /* A thin scrollbar reads as a scroll hint rather than furniture. */
+    .sidebar-left, .sidebar-right { scrollbar-width: thin; scrollbar-color: #454545 transparent; }
+    .sidebar-left::-webkit-scrollbar, .sidebar-right::-webkit-scrollbar { width: 8px; }
+    .sidebar-left::-webkit-scrollbar-thumb, .sidebar-right::-webkit-scrollbar-thumb {
+      background: #454545; border-radius: 4px; border: 2px solid transparent; background-clip: content-box;
+    }
+    .sidebar-left::-webkit-scrollbar-thumb:hover, .sidebar-right::-webkit-scrollbar-thumb:hover { background-clip: content-box; background-color: #5c5c5c; }
+    .sidebar-left::-webkit-scrollbar-track, .sidebar-right::-webkit-scrollbar-track { background: transparent; }
+
+    /* The two "add" panels are the primary actions; a hairline separates them from the
+       tool panels below without adding another heading. */
+    .sidebar-left-column { border-top: 1px solid #303030; padding-top: 14px; }
+
+    .sidebar-submenu {
+      background: #262626;
+      border: 1px solid #383838;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      transition: all 0.2s ease;
+      /* Direct flex child of .sidebar-right: without this the browser shrinks
+         every submenu to fit the column instead of letting the sidebar scroll,
+         and `overflow: hidden` above then clips the header text and body. */
+      flex-shrink: 0;
+    }
+    .sidebar-submenu:hover {
+      border-color: #4c4c4c;
+    }
+    .sidebar-submenu.is-open {
+      border-color: var(--qna-maroon);
+      background: #282828;
+    }
+    .sidebar-submenu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+      background: #2c2c2c;
+      color: #e0e0e0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      box-sizing: border-box;
+      transition: background 0.15s ease;
+    }
+    .sidebar-submenu-header:hover {
+      background: #363636;
+      color: #fff;
+    }
+    .sidebar-submenu.is-open .sidebar-submenu-header {
+      background: rgba(138, 21, 56, 0.25);
+      color: #fff;
+      border-bottom: 1px solid #3a3a3a;
+    }
+    .sidebar-submenu-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      line-height: 1.5;
+    }
+    .sidebar-submenu-icon {
+      font-size: 14px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+    .sidebar-submenu-arrow {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+      color: #888;
+      flex-shrink: 0;
+    }
+    .sidebar-submenu.is-open .sidebar-submenu-arrow {
+      transform: rotate(180deg);
+      color: var(--qna-gold);
+    }
+    .sidebar-submenu-body {
+      display: none;
+      padding: 12px;
+      background: #232323;
+    }
+    .sidebar-submenu.is-open .sidebar-submenu-body {
+      display: block;
+    }
+
+    /* Page / Canvas Size Selector in Top Bar */
+    /* The canvas-size select sizes itself to its longest option
+       ("4:3 Standard (1600 x 1200)"), which made it 435px and pushed the whole
+       toolbar past the window. Capping it keeps the row inside a 1440px screen;
+       the full text is still readable once the menu is open. */
+    .canvas-size-selector-group select {
+      max-width: 168px;
+      text-overflow: ellipsis;
+    }
+    .canvas-size-selector-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e1e1e;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      padding: 3px 8px;
+    }
+    .canvas-size-select {
+      background: #282828;
+      border: 1px solid #4a4a4a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      outline: none;
+    }
+    .canvas-size-badge {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--qna-gold);
+      background: rgba(240, 215, 168, 0.12);
+      padding: 4px 7px;
+      border-radius: 4px;
+      border: 1px solid rgba(240, 215, 168, 0.25);
+    }
+    .custom-size-row {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .input-dim {
+      width: 55px;
+      background: #242424;
+      border: 1px solid #555;
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .btn-apply-dim {
+      background: var(--qna-maroon);
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="logo-editor-topbar">
+    <div class="logo-editor-brand">
+      <img class="logo-editor-logo" src="/sos-qna-editor/public/qna-brand/qna-logo-white.png" style="height: 40px; max-height: 40px; width: auto; max-width: 160px; object-fit: contain; display: block;" alt="">
+      <span class="logo-editor-title" data-i18n="logoEditorTitle">استوديو التصميم (Design Studio)</span>
+    </div>
+    
+    <div class="logo-editor-actions">
+      <!-- Language Switcher -->
+      <div class="lang-switcher-row">
+        <button type="button" class="lang-switcher-btn is-active" data-lang-btn="ar">عربي</button>
+        <button type="button" class="lang-switcher-btn" data-lang-btn="en">English</button>
+      </div>
+
+      <!-- Canvas / Page Size Selector -->
+      <div class="canvas-size-selector-group">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="opacity: 0.75;">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="9" y1="21" x2="9" y2="9"></line>
+        </svg>
+        <select id="selectCanvasSize" class="canvas-size-select">
+          <option value="4:3" data-i18n="sizePreset4_3">4:3 افتراضي (1600 × 1200)</option>
+          <option value="16:9" data-i18n="sizePreset16_9">16:9 Full HD أفقي (1920 × 1080)</option>
+          <option value="9:16" data-i18n="sizePreset9_16">9:16 Full HD عمودي / ستوري (1080 × 1920)</option>
+          <option value="4:5" data-i18n="sizePreset4_5">4:5 قالب منشور قنا / إنستغرام (1080 × 1350)</option>
+          <option value="1:1" data-i18n="sizePreset1_1">1:1 بوست مربع (1080 × 1080)</option>
+          <option value="custom" data-i18n="sizePresetCustom">مقاس مخصص (Custom)</option>
+        </select>
+        <div id="customCanvasSizeRow" class="custom-size-row">
+          <input type="number" id="inputCustomWidth" class="input-dim" placeholder="W" value="1600" min="100" max="4000">
+          <span style="font-size: 11px; opacity: 0.6;">×</span>
+          <input type="number" id="inputCustomHeight" class="input-dim" placeholder="H" value="1200" min="100" max="4000">
+          <button type="button" id="btnApplyCustomSize" class="btn-apply-dim" data-i18n="applyCustomSize">تطبيق</button>
+        </div>
+        <span id="badgeCanvasDimensions" class="canvas-size-badge">1600 × 1200</span>
+      </div>
+      
+      <!-- Guides: centre lines and measurement grid in one control.
+           Two separate controls cost 292px and were what forced the toolbar to
+           scroll; as one select they cost ~150px and the row fits. -->
+      <div class="grid-step-group">
+        <span style="font-size:11.5px; color:#9a9a9a;" data-i18n="guidesLabel">الأدلة</span>
+        <select id="guidesSelect" class="select-control" style="width:132px; padding:3px 6px; font-size:11.5px;">
+          <option value="center" data-i18n="guidesCenter">خطوط الوسط</option>
+          <option value="none" data-i18n="guidesNone">بدون أدلة</option>
+          <option value="5">شبكة 5 px</option>
+          <option value="10">شبكة 10 px</option>
+          <option value="20">شبكة 20 px</option>
+          <option value="30">شبكة 30 px</option>
+          <option value="40">شبكة 40 px</option>
+          <option value="50">شبكة 50 px</option>
+        </select>
+      </div>
+
+      <!-- Clear Canvas -->
+      <button id="btnClear" class="btn-secondary-dark">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 4h-3.5l-1-1h-5l-1 1H5v2h14V4zM6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9z"/>
+        </svg>
+        <span data-i18n="clearAll">تفريغ العمل</span>
+      </button>
+      
+      <!-- Export PNG -->
+      <button id="btnExport" class="btn-primary-maroon">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+        </svg>
+        <span data-i18n="exportPng">تصدير PNG</span>
+      </button>
+
+      <!-- Use in Post -->
+      <button id="btnUseInPost" class="btn-primary-maroon" style="background: #1a5c40 !important; box-shadow: 0 4px 10px rgba(26,92,64,0.3) !important;">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+        <span data-i18n="useInPost">استخدام في البوست</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="editor-container">
+    
+    <!-- Sidebar Left: Upload, Shapes & Layers -->
+    <aside class="sidebar-left">
+
+      <div class="history-bar">
+        <button type="button" id="btnUndo" class="btn-history" data-i18n-title="undoTitle" title="تراجع (⌘Z / Ctrl+Z)">↶ <span data-i18n="undo">تراجع</span></button>
+        <button type="button" id="btnRedo" class="btn-history" data-i18n-title="redoTitle" title="إعادة (⇧⌘Z / Ctrl+Y)">↷ <span data-i18n="redo">إعادة</span></button>
+      </div>
+
+      <div class="sidebar-submenu is-open">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🖼️</span>
+            <span data-i18n="addImages">إضافة صور / شعارات</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div id="uploadZone" class="upload-zone">
+            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24" style="margin-bottom: 8px; opacity: 0.7;">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+            </svg>
+            <div style="font-weight: bold; margin-bottom: 4px;" data-i18n="dragHelp">اسحب الصور هنا</div>
+            <div style="font-size: 11px; opacity: 0.6;" data-i18n="dragClickHelp">أو اضغط لاختيار ملفات</div>
+            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-submenu is-open">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">⬛</span>
+            <span data-i18n="addShapes">إضافة أشكال هندسية</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="shape-buttons-grid">
+            <button type="button" id="btnAddSquare" class="btn-shape-add" data-i18n="addSquare">⬛ مربع</button>
+            <button type="button" id="btnAddRectangle" class="btn-shape-add" data-i18n="addRectangle">▭ مستطيل</button>
+            <button type="button" id="btnAddCircle" class="btn-shape-add" data-i18n="addCircle">⚪ دائرة</button>
+            <button type="button" id="btnAddText" class="btn-shape-add" data-i18n="addText">🆎 مربع نص</button>
+            <button type="button" id="btnAddLine" class="btn-shape-add" data-i18n="addLine">➖ خط</button>
+            <button type="button" id="btnAddFrame" class="btn-shape-add" data-i18n="addFrame">🖼️ إطار صورة</button>
+            <button type="button" id="btnAddCircleFrame" class="btn-shape-add" data-i18n="addCircleFrame">⭕ إطار دائري</button>
+          </div>
+          <a href="/design-archive" target="_blank" rel="noopener" class="btn-shape-add" style="display:block; text-align:center; text-decoration:none; margin-top:10px;" data-i18n="designArchive">🗂️ أرشيف التصاميم</a>
+          <!-- Admin only, and revealed by ASKING the route (install-template-converter-link.js),
+               never by a client-side guess at who the admin is. Hidden until the server says
+               yes, so it cannot flash into view for an editor on a slow connection. -->
+          <a href="/template-converter" target="_blank" rel="noopener" hidden id="templateConverterLink" class="btn-shape-add" style="display:block; text-align:center; text-decoration:none; margin-top:10px; background:#8a1538; color:#fff; border-color:#8a1538;" data-i18n="templateConverter">🧩 تحويل التصميم إلى قالب</a>
+        </div>
+      </div>
+
+      <div class="sidebar-left-column">
+      <!-- Alignment: one selected layer aligns to the CANVAS, several align to
+           each other. Shift-click layers on the canvas to select more than one. -->
+      <div class="sidebar-submenu">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">📐</span>
+            <span data-i18n="alignTools">المحاذاة</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+        <div class="align-grid">
+          <button type="button" class="align-btn" data-align="left"    title="Align left">⇤</button>
+          <button type="button" class="align-btn" data-align="centerH" title="Center horizontally">⇹</button>
+          <button type="button" class="align-btn" data-align="right"   title="Align right">⇥</button>
+          <button type="button" class="align-btn" data-align="top"     title="Align top">⤒</button>
+          <button type="button" class="align-btn" data-align="middleV" title="Center vertically">⇳</button>
+          <button type="button" class="align-btn" data-align="bottom"  title="Align bottom">⤓</button>
+        </div>
+        <div class="align-grid" style="margin-top:6px;">
+          <button type="button" class="align-btn align-btn-wide" data-distribute="horizontal" data-i18n="distributeH">توزيع أفقي</button>
+          <button type="button" class="align-btn align-btn-wide" data-distribute="vertical" data-i18n="distributeV">توزيع عمودي</button>
+        </div>
+        <div class="align-hint" data-i18n="alignHint">Shift + نقر لتحديد أكثر من عنصر</div>
+        </div>
+      </div>
+
+      <!-- Icon library: each icon is placed as a normal image layer, so it scales,
+           drags and exports with no special handling. -->
+      <div class="sidebar-submenu">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">✨</span>
+            <span data-i18n="iconLibrary">مكتبة الأيقونات</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <span style="font-size:11.5px; color:#9a9a9a;" data-i18n="iconColor">اللون</span>
+          <input type="color" id="iconColor" value="#8a1538" style="width:38px; height:26px; padding:0; border:1px solid #3c3c3c; border-radius:6px; background:transparent; cursor:pointer;">
+        </div>
+        <input type="search" id="iconSearch" class="icon-search" placeholder="بحث…" data-i18n-placeholder="iconSearch">
+        <div id="iconCategoryTabs" class="icon-cat-tabs"></div>
+        <div id="iconLibraryGrid" class="icon-lib-grid"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-submenu">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">📄</span>
+            <span data-i18n="pagesPanel">الصفحات</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+        <div id="pagesList" class="pages-list"></div>
+        <button type="button" id="btnAddPage" class="btn-shape-add" style="width:100%; margin-top:8px;" data-i18n="addPage">➕ صفحة جديدة</button>
+        </div>
+      </div>
+
+      <!-- Official logos: read from the SAME /api/gov-logos endpoint the post editor
+           uses, so the two tools can never offer different libraries. -->
+      <div class="sidebar-submenu">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🏛️</span>
+            <span data-i18n="govLogos">الشعارات الرسمية</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <input type="search" id="govLogoSearch" class="icon-search" placeholder="بحث…" data-i18n-placeholder="govLogoSearch">
+          <div id="govLogoCategoryTabs" class="icon-cat-tabs"></div>
+          <div id="govLogosGrid" class="gov-logos-grid"></div>
+        </div>
+      </div>
+
+      <!-- QNA brand marks: the logo and the footer strip, in white and anabi, placed as
+           ordinary image layers through the same path as an uploaded file.
+
+           Deliberately NO data-layer-types: these two are INSERT tools, not property
+           panels. applyPanelVisibilityForLayer hides any submenu that declares a kind the
+           selected layer is not — and hides every declared panel when nothing is selected
+           — so declaring one here would make the pickers vanish exactly when they are
+           needed, on an empty canvas. -->
+      <div class="sidebar-submenu">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🇶🇦</span>
+            <span data-i18n="qnaBrandAssets">شعار وفوتر قنا</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div id="qnaBrandGrid" class="qna-brand-grid"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-submenu is-open">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">📑</span>
+            <span data-i18n="layersList">قائمة الطبقات</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div id="layersList" class="layers-list" style="overflow-y: auto;">
+            <!-- Active layers list dynamically rendered here -->
+          </div>
+        </div>
+      </div>
+      </div>
+
+    </aside>
+    
+    <!-- Center Workspace -->
+    <main id="workspace" class="workspace">
+      <div id="canvasContainer" class="canvas-container">
+        <!-- Measurement grid (editing aid only, never exported). Sits UNDER the
+             centre guides so those stay readable on top of a dense grid. -->
+        <div id="gridGuides" class="grid-guides"></div>
+        <!-- Center guidelines (editing aid only, never exported) -->
+        <div id="centerGuides" class="center-guides is-visible">
+          <div class="center-guide-v"></div>
+          <div class="center-guide-h"></div>
+        </div>
+        <!-- White floating canvas context layers -->
+        <div id="canvasOverlay" class="canvas-overlay-layer"></div>
+      </div>
+    </main>
+    
+    <!-- Sidebar Right: Adjustment Submenus -->
+    <aside class="sidebar-right">
+
+      <!-- Quick Actions (Always accessible at top) -->
+      <div style="margin-bottom: 12px;">
+        <div class="action-buttons-row" style="grid-template-columns: repeat(4, 1fr); gap: 6px;">
+          <button type="button" id="btnDuplicateLayer" class="btn-action-tool" disabled title="Duplicate Layer">
+            <span data-i18n="duplicateLayer">📋 تكرار</span>
+          </button>
+          <button type="button" id="btnToggleLock" class="btn-action-tool" disabled title="Lock / Unlock Layer">
+            <span data-i18n="lockLayer">🔒 قفل</span>
+          </button>
+          <button type="button" id="btnResetLayer" class="btn-action-tool" disabled title="Reset Layer Adjustments">
+            <span data-i18n="resetLayer">🔄 إعادة ضبط</span>
+          </button>
+          <button type="button" id="btnDeleteLayer" class="btn-action-tool btn-danger" disabled title="Delete Layer">
+            <span data-i18n="deleteLayer">🗑️ حذف</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Submenu 1: Transform Controls (Open by default) -->
+      <div class="sidebar-submenu is-open" data-layer-types="image shape text line frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">📐</span>
+            <span data-i18n="transformTitle">أدوات التحكم والتحوير</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputX">
+                <span data-i18n="posX">تحريك أفقياً (X)</span>
+                <span class="control-hint" id="valX">0 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderX" min="-400" max="1000" step="1" value="0" disabled>
+                <input type="number" id="inputX" class="slider-val" value="0" min="-2000" max="3000" disabled>
+              </div>
+            </div>
+            
+            <div>
+              <label class="control-label" for="inputY">
+                <span data-i18n="posY">تحريك عمودياً (Y)</span>
+                <span class="control-hint" id="valY">0 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderY" min="-400" max="1000" step="1" value="0" disabled>
+                <input type="number" id="inputY" class="slider-val" value="0" min="-2000" max="3000" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputWidth">
+                <span data-i18n="objectWidth">العرض (W)</span>
+                <span class="control-hint" id="valWidth">0 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderWidth" min="10" max="1600" step="1" value="200" disabled>
+                <input type="number" id="inputWidth" class="slider-val" value="200" min="10" max="3000" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputHeight">
+                <span data-i18n="objectHeight">الارتفاع (H)</span>
+                <span class="control-hint" id="valHeight">0 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderHeight" min="10" max="1600" step="1" value="200" disabled>
+                <input type="number" id="inputHeight" class="slider-val" value="200" min="10" max="3000" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputScale">
+                <span data-i18n="scale">المقاس والحجم</span>
+                <span class="control-hint" id="valScale">100 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderScale" min="5" max="300" step="1" value="100" disabled>
+                <input type="number" id="inputScale" class="slider-val" value="100" min="1" max="1000" disabled>
+              </div>
+            </div>
+            
+            <div>
+              <label class="control-label" for="inputRotate">
+                <span data-i18n="rotate">تدوير العنصر</span>
+                <span class="control-hint" id="valRotate">0°</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderRotate" min="-180" max="180" step="1" value="0" disabled>
+                <input type="number" id="inputRotate" class="slider-val" value="0" min="-360" max="360" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputOpacity">
+                <span data-i18n="opacity">الشفافية الكلية</span>
+                <span class="control-hint" id="valOpacity">100 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderOpacity" min="0" max="100" step="1" value="100" disabled>
+                <input type="number" id="inputOpacity" class="slider-val" value="100" min="0" max="100" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 2: Flip & Mirror -->
+      <div class="sidebar-submenu" data-layer-types="image shape frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">↔</span>
+            <span data-i18n="flipTitle">الانعكاس والقلب</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="action-buttons-row">
+            <button type="button" id="btnFlipX" class="btn-action-tool" disabled data-i18n="flipX">قلب أفقي (↔)</button>
+            <button type="button" id="btnFlipY" class="btn-action-tool" disabled data-i18n="flipY">قلب عمودي (↕)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 3: Shape Fill (Visible for shape layers) -->
+      <!-- Icon colour — only for layers created from the icon library. Icons are
+           vectors in an <img>, so recolouring rebuilds the SVG rather than styling it. -->
+      <div id="sectionIconColor" class="sidebar-submenu" data-layer-types="image" style="display:none;">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">✨</span>
+            <span data-i18n="iconLayerColour">لون الأيقونة</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <label class="control-label" data-i18n="iconLayerColour">لون الأيقونة</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="color" id="iconLayerColor" value="#8a1538">
+              <input type="text" id="iconLayerColorHex" class="color-hex-input" value="#8a1538" maxlength="7">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TEXT: Character ===== shown only while a text layer is selected -->
+      <div id="sectionTextCharacter" class="sidebar-submenu" style="display: none;" data-layer-types="text">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🔠</span>
+            <span data-i18n="textCharacter">المحرف (Character)</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <label class="control-label" data-i18n="textWeight">وزن الخط</label>
+            <select id="textFontFamily" class="select-control">
+              <option value="DINNextArabic-Regular">Regular</option>
+              <option value="DINNextArabic-Medium">Medium</option>
+              <option value="DINNextArabic-Bold" selected>Bold</option>
+              <option value="DINNextArabic-Heavy">Heavy</option>
+              <option value="DINNextArabic-Black">Black</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="textSize">حجم النص</span> <span id="valTextSize" class="value-badge">40</span></label>
+            <input type="range" id="textSize" min="8" max="400" step="1" value="40">
+            <input type="number" id="inputTextSize" class="number-control" min="8" max="400" value="40">
+          </div>
+          <div class="control-group">
+            <label class="control-label" data-i18n="textColor">لون النص</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="color" id="textColor" value="#111111">
+              <input type="text" id="textColorHex" class="color-hex-input" value="#111111" maxlength="7">
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="textTracking">تباعد الأحرف</span> <span id="valTextTracking" class="value-badge">0</span></label>
+            <input type="range" id="textTracking" min="-20" max="60" step="0.5" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="textLeading">تباعد الأسطر</span> <span id="valTextLeading" class="value-badge">1.4</span></label>
+            <input type="range" id="textLeading" min="0.6" max="4" step="0.05" value="1.4">
+          </div>
+          <div class="control-group">
+            <label class="control-label" data-i18n="textStyle">نمط النص</label>
+            <div class="row" style="display:flex; gap:6px;">
+              <button type="button" id="btnTextUnderline" class="btn-shape-add" style="flex:1;">U̲</button>
+              <button type="button" id="btnTextUppercase" class="btn-shape-add" style="flex:1;">AA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TEXT: Paragraph ===== -->
+      <div id="sectionTextParagraph" class="sidebar-submenu" style="display: none;" data-layer-types="text">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">¶</span>
+            <span data-i18n="textParagraph">الفقرة (Paragraph)</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <label class="control-label" data-i18n="textAlign">المحاذاة</label>
+            <div class="row" style="display:flex; gap:6px;">
+              <!-- Logical labels, not arrows: "start" is the LEFT edge in LTR and the
+                   RIGHT edge in RTL, so a fixed arrow icon would be wrong half the time. -->
+              <button type="button" class="btn-shape-add btn-text-align" data-text-align="start" style="flex:1;" data-i18n="alignStart">بداية</button>
+              <button type="button" class="btn-shape-add btn-text-align" data-text-align="center" style="flex:1;" data-i18n="alignCenter">وسط</button>
+              <button type="button" class="btn-shape-add btn-text-align" data-text-align="end" style="flex:1;" data-i18n="alignEnd">نهاية</button>
+              <button type="button" class="btn-shape-add btn-text-align" data-text-align="justify" style="flex:1;" data-i18n="alignJustify">ضبط</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label" data-i18n="textDirection">اتجاه النص</label>
+            <div class="row" style="display:flex; gap:6px;">
+              <button type="button" class="btn-shape-add btn-text-dir" data-text-dir="auto" style="flex:1;" data-i18n="textDirAuto">تلقائي</button>
+              <button type="button" class="btn-shape-add btn-text-dir" data-text-dir="rtl" style="flex:1;">RTL</button>
+              <button type="button" class="btn-shape-add btn-text-dir" data-text-dir="ltr" style="flex:1;">LTR</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="textBoxWidth">عرض مربع النص</span> <span id="valTextBoxWidth" class="value-badge">420</span></label>
+            <input type="range" id="textBoxWidth" min="40" max="1600" step="1" value="420">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="textIndent">إزاحة السطر الأول</span> <span id="valTextIndent" class="value-badge">0</span></label>
+            <input type="range" id="textIndent" min="-200" max="200" step="1" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="textSpaceBefore">مسافة قبل</span> <span id="valTextSpaceBefore" class="value-badge">0</span></label>
+            <input type="range" id="textSpaceBefore" min="0" max="200" step="1" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="textSpaceAfter">مسافة بعد</span> <span id="valTextSpaceAfter" class="value-badge">0</span></label>
+            <input type="range" id="textSpaceAfter" min="0" max="200" step="1" value="0">
+          </div>
+        </div>
+      </div>
+
+      <div id="sectionShapeFill" class="sidebar-submenu" style="display: none;" data-layer-types="shape">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🎨</span>
+            <span data-i18n="shapeFillTitle">تعبئة الشكل</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputFillColor">
+                <span data-i18n="fillColor">لون التعبئة</span>
+              </label>
+              <div class="color-picker-row">
+                <input type="color" id="inputFillColor" class="color-picker-input" value="#8a1538" disabled>
+                <input type="text" id="inputFillColorHex" class="color-hex-input" placeholder="#8A1538" maxlength="7" disabled title="Fill Hex Code">
+                <div class="color-presets-row">
+                  <span class="color-preset-dot" style="background:#8a1538;" onclick="document.getElementById('inputFillColor').value='#8a1538';document.getElementById('inputFillColor').dispatchEvent(new Event('input'))" title="QNA Maroon"></span>
+                  <span class="color-preset-dot" style="background:#f0d7a8;" onclick="document.getElementById('inputFillColor').value='#f0d7a8';document.getElementById('inputFillColor').dispatchEvent(new Event('input'))" title="Gold"></span>
+                  <span class="color-preset-dot" style="background:#ffffff;" onclick="document.getElementById('inputFillColor').value='#ffffff';document.getElementById('inputFillColor').dispatchEvent(new Event('input'))" title="White"></span>
+                  <span class="color-preset-dot" style="background:#000000;" onclick="document.getElementById('inputFillColor').value='#000000';document.getElementById('inputFillColor').dispatchEvent(new Event('input'))" title="Black"></span>
+                  <span class="color-preset-dot" style="background:#1a5c40;" onclick="document.getElementById('inputFillColor').value='#1a5c40';document.getElementById('inputFillColor').dispatchEvent(new Event('input'))" title="Green"></span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="control-label" for="inputFillOpacity">
+                <span data-i18n="fillOpacity">شفافية التعبئة</span>
+                <span class="control-hint" id="valFillOpacity">100 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderFillOpacity" min="0" max="100" step="1" value="100" disabled>
+                <input type="number" id="inputFillOpacity" class="slider-val" value="100" min="0" max="100" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 4: Stroke & Border -->
+      <div class="sidebar-submenu" data-layer-types="shape">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🔲</span>
+            <span data-i18n="strokeTitle">الإطار والحدود (Stroke)</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputStrokeWidth">
+                <span data-i18n="strokeWidth">سُمك الإطار</span>
+                <span class="control-hint" id="valStrokeWidth">0 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderStrokeWidth" min="0" max="40" step="1" value="0" disabled>
+                <input type="number" id="inputStrokeWidth" class="slider-val" value="0" min="0" max="40" disabled>
+              </div>
+            </div>
+            <div>
+              <label class="control-label" for="inputStrokeColor">
+                <span data-i18n="strokeColor">لون الإطار</span>
+              </label>
+              <div class="color-picker-row">
+                <input type="color" id="inputStrokeColor" class="color-picker-input" value="#8a1538" disabled>
+                <input type="text" id="inputStrokeColorHex" class="color-hex-input" placeholder="#8A1538" maxlength="7" disabled title="Stroke Hex Code">
+                <div class="color-presets-row">
+                  <span class="color-preset-dot" style="background:#8a1538;" onclick="document.getElementById('inputStrokeColor').value='#8a1538';document.getElementById('inputStrokeColor').dispatchEvent(new Event('input'))" title="QNA Maroon"></span>
+                  <span class="color-preset-dot" style="background:#f0d7a8;" onclick="document.getElementById('inputStrokeColor').value='#f0d7a8';document.getElementById('inputStrokeColor').dispatchEvent(new Event('input'))" title="Gold"></span>
+                  <span class="color-preset-dot" style="background:#ffffff;" onclick="document.getElementById('inputStrokeColor').value='#ffffff';document.getElementById('inputStrokeColor').dispatchEvent(new Event('input'))" title="White"></span>
+                  <span class="color-preset-dot" style="background:#000000;" onclick="document.getElementById('inputStrokeColor').value='#000000';document.getElementById('inputStrokeColor').dispatchEvent(new Event('input'))" title="Black"></span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="control-label" for="inputStrokeRoundness">
+                <span data-i18n="strokeRoundness">استدارة الإطار والزوايا</span>
+                <span class="control-hint" id="valStrokeRoundness">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderStrokeRoundness" min="0" max="50" step="1" value="0" disabled>
+                <input type="number" id="inputStrokeRoundness" class="slider-val" value="0" min="0" max="50" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 5: Corner Radius -->
+      <div class="sidebar-submenu" data-layer-types="image shape frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">⚪</span>
+            <span data-i18n="radiusTitle">تدوير الزوايا (Radius)</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputRadius">
+                <span data-i18n="cornerRadius">نسبة الاستدارة</span>
+                <span class="control-hint" id="valRadius">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderRadius" min="0" max="50" step="1" value="0" disabled>
+                <input type="number" id="inputRadius" class="slider-val" value="0" min="0" max="50" disabled>
+              </div>
+            <!-- Per-corner rounding. The inputs sit in a 2x2 grid matching the corners of the
+                 box, because "top-left" is ambiguous in an interface that flips with the
+                 language — the grid needs no words. Hidden until the corners are unlinked. -->
+            <div class="corner-radius-group" data-corner-target="shape" hidden>
+              <label class="corner-radius-link-row">
+                <input type="checkbox" class="corner-radius-link" checked>
+                <span data-i18n="linkCorners">الزوايا الأربع معاً</span>
+              </label>
+              <div class="corner-radius-grid" hidden>
+                <input type="number" class="corner-radius-input" data-corner="tl" min="0" value="0" title="أعلى البداية">
+                <input type="number" class="corner-radius-input" data-corner="tr" min="0" value="0" title="أعلى النهاية">
+                <input type="number" class="corner-radius-input" data-corner="bl" min="0" value="0" title="أسفل البداية">
+                <input type="number" class="corner-radius-input" data-corner="br" min="0" value="0" title="أسفل النهاية">
+              </div>
+            </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 6: Edge Cropping -->
+      <div class="sidebar-submenu" data-layer-types="image shape frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">✂️</span>
+            <span data-i18n="cropTitle">قص الحواف (الأبعاد)</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputCropTop">
+                <span data-i18n="cropTop">قص من الأعلى</span>
+                <span class="control-hint" id="valCropTop">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderCropTop" min="0" max="99" step="1" value="0" disabled>
+                <input type="number" id="inputCropTop" class="slider-val" value="0" min="0" max="99" disabled>
+              </div>
+            </div>
+            
+            <div>
+              <label class="control-label" for="inputCropBottom">
+                <span data-i18n="cropBottom">قص من الأسفل</span>
+                <span class="control-hint" id="valCropBottom">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderCropBottom" min="0" max="99" step="1" value="0" disabled>
+                <input type="number" id="inputCropBottom" class="slider-val" value="0" min="0" max="99" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputCropLeft">
+                <span data-i18n="cropLeft">قص من اليسار</span>
+                <span class="control-hint" id="valCropLeft">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderCropLeft" min="0" max="99" step="1" value="0" disabled>
+                <input type="number" id="inputCropLeft" class="slider-val" value="0" min="0" max="99" disabled>
+              </div>
+            </div>
+            
+            <div>
+              <label class="control-label" for="inputCropRight">
+                <span data-i18n="cropRight">قص من اليمين</span>
+                <span class="control-hint" id="valCropRight">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderCropRight" min="0" max="99" step="1" value="0" disabled>
+                <input type="number" id="inputCropRight" class="slider-val" value="0" min="0" max="99" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 7: Gradient Feather -->
+      <div class="sidebar-submenu" data-layer-types="image shape frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🌫️</span>
+            <span data-i18n="featherTitle">التلاشي المتدرج (فيذر)</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputUniformFeather">
+                <span data-i18n="featherUniform">تلاشي موحد لجميع الجوانب</span>
+                <span class="control-hint" id="valUniformFeather">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderUniformFeather" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputUniformFeather" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputFeatherLength">
+                <span data-i18n="featherLength">طول التلاشي من الحافة</span>
+                <span class="control-hint" id="valFeatherLength">100 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderFeatherLength" min="1" max="100" step="1" value="100" disabled>
+                <input type="number" id="inputFeatherLength" class="slider-val" value="100" min="1" max="100" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputFeatherRadial">
+                <span data-i18n="featherRadial">تلاشي دائري / بيضاوي (Radial)</span>
+                <span class="control-hint" id="valFeatherRadial">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderFeatherRadial" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputFeatherRadial" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputFeatherTop">
+                <span data-i18n="featherTop">تلاشي من الأعلى</span>
+                <span class="control-hint" id="valFeatherTop">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderFeatherTop" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputFeatherTop" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+            
+            <div>
+              <label class="control-label" for="inputFeatherBottom">
+                <span data-i18n="featherBottom">تلاشي من الأسفل</span>
+                <span class="control-hint" id="valFeatherBottom">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderFeatherBottom" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputFeatherBottom" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputFeatherLeft">
+                <span data-i18n="featherLeft">تلاشي من اليسار</span>
+                <span class="control-hint" id="valFeatherLeft">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderFeatherLeft" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputFeatherLeft" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+            
+            <div>
+              <label class="control-label" for="inputFeatherRight">
+                <span data-i18n="featherRight">تلاشي من اليمين</span>
+                <span class="control-hint" id="valFeatherRight">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderFeatherRight" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputFeatherRight" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 8: Drop Shadow & Glow -->
+      <div class="sidebar-submenu" data-layer-types="image shape text line frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🌑</span>
+            <span data-i18n="shadowTitle">الظل والتوهج (Shadow)</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputShadowBlur">
+                <span data-i18n="shadowBlur">قوة انتشار الظل (Blur)</span>
+                <span class="control-hint" id="valShadowBlur">0 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderShadowBlur" min="0" max="60" step="1" value="0" disabled>
+                <input type="number" id="inputShadowBlur" class="slider-val" value="0" min="0" max="60" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputShadowColor">
+                <span data-i18n="shadowColor">لون الظل / التوهج</span>
+              </label>
+              <div class="color-picker-row">
+                <input type="color" id="inputShadowColor" class="color-picker-input" value="#000000" disabled>
+                <input type="text" id="inputShadowColorHex" class="color-hex-input" placeholder="#000000" maxlength="7" disabled title="Shadow Hex Code">
+                <div class="color-presets-row">
+                  <span class="color-preset-dot" style="background:#000000;" onclick="document.getElementById('inputShadowColor').value='#000000';document.getElementById('inputShadowColor').dispatchEvent(new Event('input'))" title="Black"></span>
+                  <span class="color-preset-dot" style="background:#ffffff;" onclick="document.getElementById('inputShadowColor').value='#ffffff';document.getElementById('inputShadowColor').dispatchEvent(new Event('input'))" title="White Glow"></span>
+                  <span class="color-preset-dot" style="background:#8a1538;" onclick="document.getElementById('inputShadowColor').value='#8a1538';document.getElementById('inputShadowColor').dispatchEvent(new Event('input'))" title="QNA Maroon"></span>
+                  <span class="color-preset-dot" style="background:#f0d7a8;" onclick="document.getElementById('inputShadowColor').value='#f0d7a8';document.getElementById('inputShadowColor').dispatchEvent(new Event('input'))" title="Gold"></span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputShadowOpacity">
+                <span data-i18n="shadowOpacity">شفافية الظل</span>
+                <span class="control-hint" id="valShadowOpacity">50 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderShadowOpacity" min="0" max="100" step="1" value="50" disabled>
+                <input type="number" id="inputShadowOpacity" class="slider-val" value="50" min="0" max="100" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputShadowX">
+                <span data-i18n="shadowX">إزاحة أفقية (X)</span>
+                <span class="control-hint" id="valShadowX">0 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderShadowX" min="-50" max="50" step="1" value="0" disabled>
+                <input type="number" id="inputShadowX" class="slider-val" value="0" min="-50" max="50" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputShadowY">
+                <span data-i18n="shadowY">إزاحة عمودية (Y)</span>
+                <span class="control-hint" id="valShadowY">4 px</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderShadowY" min="-50" max="50" step="1" value="4" disabled>
+                <input type="number" id="inputShadowY" class="slider-val" value="4" min="-50" max="50" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submenu 9: Color Filters & Invert -->
+      <div class="sidebar-submenu" data-layer-types="image shape frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">✨</span>
+            <span data-i18n="filtersTitle">فلاتر الألوان والعكس</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <div>
+              <label class="control-label" for="inputInvert">
+                <span data-i18n="invert">عكس الألوان (Invert)</span>
+                <span class="control-hint" id="valInvert">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderInvert" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputInvert" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputBrightness">
+                <span data-i18n="brightness">السطوع (Brightness)</span>
+                <span class="control-hint" id="valBrightness">100 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderBrightness" min="0" max="200" step="1" value="100" disabled>
+                <input type="number" id="inputBrightness" class="slider-val" value="100" min="0" max="200" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputContrast">
+                <span data-i18n="contrast">التباين (Contrast)</span>
+                <span class="control-hint" id="valContrast">100 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderContrast" min="0" max="200" step="1" value="100" disabled>
+                <input type="number" id="inputContrast" class="slider-val" value="100" min="0" max="200" disabled>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="inputGrayscale">
+                <span data-i18n="grayscale">أبيض وأسود (Grayscale)</span>
+                <span class="control-hint" id="valGrayscale">0 %</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="sliderGrayscale" min="0" max="100" step="1" value="0" disabled>
+                <input type="number" id="inputGrayscale" class="slider-val" value="0" min="0" max="100" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Submenu 10: Layer order / Depth -->
+      <div class="sidebar-submenu" data-layer-types="image shape text line frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">📑</span>
+            <span data-i18n="depthTitle">ترتيب الطبقات</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="depth-buttons">
+            <button id="btnBringToFront" class="btn-depth" disabled data-i18n="bringFront">المقدمة</button>
+            <button id="btnMoveUp" class="btn-depth" disabled data-i18n="moveUp">لأعلى</button>
+            <button id="btnMoveDown" class="btn-depth" disabled data-i18n="moveDown">لأسفل</button>
+            <button id="btnSendToBack" class="btn-depth" disabled data-i18n="sendBack">الخلفية</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image frame: the SECOND way to add a picture. Its own kind, so the plain-image
+           panels never claim it and this one never appears for anything else. -->
+      <div class="sidebar-submenu" data-layer-types="frame">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">🖼️</span>
+            <span data-i18n="frameTitle">إطار الصورة</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <button type="button" id="btnFrameReplace" class="btn-shape-add" style="width:100%; margin-bottom:10px;">➕ إضافة صورة</button>
+
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameFit">ملء الإطار</span></label>
+            <div class="align-grid">
+              <button type="button" class="align-btn" data-fit-mode="cover" data-i18n="fitCover">تغطية</button>
+              <button type="button" class="align-btn" data-fit-mode="contain" data-i18n="fitContain">احتواء</button>
+              <button type="button" class="align-btn" data-fit-mode="stretch" data-i18n="fitStretch">تمديد</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameZoomLbl">تكبير الصورة</span><span class="control-value" id="valFrameZoom">100 %</span></label>
+            <input type="range" id="frameZoom" min="10" max="400" value="100">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameOffsetXLbl">تحريك أفقي</span><span class="control-value" id="valFrameOffsetX">0 px</span></label>
+            <input type="range" id="frameOffsetX" min="-400" max="400" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameOffsetYLbl">تحريك عمودي</span><span class="control-value" id="valFrameOffsetY">0 px</span></label>
+            <input type="range" id="frameOffsetY" min="-400" max="400" value="0">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameShapeLbl">شكل الإطار</span></label>
+            <div class="align-grid">
+              <button type="button" class="align-btn" data-frame-shape="rect" data-i18n="shapeRect">مستطيل</button>
+              <button type="button" class="align-btn" data-frame-shape="circle" data-i18n="shapeCircle">دائري</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameRadiusLbl">تدوير الزوايا</span><span class="control-value" id="valFrameRadius">0 px</span></label>
+            <input type="range" id="frameRadius" min="0" max="200" value="0">
+
+            <!-- Per-corner rounding. The inputs sit in a 2x2 grid matching the corners of the
+                 box, because "top-left" is ambiguous in an interface that flips with the
+                 language — the grid needs no words. Hidden until the corners are unlinked. -->
+            <div class="corner-radius-group" data-corner-target="frame" hidden>
+              <label class="corner-radius-link-row">
+                <input type="checkbox" class="corner-radius-link" checked>
+                <span data-i18n="linkCorners">الزوايا الأربع معاً</span>
+              </label>
+              <div class="corner-radius-grid" hidden>
+                <input type="number" class="corner-radius-input" data-corner="tl" min="0" value="0" title="أعلى البداية">
+                <input type="number" class="corner-radius-input" data-corner="tr" min="0" value="0" title="أعلى النهاية">
+                <input type="number" class="corner-radius-input" data-corner="bl" min="0" value="0" title="أسفل البداية">
+                <input type="number" class="corner-radius-input" data-corner="br" min="0" value="0" title="أسفل النهاية">
+              </div>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameBorderLbl">سماكة الإطار</span><span class="control-value" id="valFrameBorderWidth">0 px</span></label>
+            <input type="range" id="frameBorderWidth" min="0" max="40" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameBorderColour">لون الإطار</span></label>
+            <input type="color" id="frameBorderColor" value="#8a1538" style="width:44px; height:30px; padding:0; border:1px solid #3c3c3c; border-radius:6px; background:transparent; cursor:pointer;">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="frameShadowLbl">الظل</span><span class="control-value" id="valFrameShadowBlur">0 px</span></label>
+            <input type="range" id="frameShadowBlur" min="0" max="100" value="0">
+          </div>
+          <div class="control-group" style="border-top:1px solid #333; margin-top:12px; padding-top:12px;">
+            <label class="control-label"><span data-i18n="gradTitle">تدرج لوني فوق الصورة</span><span class="control-value" id="valFrameGradStrength">0 %</span></label>
+            <input type="range" id="frameGradStrength" min="0" max="100" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="gradColour">لون التدرج</span></label>
+            <input type="color" id="frameGradColor" value="#000000" style="width:44px; height:30px; padding:0; border:1px solid #3c3c3c; border-radius:6px; background:transparent; cursor:pointer;">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="gradAngle">اتجاه التدرج</span><span class="control-value" id="valFrameGradAngle">180°</span></label>
+            <input type="range" id="frameGradAngle" min="0" max="360" value="180">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="gradStart">بداية التدرج</span><span class="control-value" id="valFrameGradStart">40 %</span></label>
+            <input type="range" id="frameGradStart" min="0" max="99" value="40">
+          </div>
+          <div class="fx-hint" data-i18n="gradHint">يمزج الإطار مع لون مختار — مفيد لوضع نص فوق الصورة. التلاشي (فيذر) يمزج مع الشفافية بدلاً من لون</div>
+          <div class="fx-hint" data-i18n="frameHint">اضغط على إطار فارغ لإضافة صورة، أو استخدم زر الاستبدال لتغييرها لاحقاً</div>
+        </div>
+      </div>
+
+      <!-- Line: its own property kind, so the shape panels (fill, radius, crop) never
+           claim it and this one never appears for anything else. -->
+      <div class="sidebar-submenu" data-layer-types="line">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">➖</span>
+            <span data-i18n="lineTitle">الخط</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="lineColour">لون الخط</span></label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="color" id="lineColor" value="#8a1538" style="width:44px; height:30px; padding:0; border:1px solid #3c3c3c; border-radius:6px; background:transparent; cursor:pointer;">
+              <input type="text" id="lineColorHex" value="#8a1538" class="icon-search" style="margin:0; flex:1;">
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="lineThickness">السماكة</span><span class="control-value" id="valLineThickness">4 px</span></label>
+            <input type="range" id="lineThickness" min="1" max="60" value="4">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="lineDash">طول الشرطة</span><span class="control-value" id="valLineDash">—</span></label>
+            <input type="range" id="lineDash" min="0" max="60" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="lineGap">المسافة بين الشرطات</span><span class="control-value" id="valLineGap">—</span></label>
+            <input type="range" id="lineGap" min="0" max="60" value="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label"><span data-i18n="lineCap">نهاية الخط</span></label>
+            <div class="align-grid">
+              <button type="button" class="align-btn" data-line-cap="butt" data-i18n="lineCapButt">مستقيمة</button>
+              <button type="button" class="align-btn" data-line-cap="round" data-i18n="lineCapRound">دائرية</button>
+              <button type="button" class="align-btn" data-line-cap="square" data-i18n="lineCapSquare">مربعة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Effects. Declared for image layers only: removing white from a vector shape or
+           a text box is meaningless — both are drawn, not photographed. -->
+      <div class="sidebar-submenu" data-layer-types="image">
+        <div class="sidebar-submenu-header">
+          <div class="sidebar-submenu-title">
+            <span class="sidebar-submenu-icon">✨</span>
+            <span data-i18n="effectsTitle">التأثيرات</span>
+          </div>
+          <svg class="sidebar-submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+        <div class="sidebar-submenu-body">
+          <label class="fx-toggle-row">
+            <input type="checkbox" id="fxRemoveWhite">
+            <span data-i18n="fxRemoveWhite">إزالة اللون الأبيض</span>
+          </label>
+          <div class="fx-hint" data-i18n="fxRemoveWhiteHint">تجعل الخلفية البيضاء شفافة مع الحفاظ على بقية الألوان</div>
+          <div id="fxWhiteControls" style="display:none;">
+            <div class="control-group">
+              <label class="control-label">
+                <span data-i18n="fxWhiteTolerance">مدى القرب من الأبيض</span>
+                <span class="control-value" id="valFxWhiteTolerance">12 %</span>
+              </label>
+              <input type="range" id="fxWhiteTolerance" min="0" max="100" value="12">
+            </div>
+            <div class="control-group">
+              <label class="control-label">
+                <span data-i18n="fxWhiteSoftness">نعومة الحواف</span>
+                <span class="control-value" id="valFxWhiteSoftness">8 %</span>
+              </label>
+              <input type="range" id="fxWhiteSoftness" min="0" max="100" value="8">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+    
+  </div>
+
+  <!-- Loading scripts -->
+  <!-- Shared with the post editor: Arabic kashida justification, Latin word-spacing
+     and line wrapping. Loaded as classic scripts so the canvas exporter can reuse
+     the SAME logic the posts use rather than forking Arabic typesetting. -->
+<script src="/sos-qna-editor/public/js/wrap-text-lines.js?v=20260814_ds_text_export_1"></script>
+<script src="/sos-qna-editor/public/js/justify-line-with-kashidas.js?v=20260814_ds_text_export_1"></script>
+<script src="/sos-qna-editor/public/js/justify-line-with-word-spacing.js?v=20260814_ds_text_export_1"></script>
+<script type="module" src="/sos-qna-editor/public/js/image-editor/main.js"></script>
+<!-- Amir X alert. Design Studio is a full working session - an editor can spend an hour in here
+     and would otherwise be the only person in the building not told that the Amir has posted.
+     Unlike the post editor there is no chat widget opening a socket, so this page opens its own.
+     These are classic scripts on purpose: the rest of Design Studio is ES modules, but the alert
+     is shared with the post editor and must not be forked into a second copy. -->
+<script src="/sos-qna-editor/socket.io/socket.io.js?v=20260821_amir_1"></script>
+<script src="/sos-qna-editor/public/js/chat/create-chat-socket-connection.js?v=20260821_amir_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/create-amir-auto-post-pending-note.js?v=20261017_amir_workflow_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/mark-amir-auto-post-ready-on-banner.js?v=20261017_amir_workflow_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/mark-amir-auto-post-failed-on-banner.js?v=20261017_amir_workflow_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/start-amir-auto-post-pending-timeout.js?v=20261017_amir_workflow_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/show-amir-alert-banner.js?v=20261017_amir_workflow_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/play-amir-alert-sound.js?v=20260821_amir_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/is-amir-health-notice.js?v=20261004_health"></script>
+<script src="/sos-qna-editor/public/js/amir-x/show-amir-health-notice.js?v=20261004_health"></script>
+<script src="/sos-qna-editor/public/js/amir-x/should-auto-open-amir-x-alert.js?v=20261017_amir_announce_only"></script>
+<script src="/sos-qna-editor/public/js/amir-x/install-amir-alert-listener.js?v=20261017_amir_safety_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/is-amir-watch-health-viewer.js?v=20261017_health_own_channel"></script>
+<script src="/sos-qna-editor/public/js/amir-x/get-amir-chat-socket.js?v=20261017_health_own_channel"></script>
+<script src="/sos-qna-editor/public/js/amir-x/install-amir-watch-health-listener.js?v=20261017_health_own_channel"></script>
+<script src="/sos-qna-editor/public/js/notifications/to-arabic-indic-digits.js?v=20261017_notify_age_1"></script>
+<script src="/sos-qna-editor/public/js/notifications/format-arabic-elapsed-time.js?v=20261017_notify_age_1"></script>
+<script src="/sos-qna-editor/public/js/notifications/paint-notification-age.js?v=20261017_notify_age_1"></script>
+<script src="/sos-qna-editor/public/js/notifications/start-notification-age-timer.js?v=20261017_notify_age_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/show-amir-x-archive-toast.js?v=20261017_amir_recent_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/install-amir-x-archive-listener.js?v=20261017_amir_workflow_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/show-recent-amir-x-auto-post.js?v=20261017_amir_recent_1"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.QNA && typeof window.QNA.createChatSocketConnection === 'function') {
+      window.QNA.createChatSocketConnection();
+    }
+    if (window.QNA && typeof window.QNA.installAmirAlertListener === 'function') {
+      window.QNA.installAmirAlertListener();
+    }
+    if (window.QNA && typeof window.QNA.installAmirWatchHealthListener === 'function') {
+      window.QNA.installAmirWatchHealthListener();
+    }
+    if (window.QNA && typeof window.QNA.installAmirXArchiveListener === 'function') {
+      window.QNA.installAmirXArchiveListener();
+    }
+    if (window.QNA && typeof window.QNA.showRecentAmirXAutoPost === 'function') window.QNA.showRecentAmirXAutoPost();
+  });
+</script>
+</body>
+</html>

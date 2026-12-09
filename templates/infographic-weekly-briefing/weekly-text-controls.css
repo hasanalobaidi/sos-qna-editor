@@ -1,0 +1,38 @@
+/* v3.10.63 — الإحاطة الأسبوعية text controls. Loaded AFTER the layout stylesheet by both the
+   Arabic template and its English / LTR edition, so the same rules win in both.
+
+   1. «النص البارز»: size and position from the panel sliders (set-weekly-quote-layout.js).
+      Defaults (scale 1, no move) reproduce the artwork exactly. */
+.quote-column {
+  transform: translate(calc(var(--qna-quote-x, 0) * 1%), calc(var(--qna-quote-y, 0) * 1%));
+}
+.quote-text-wrap,
+.quote-text-wrap .quote-mark {
+  font-size: calc(30.5px * var(--qna-quote-scale, 1));
+}
+.quote-text-wrap {
+  line-height: calc(48.8px * var(--qna-quote-scale, 1));
+}
+
+/* 2. «المنصب»: the lines are made by set-weekly-speaker-role.js (5 words each) and must not be
+      re-wrapped by the browser. The name block becomes a centred column so a line wider than
+      the column still stays centred under the portrait (spills evenly on both sides). */
+.speaker-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.speaker-role {
+  white-space: pre;
+}
+
+/* 3. «البطاقة 5»: up to 8 words a line (set-weekly-card.js), so the box spans the white band
+      instead of the 440 px card width. Centred on the canvas exactly as before. */
+.card-5 {
+  left: 36.815px;
+  right: auto;
+  width: 900px;
+}
+.card-5 .card-text {
+  width: 880px;
+}

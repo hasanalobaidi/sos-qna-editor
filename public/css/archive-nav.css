@@ -1,0 +1,152 @@
+/* Shared archive navigation (v3.12.84) — loaded by every archive page.
+   Colours copied from the editor's lower-left archive panel, never reused by class name:
+   posts        = .btn-open-archive-annabi   (public/editor.css)
+   infographics = .btn-open-archive-grey     (public/editor.css)
+   video        = .btn-video-archive-light   (public/js/video/install-video-links.js)
+   Own class names so editor.css (design archive) and video.css (video archive) cannot mix in. */
+
+.qna-archive-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 0;
+}
+
+.qna-archive-nav .qna-archive-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.qna-archive-nav .qna-archive-nav__btn[hidden] { display: none; }
+
+.qna-archive-nav .qna-archive-nav__icon { font-size: 18px; line-height: 1; }
+
+.qna-archive-nav .qna-archive-nav__text {
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.2px;
+}
+
+.qna-archive-nav .qna-archive-nav__btn:hover { transform: translateY(-2px); }
+.qna-archive-nav .qna-archive-nav__btn:active { transform: translateY(0); }
+
+/* الرجوع لمحرر البوستات — same look as #btnBack on /archive and /infographics-archive
+   (.btn.btn-primary there: #7a1f3d, white, 10px 20px, 8px corners), so the header row matches on every archive page. */
+.qna-archive-nav .qna-archive-nav__btn--editor {
+  background: #7a1f3d;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(122, 31, 61, 0.3);
+}
+.qna-archive-nav .qna-archive-nav__btn--editor:hover { background: #5a1530; color: #ffffff; transform: translateY(-1px); }
+.qna-archive-nav .qna-archive-nav__btn--editor .qna-archive-nav__text { font-family: inherit; letter-spacing: 0; }
+
+/* 🎬 محرر الفيديو — light grey (top-bar look) + dashed maroon border */
+.qna-archive-nav .qna-archive-nav__btn--video-editor {
+  background: linear-gradient(135deg, #d9dce1 0%, #cfd3da 100%);
+  color: #8A1538;
+  border: 1px dashed rgba(138, 21, 56, 0.6);
+  box-shadow: 0 4px 12px rgba(138, 21, 56, 0.12);
+}
+.qna-archive-nav .qna-archive-nav__btn--video-editor:hover {
+  background: linear-gradient(135deg, #cfd3da 0%, #c3c8d0 100%);
+  color: #8A1538;
+  border-color: rgba(138, 21, 56, 0.85);
+  box-shadow: 0 6px 16px rgba(138, 21, 56, 0.2);
+}
+
+/* 📁 ارشيف المنشورات — .btn-open-archive-annabi */
+.qna-archive-nav .qna-archive-nav__btn--posts {
+  background: linear-gradient(135deg, #8A1538 0%, #670D28 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(138, 21, 56, 0.35);
+}
+.qna-archive-nav .qna-archive-nav__btn--posts:hover {
+  background: linear-gradient(135deg, #A01942 0%, #7C1030 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(138, 21, 56, 0.45);
+}
+.qna-archive-nav .qna-archive-nav__btn--posts:active { box-shadow: 0 2px 8px rgba(138, 21, 56, 0.25); }
+
+/* 📊 ارشيف الانفوجرافيك — .btn-open-archive-grey */
+.qna-archive-nav .qna-archive-nav__btn--infographics {
+  background: linear-gradient(135deg, #4e525a 0%, #3f4249 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(78, 82, 90, 0.35);
+}
+.qna-archive-nav .qna-archive-nav__btn--infographics:hover {
+  background: linear-gradient(135deg, #5c616a 0%, #474b53 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(78, 82, 90, 0.45);
+}
+.qna-archive-nav .qna-archive-nav__btn--infographics:active { box-shadow: 0 2px 8px rgba(78, 82, 90, 0.25); }
+
+/* 🎬 أرشيف الفيديو — .btn-video-archive-light */
+.qna-archive-nav .qna-archive-nav__btn--video {
+  background: linear-gradient(135deg, #d9dce1 0%, #cfd3da 100%);
+  color: #8A1538;
+  border: 1px solid rgba(138, 21, 56, 0.35);
+  box-shadow: 0 4px 12px rgba(138, 21, 56, 0.12);
+}
+.qna-archive-nav .qna-archive-nav__btn--video:hover {
+  background: linear-gradient(135deg, #cfd3da 0%, #c3c8d0 100%);
+  color: #8A1538;
+  border-color: rgba(138, 21, 56, 0.55);
+  box-shadow: 0 6px 16px rgba(138, 21, 56, 0.2);
+}
+
+/* Current page: same base colour, double ring (white + own colour), no lift. */
+.qna-archive-nav .qna-archive-nav__btn.is-active,
+.qna-archive-nav .qna-archive-nav__btn.is-active:hover,
+.qna-archive-nav .qna-archive-nav__btn.is-active:active { transform: none; cursor: default; }
+.qna-archive-nav .qna-archive-nav__btn--posts.is-active,
+.qna-archive-nav .qna-archive-nav__btn--posts.is-active:hover {
+  background: linear-gradient(135deg, #8A1538 0%, #670D28 100%);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #8A1538, 0 4px 14px rgba(138, 21, 56, 0.35);
+}
+.qna-archive-nav .qna-archive-nav__btn--infographics.is-active,
+.qna-archive-nav .qna-archive-nav__btn--infographics.is-active:hover {
+  background: linear-gradient(135deg, #4e525a 0%, #3f4249 100%);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #4e525a, 0 4px 14px rgba(78, 82, 90, 0.35);
+}
+.qna-archive-nav .qna-archive-nav__btn--video.is-active,
+.qna-archive-nav .qna-archive-nav__btn--video.is-active:hover {
+  background: linear-gradient(135deg, #d9dce1 0%, #cfd3da 100%);
+  border-color: rgba(138, 21, 56, 0.35);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #8A1538, 0 4px 12px rgba(138, 21, 56, 0.12);
+}
+
+@media (max-width: 760px) {
+  .qna-archive-nav .qna-archive-nav__btn { flex: 1 1 auto; white-space: normal; }
+}
+
+/* Design archive: the nav sits under the full-width .da-top bar, align with the grid padding. */
+.da-top + .qna-archive-nav { margin: 0; padding: 18px 26px 0; }
+
+/* Header row (v3.12.86): editor buttons sit up with the page actions, never in the archive row. */
+.qna-archive-nav.qna-editor-nav { margin: 0; flex-wrap: nowrap; }
+.qna-archive-nav.qna-editor-nav[hidden] { display: none; }
+.qna-archive-nav.qna-editor-nav { gap: 12px; }
+.qna-archive-nav.qna-editor-nav .qna-archive-nav__btn { padding: 10px 20px; font-size: 14px; border-radius: 8px; }
+.qna-archive-nav .qna-archive-nav__icon:empty { display: none; }
+/* Narrow screens: header buttons and the title keep one line each; the actions wrap inside the header instead. */
+header .header-actions:has(#qnaEditorNav) { flex-wrap: wrap; justify-content: flex-end; row-gap: 10px; }
+header .header-actions:has(#qnaEditorNav) > * { white-space: nowrap; }
+header:has(#qnaEditorNav) .header-brand { flex-shrink: 0; }
+header:has(#qnaEditorNav) .header-brand h1 { white-space: nowrap; }

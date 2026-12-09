@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="/sos-qna-editor/public/js/sign-in-lock/install-sign-in-required-handler.js?v=20261023_v31202c"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Templates Settings — QNA</title>
+<!-- v3.13.46 — Admin page «Post Templates Settings — إعدادات قوالب المنشورات»: «🆕 New Post Template» + hide / delete
+     of every post template. Opened from the button at the top of /admin. docs/POST-TEMPLATES-SETTINGS.md -->
+<link rel="stylesheet" href="/sos-qna-editor/public/admin.css">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/responsive-admin.css?v=20261002_v31049">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/admin-new-post-template.css?v=20261104_v31356">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/post-templates-settings.css?v=20261104_v31356">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/admin-official-photos.css?v=20261021_v31186"><!-- v3.11.86 --> <!-- moved from /admin -->
+</head>
+<body>
+  <header class="admin-topbar pts-topbar" dir="rtl">
+    <div>
+      <h1 dir="ltr">Post Templates Settings</h1>
+      <p>إعدادات قوالب المنشورات — إضافة قالب جديد، وإخفاء أو حذف أي قالب أو مجموعة</p>
+    </div>
+    <div class="admin-actions">
+      <a class="btn-media-library" href="/admin" id="ptsBackToAdmin">↩︎ لوحة تحكم الإدارة</a>
+      <a class="btn-media-library" href="/sos-qna-editor/" id="ptsOpenEditor">✏️ محرر البوستات</a>
+      <a id="postTemplateBuilderAdminLink" class="btn-media-library" href="/post-template-builder" style="background:#8A1538;color:#fff;border-color:#8A1538;" dir="ltr">🧩 Post Template Builder</a>
+    </div>
+  </header>
+  <main>
+    <section id="newPostTemplatePanel" class="amir-watch-section"></section>
+    <section id="postTemplatesManagePanel" class="amir-watch-section"></section>
+    <section id="templateAvailabilityPanel" class="template-availability-section"></section><!-- moved from /admin -->
+    <section id="officialPhotosAdminPanel" class="amir-watch-section"></section><!-- moved from /admin -->
+  </main>
+  <script src="/sos-qna-editor/public/js/post-templates-modal/get-post-template-catalog.js?v=20261208_v314130"></script>
+  <script src="/sos-qna-editor/public/js/post-templates-modal/get-post-template-thumb-url.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/post-templates-modal/build-generated-templates-group.js?v=20261104_v31345"></script>
+  <script src="/sos-qna-editor/public/js/new-post-template/list-new-post-templates-from-api.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/new-post-template/build-new-post-template-modal-groups.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/admin/new-post-template/call-new-post-template-api.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/admin/new-post-template/read-new-post-template-image-file.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/admin/new-post-template/capture-new-post-template-preview.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/admin/new-post-template/open-admin-new-post-template-fullscreen-preview.js?v=20261104_v31356"></script>
+  <script src="/sos-qna-editor/public/js/admin/new-post-template/render-admin-new-post-template-panel.js?v=20261104_v31356"></script>
+  <script src="/sos-qna-editor/public/js/post-templates-settings/call-post-templates-settings-api.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/post-templates-settings/build-post-templates-settings-groups.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/post-templates-settings/render-post-templates-settings-panel.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/post-templates-settings/load-post-templates-availability-panel.js?v=20261104_v31346"></script>
+  <script src="/sos-qna-editor/public/js/admin/fetch-admin-template-availability.js?v=20260802_v155"></script>
+  <script src="/sos-qna-editor/public/js/admin/save-admin-template-availability.js?v=20260802_v155"></script>
+  <script src="/sos-qna-editor/public/js/admin/get-extra-template-availability-rows.js?v=20260802_v155"></script>
+  <script src="/sos-qna-editor/public/js/qnd-2026/is-qnd-ltr-blocked.js?v=20261208_v314127"></script>
+<script src="/sos-qna-editor/public/js/admin/render-admin-template-availability-panel.js?v=20261207_v314122"></script>
+  <script src="/sos-qna-editor/public/js/admin/official-photos/call-admin-official-photos-api.js?v=20261021_v31186"></script>
+  <script src="/sos-qna-editor/public/js/admin/official-photos/read-official-photo-file.js?v=20261021_v31186"></script>
+  <script src="/sos-qna-editor/public/js/admin/official-photos/render-admin-official-photos-panel.js?v=20261021_v31186"></script>
+  <script>
+    window.QNA.renderAdminNewPostTemplatePanel(document.getElementById('newPostTemplatePanel'));
+    window.QNA.renderPostTemplatesSettingsPanel(document.getElementById('postTemplatesManagePanel'));
+    window.QNA.loadPostTemplatesAvailabilityPanel(document.getElementById('templateAvailabilityPanel'));
+    window.QNA.renderAdminOfficialPhotosPanel(document.getElementById('officialPhotosAdminPanel'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<meta charset="utf-8">
+<title>تحويل التصميم إلى قالب — QNA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* The same faces Design Studio declares. A LOCKED text layer is flattened into the
+     background, so without these it would bake into the PNG in a fallback face — and the
+     background is not re-renderable once written. */
+  @font-face { font-family: 'DINNextArabic-Regular'; src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype'); font-weight: normal; font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Medium';  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')  format('truetype'); font-weight: 500;    font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Bold';    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')   format('truetype'); font-weight: bold;   font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Heavy';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf')  format('opentype'); font-weight: 800;    font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Black';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_BLACK.otf')  format('opentype'); font-weight: 900;    font-display: block; }
+
+  :root { --annabi: #8a1538; --ink: #1a1a1a; --line: #e3e3e3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'DINNextArabic-Regular', system-ui, sans-serif;
+         background: #f5f5f7; color: var(--ink); }
+  header { background: var(--annabi); color: #fff; padding: 14px 20px; display: flex;
+           align-items: center; gap: 14px; }
+  header img { height: 34px; }
+  header h1 { font-size: 18px; margin: 0; font-weight: normal; }
+  header .warn { margin-inline-start: auto; font-size: 13px; opacity: .9; }
+  main { display: grid; grid-template-columns: 260px 1fr 380px; gap: 16px; padding: 16px;
+         align-items: start; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  h2 { font-size: 14px; margin: 0 0 10px; color: #555; font-weight: normal; }
+
+  #designList { display: grid; gap: 8px; max-height: 70vh; overflow-y: auto; }
+  .design-tile { display: grid; grid-template-columns: 54px 1fr; gap: 8px; align-items: center;
+                 background: #fafafa; border: 1px solid var(--line); border-radius: 8px;
+                 padding: 6px; cursor: pointer; text-align: start; font: inherit; font-size: 12px; }
+  .design-tile img { width: 54px; height: 68px; object-fit: cover; border-radius: 4px; }
+  .design-tile.is-selected { border-color: var(--annabi); box-shadow: 0 0 0 2px rgba(138,21,56,.15); }
+
+  .layer-row { display: grid; grid-template-columns: 64px 1fr 190px; gap: 8px; align-items: center;
+               padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+  .layer-row[data-role="locked"] { opacity: .62; }
+  .layer-kind { font-size: 11px; color: #fff; background: #9a9a9a; border-radius: 999px;
+                padding: 3px 8px; text-align: center; }
+  .layer-row[data-role="text-field"] .layer-kind,
+  .layer-row[data-role="image-slot"] .layer-kind { background: var(--annabi); }
+  .layer-title { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .layer-field-name { grid-column: 2 / -1; }
+  .layer-field-name.is-missing { border-color: #b3261e; background: #fff5f5; }
+  .layer-fixed-type { grid-column: 2 / -1; }
+  .layer-row[data-role="fixed-element"] .layer-kind { background: #817851; }
+  .language-choices { display: grid; gap: 8px; font-size: 13px; }
+  .language-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center;
+                  padding-bottom: 8px; border-bottom: 1px solid #f0f0f0; }
+  .language-row[data-enabled="no"] { opacity: .6; }
+  .language-enable, .language-mirror { display: flex; align-items: center; gap: 6px; }
+  .language-mirror { font-size: 12px; color: #555; justify-self: end; }
+  .lang-background { grid-column: 1 / -1; }
+  .layer-row[data-role="date-field"] .layer-kind { background: #0f3f48; }
+  .layer-font-sizes { grid-column: 2 / -1; display: flex; gap: 10px; }
+  .layer-font-sizes label { font-size: 11px; color: #666; display: grid; gap: 2px; }
+  .layer-font-sizes input { width: 74px; }
+  input[type="text"], input[type="number"], select {
+    font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fff; width: 100%; }
+
+  .field { display: grid; gap: 4px; margin-bottom: 10px; font-size: 12px; color: #555; }
+  .row-check { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 10px 0; }
+  button.action { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 8px;
+                  border: 1px solid var(--annabi); cursor: pointer; }
+  #btnPreview { background: #fff; color: var(--annabi); }
+  #btnConvert { background: var(--annabi); color: #fff; }
+  #problems { margin: 12px 0 0; padding-inline-start: 18px; color: #b3261e; font-size: 13px; }
+  #problems li { margin-bottom: 4px; }
+  #status { font-size: 13px; color: #444; margin-top: 10px; min-height: 18px; }
+  #designPreview, #backgroundPreview { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+
+  /* The size verdict, shown the moment a design is picked. A wrong canvas is the one refusal
+     that cannot be fixed after the design is finished, so it is stated in colour rather than
+     left to be discovered by pressing Convert. */
+  #designSize[data-fit="ok"] { color: #1d7a4c; }
+  #designSize[data-fit="wrong"] { color: #b3261e; font-weight: bold; }
+
+  /* The made-templates panel sits under the whole grid, not in a column: its rows are wide
+     (tile, name, state, two actions) and would wrap into unreadable stacks in a 380px column. */
+  #generatedSection { grid-column: 1 / -1; }
+  #generatedList { display: grid; gap: 8px; font-size: 13px; }
+  .generated-row { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px;
+                   align-items: center; padding: 8px; border: 1px solid var(--line);
+                   border-radius: 8px; background: #fafafa; }
+  .generated-row[data-status="published"] { border-color: #1d7a4c; background: #f4fbf7; }
+  .generated-thumb { width: 56px; height: 70px; object-fit: cover; border-radius: 4px;
+                     background: #eee; }
+  .generated-title { font-size: 14px; }
+  .generated-sub { font-size: 11px; color: #888; direction: ltr; text-align: start; }
+  .generated-state { font-size: 11px; color: #555; }
+  .generated-row[data-status="published"] .generated-state { color: #1d7a4c; }
+  .generated-actions { display: flex; gap: 8px; align-items: center; }
+  .generated-open { font-size: 12px; color: var(--annabi); }
+  .generated-toggle { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px;
+                      cursor: pointer; border: 1px solid var(--annabi); background: var(--annabi);
+                      color: #fff; }
+  .generated-row[data-status="published"] .generated-toggle { background: #fff; color: #555;
+                      border-color: #bbb; }
+  .generated-toggle[disabled] { opacity: .6; cursor: default; }
+  #metaPreview { font-family: ui-monospace, Menlo, monospace; font-size: 11px; direction: ltr;
+                 text-align: left; white-space: pre; overflow: auto; max-height: 320px;
+                 background: #fafafa; border: 1px solid var(--line); border-radius: 8px;
+                 padding: 8px; margin-top: 10px; }
+</style>
+
+<header dir="rtl">
+  <img src="/sos-qna-editor/public/qna-brand/qna-logo-white.png" alt="QNA">
+  <h1>تحويل التصميم إلى قالب</h1>
+  <span class="warn">للمدير فقط · القالب يُحفظ مباشرةً كمسودة ثم يُنشر للمحررين بزر واحد</span>
+</header>
+
+<main dir="rtl">
+  <section>
+    <h2>التصاميم المحفوظة</h2>
+    <div id="designList">…</div>
+  </section>
+
+  <section>
+    <h2>عناصر التصميم — ماذا يصبح كل عنصر</h2>
+    <div id="layerRows"></div>
+    <ul id="problems" hidden></ul>
+    <div id="status"></div>
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button type="button" class="action" id="btnPreview">معاينة</button>
+      <button type="button" class="action" id="btnConvert">تحويل وحفظ</button>
+    </div>
+    <pre id="metaPreview"></pre>
+  </section>
+
+  <section>
+    <h2>القالب</h2>
+    <label class="field">المعرّف — اسم مجلد القالب (إنجليزي فقط)
+      <input type="text" id="templateId" placeholder="qna-feature-post">
+      <span style="font-size:11px; color:#888;">حروف إنجليزية صغيرة وأرقام وشرطات فقط، ويُصحَّح
+        تلقائياً أثناء الكتابة. الاسم العربي الذي يراه المحررون يُكتب في الحقل التالي.</span></label>
+    <label class="field">الاسم بالعربية (كما يظهر في قائمة القوالب)
+      <input type="text" id="displayNameAr" placeholder="قالب الأخبار المصوّرة"></label>
+    <label class="field">الاسم بالإنجليزية
+      <input type="text" id="displayName" placeholder="Featured news post"></label>
+    <label class="row-check"><input type="checkbox" id="replaceExisting">
+      استبدال قالب مُولَّد يحمل نفس المعرّف</label>
+
+    <h2 style="margin-top:16px;">لغات أخرى</h2>
+    <p style="font-size:12px; color:#666; margin:0 0 8px;">
+      العربية هي الأساس. لكل لغة خياران مستقلان: <strong>عكس المواضع</strong> — نفس الخلفية
+      مع انتقال شعار قنا والفوتر والنصوص إلى الجهة المقابلة بنفس المسافة من الحافة — أو
+      <strong>خلفية خاصة</strong> مرسومة في صفحة أخرى من التصميم. يمكن استخدام أحدهما أو كليهما.</p>
+    <div id="languageChoices" class="language-choices">اختر تصميماً أولاً.</div>
+
+    <h2 style="margin-top:16px;">التصميم الأصلي</h2>
+    <img id="designPreview" hidden alt="">
+    <div id="designSize" style="font-size:12px; color:#666; margin-top:6px;"></div>
+
+    <h2 style="margin-top:16px;">الخلفية بعد التسطيح</h2>
+    <img id="backgroundPreview" hidden alt="">
+  </section>
+
+  <section id="generatedSection">
+    <h2>القوالب المُحوَّلة — النشر للمحررين</h2>
+    <p style="font-size:12px; color:#666; margin:0 0 10px;">
+      القالب بعد التحويل يكون <strong>مسودة</strong>: محفوظ على القرص ويمكن فتحه واختباره،
+      ولا يظهر لأي محرر. «نشر للمحررين» يجعله متاحاً فوراً دون commit أو push أو إعادة نشر،
+      و«سحب من القائمة» يعيده مسودة في لحظة.</p>
+    <div id="generatedList">…</div>
+  </section>
+</main>
+
+<script type="module">
+  import { installTemplateConverter } from '/sos-qna-editor/public/js/template-converter/install-template-converter.js';
+  installTemplateConverter();
+</script>

@@ -1,0 +1,98 @@
+{
+  "name": "infographic-weekly-briefing-en",
+  "displayName": "Weekly Briefing (General) — English",
+  "displayNameAr": "الإحاطة الأسبوعية (إنجليزي)",
+  "category": "infographics",
+  "section": "عام",
+  "orientation": "ltr",
+  "language": "en",
+  "arabicTemplate": "infographic-weekly-briefing",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "Speaker photo",
+      "default": "",
+      "single": true,
+      "supportsOffsetY": true
+    },
+    "speakerCategory": {
+      "type": "text",
+      "label": "Category / organisation line",
+      "default": "Category Category Category Category"
+    },
+    "headline": {
+      "type": "text",
+      "label": "Main headline",
+      "multiline": true,
+      "default": "Main Headline Main Headline\nMain Headline Main Headline"
+    },
+    "highlightQuote": {
+      "type": "text",
+      "label": "Highlighted quote",
+      "multiline": true,
+      "default": "First statement first statement\nfirst statement first statement\nfirst statement",
+      "textControls": {
+        "scale": 20,
+        "x": 20,
+        "y": 20
+      }
+    },
+    "speakerTitle": {
+      "type": "text",
+      "label": "Title",
+      "default": "Title"
+    },
+    "speakerName": {
+      "type": "text",
+      "label": "Speaker name",
+      "default": "Name Name Name"
+    },
+    "speakerRole": {
+      "type": "text",
+      "label": "Speaker position",
+      "multiline": true,
+      "default": "Position Position Position\nPosition Position",
+      "wordLimit": {
+        "maxLines": 2,
+        "maxWordsPerLine": 5
+      }
+    },
+    "card1": {
+      "type": "text",
+      "label": "Card 1 (top left)",
+      "multiline": true,
+      "default": "Second statement second statement second statement second statement"
+    },
+    "card2": {
+      "type": "text",
+      "label": "Card 2 (top right)",
+      "multiline": true,
+      "default": "Third statement third statement third statement third statement"
+    },
+    "card3": {
+      "type": "text",
+      "label": "Card 3 (middle left)",
+      "multiline": true,
+      "default": "Fourth statement fourth statement fourth statement"
+    },
+    "card4": {
+      "type": "text",
+      "label": "Card 4 (middle right)",
+      "multiline": true,
+      "default": "Fifth statement fifth statement fifth statement fifth statement"
+    },
+    "card5": {
+      "type": "text",
+      "label": "Card 5 (bottom centre)",
+      "multiline": true,
+      "default": "Sixth statement sixth statement sixth statement sixth statement",
+      "wordLimit": {
+        "maxWordsPerLine": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QNA Image Only Post</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .canvas-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+  }
+
+  .white-background {
+    display: none !important;
+  }
+
+  .photo-wrap {
+    position: absolute;
+    left: 0;
+    top: 371.25px;
+    width: 1080px;
+    height: 607.5px;
+    overflow: hidden;
+    background: transparent;
+    z-index: 2;
+  }
+
+  .photo-wrap img.user-photo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    z-index: 1;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%);
+  }
+
+  .placeholder {
+    color: #b8b8b8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 26px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .qna-logo {
+    position: absolute;
+    /* Mirrors to the top left for English. This template carries its mark as its
+       own element, so it needs no English background artwork. */
+    left: var(--qna-logo-inline-start, 749.429px);
+    top: 77px;
+    width: 257.428px;
+    height: 77px;
+    z-index: 3;
+    pointer-events: none;
+    transform: translateX(var(--qna-logo-x-offset, 0px));
+  }
+
+  .date-box {
+    position: absolute;
+    left: 829.653px;
+    top: 1264px;
+    width: 186px;
+    height: 31.668px;
+    background-color: #621527;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-size: 16px;
+    color: #ffffff;
+    text-align: center;
+    line-height: 38px;
+    direction: var(--content-dir, rtl);
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg" src="/sos-qna-editor/templates/new-templates-51/assets/51_sec_bg.png?v=20261102_legacy_secondary" alt="">
+
+    <div class="photo-wrap" id="photoWrap">
+      <img class="user-photo" id="userPhoto" src="" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="Place an image here">ضع صورة هنا</div>
+    </div>
+
+    <img class="qna-logo" src="/sos-qna-editor/templates/post-image/assets/qna-logo-anabi.png" alt="">
+    <div class="date-box" id="dateBox"></div>
+  </div>
+
+  <script>
+    window.QNA = {
+      setImage(dataUrlOrPath) {
+        const photo = document.getElementById('userPhoto');
+        const ph = document.getElementById('placeholder');
+        if (!dataUrlOrPath) {
+          photo.style.display = 'none';
+          photo.removeAttribute('src');
+          if (ph) ph.style.display = '';
+          return;
+        }
+        photo.src = dataUrlOrPath;
+        photo.style.display = '';
+        if (ph) ph.style.display = 'none';
+      },
+      setHeadline() {},
+      setDate(text) {
+        document.getElementById('dateBox').textContent = text || '';
+      },
+      setPhotoFrame() {},
+      setPhotoHeight() {},
+      setImagePosition(yPercent) {
+        const photo = document.getElementById('userPhoto');
+        if (photo) {
+          const y = Math.max(0, Math.min(100, parseFloat(yPercent)));
+          photo.style.setProperty('--image-y', y + '%');
+          const xPct = photo.style.getPropertyValue('--image-x') || '50%';
+          photo.style.objectPosition = `${xPct} ${y}%`;
+        }
+      },
+      setImageXPosition(xPercent) {
+        const photo = document.getElementById('userPhoto');
+        if (photo) {
+          const x = Math.max(0, Math.min(100, parseFloat(xPercent)));
+          photo.style.setProperty('--image-x', x + '%');
+          const yPct = photo.style.getPropertyValue('--image-y') || '50%';
+          photo.style.objectPosition = `${x}% ${yPct}`;
+        }
+      },
+      setRenderMode(on) {
+        const ph = document.getElementById('placeholder');
+        if (ph) ph.style.display = on ? 'none' : '';
+      },
+      setAll(data) {
+        if ('image' in data) this.setImage(data.image);
+        if ('date' in data) this.setDate(data.date);
+        if ('imageY' in data) this.setImagePosition(data.imageY);
+        if ('imageX' in data) this.setImageXPosition(data.imageX);
+        if ('qnaLogoXOffset' in data && typeof window.QNA.setQnaLogoXOffset === 'function') window.QNA.setQnaLogoXOffset(data.qnaLogoXOffset);
+        if ('renderMode' in data) this.setRenderMode(data.renderMode);
+      },
+      async ready() {
+        const imgs = Array.from(document.images).filter(img => img.src);
+        await Promise.all(imgs.map(img => {
+          if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+          return new Promise(res => {
+            img.addEventListener('load', res, { once: true });
+            img.addEventListener('error', res, { once: true });
+          });
+        }));
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('date')) window.QNA.setDate(params.get('date'));
+    if (params.has('image')) window.QNA.setImage(params.get('image'));
+    if (params.has('imageY')) window.QNA.setImagePosition(params.get('imageY'));
+    if (params.has('imageX')) window.QNA.setImageXPosition(params.get('imageX'));
+    if (params.has('qnaLogoXOffset') && typeof window.QNA.setQnaLogoXOffset === 'function') window.QNA.setQnaLogoXOffset(params.get('qnaLogoXOffset'));
+    if (params.has('renderMode')) window.QNA.setRenderMode(params.get('renderMode') === '1');
+  </script>
+  <script src="/sos-qna-editor/templates/post-image/js/set-qna-logo-x-offset.js?v=20260726_qna_logo_x_offset_dir_2"></script>
+  <script src="/sos-qna-editor/public/js/is-ltr-content.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/get-content-direction-vars.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-content-direction-to-document.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-background-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-image-placeholder-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/set-template-content-language.js?v=20260719_content_lang_1"></script>
+  <script>
+    // Direction is pure CSS custom properties here - this template's text is
+    // centered, so nothing needs re-measuring after the switch.
+    window.QNA.setContentLanguage(
+      new URLSearchParams(location.search).get('contentLang') || 'ar'
+    );
+  </script>
+  <script src="/sos-qna-editor/public/js/install-date-text-fitter.js?v=20260719_content_lang_1"></script>
+  <script>window.QNA.installDateTextFitter();</script>
+</body>
+</html>

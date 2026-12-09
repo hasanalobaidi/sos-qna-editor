@@ -1,0 +1,23 @@
+{
+  "name": "infographic-stock-opening-en",
+  "displayNameAr": "افتتاحية البورصة (إنجليزي) — إنستغرام",
+  "displayName": "Stock Opening (EN) — Instagram",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": { "width": 1080, "height": 1350 },
+  "artworkSource": "Infographics/الثوابت/اليومي/افتتاحية البورصة/English/insta size/افتتاحية البورصة english info insta size.idml",
+  "fields": {
+    "date": { "type": "auto-date", "label": "Date", "default": "", "multiline": false },
+    "direction": { "type": "text", "label": "Movement (Gains / Loses)", "default": "", "multiline": false },
+    "change": { "type": "text", "label": "Points", "default": "00.00", "multiline": false },
+    "index": { "type": "text", "label": "General Index level", "default": "00000", "multiline": false },
+    "sector0": { "type": "text", "label": "Transportation %", "default": "0.00%", "multiline": false },
+    "sector1": { "type": "text", "label": "Industry %", "default": "0.00%", "multiline": false },
+    "sector2": { "type": "text", "label": "Real estate %", "default": "0.00%", "multiline": false },
+    "sector3": { "type": "text", "label": "Services and consumer goods %", "default": "0.00%", "multiline": false },
+    "sector4": { "type": "text", "label": "Banking and financial services %", "default": "0.00%", "multiline": false },
+    "sector5": { "type": "text", "label": "Insurance %", "default": "0.00%", "multiline": false },
+    "sector6": { "type": "text", "label": "Communications %", "default": "0.00%", "multiline": false }
+  }
+}

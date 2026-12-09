@@ -1,0 +1,3 @@
+#postTextAdviceToast { position:fixed; bottom:24px; right:20px; z-index:15001; width:min(420px,calc(100vw - 40px)); box-sizing:border-box; padding:18px 45px 18px 18px; background:#fff; color:#222; border:2px solid #8A1538; border-radius:12px; box-shadow:0 6px 25px #0003; font-family:inherit; }
+#postTextAdviceToast p { margin:0; line-height:1.6; }
+#postTextAdviceToast button { position:absolute; top:8px; right:8px; background:#8A1538; color:white; border:0; border-radius:6px; padding:3px 9px; cursor:pointer; font:inherit; }

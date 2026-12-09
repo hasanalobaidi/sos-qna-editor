@@ -1,0 +1,133 @@
+{
+  "name": "infographic-currency-rates",
+  "displayNameAr": "أسعار العملات / قديم",
+  "displayName": "أسعار العملات / قديم",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "headline": {
+      "type": "text",
+      "label": "العنوان",
+      "default": "أسعار العملات",
+      "multiline": false
+    },
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "buy0": {
+      "type": "text",
+      "label": "الدولار الأمريكي شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell0": {
+      "type": "text",
+      "label": "الدولار الأمريكي بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy1": {
+      "type": "text",
+      "label": "اليورو شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell1": {
+      "type": "text",
+      "label": "اليورو بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy2": {
+      "type": "text",
+      "label": "الجنيه الإسترليني شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell2": {
+      "type": "text",
+      "label": "الجنيه الإسترليني بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy3": {
+      "type": "text",
+      "label": "الريال السعودي شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell3": {
+      "type": "text",
+      "label": "الريال السعودي بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy4": {
+      "type": "text",
+      "label": "الروبية الهندية شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell4": {
+      "type": "text",
+      "label": "الروبية الهندية بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy5": {
+      "type": "text",
+      "label": "اليوان الصيني شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell5": {
+      "type": "text",
+      "label": "اليوان الصيني بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy6": {
+      "type": "text",
+      "label": "الجنيه المصري شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell6": {
+      "type": "text",
+      "label": "الجنيه المصري بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy7": {
+      "type": "text",
+      "label": "الين الياباني شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell7": {
+      "type": "text",
+      "label": "الين الياباني بيع",
+      "default": "—",
+      "multiline": false
+    },
+    "buy8": {
+      "type": "text",
+      "label": "الليرة التركية شراء",
+      "default": "—",
+      "multiline": false
+    },
+    "sell8": {
+      "type": "text",
+      "label": "الليرة التركية بيع",
+      "default": "—",
+      "multiline": false
+    }
+  }
+}

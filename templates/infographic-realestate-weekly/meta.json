@@ -1,0 +1,81 @@
+{
+  "name": "infographic-realestate-weekly",
+  "displayNameAr": "التداولات العقارية الأسبوعية",
+  "displayName": "التداولات العقارية الأسبوعية",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/اسبوعي/التداولات العقارية الأسبوعية/التداولات العقارية اسبوعي.idml",
+  "dataSource": "Ministry of Justice weekly Real Estate Registration bulletin CSVs (moj.gov.qa/ar/publications) + QNA weekly real estate bulletin",
+  "fields": {
+    "week_range": {
+      "type": "text",
+      "label": "الأسبوع (الفترة)",
+      "default": "",
+      "multiline": false
+    },
+    "total_value": {
+      "type": "text",
+      "label": "قيمة التداولات بالمليون ريال",
+      "default": "",
+      "multiline": false
+    },
+    "total_deals": {
+      "type": "text",
+      "label": "عدد الصفقات العقارية خلال الأسبوع",
+      "default": "",
+      "multiline": false
+    },
+    "top_value_municipality": {
+      "type": "text",
+      "label": "أعلى البلديات تداولاً (اسم البلدية)",
+      "default": "",
+      "multiline": false
+    },
+    "top_value_amount": {
+      "type": "text",
+      "label": "قيمة أعلى بلدية تداولاً (مليون ريال)",
+      "default": "",
+      "multiline": false
+    },
+    "top_deals_municipality": {
+      "type": "text",
+      "label": "أعلى بلدية في الصفقات (اسم البلدية)",
+      "default": "",
+      "multiline": false
+    },
+    "top_deals_count": {
+      "type": "text",
+      "label": "عدد صفقات أعلى بلدية",
+      "default": "",
+      "multiline": false
+    },
+    "vacant_land": {
+      "type": "text",
+      "label": "أرض فضاء (العدد)",
+      "default": "",
+      "multiline": false
+    },
+    "residence": {
+      "type": "text",
+      "label": "مسكن (العدد)",
+      "default": "",
+      "multiline": false
+    },
+    "mixed_building": {
+      "type": "text",
+      "label": "عمارات متنوعة (العدد — كل أنواع «عمارة»)",
+      "default": "",
+      "multiline": false
+    },
+    "residential_units": {
+      "type": "text",
+      "label": "وحدات سكنية (العدد)",
+      "default": "",
+      "multiline": false
+    }
+  }
+}

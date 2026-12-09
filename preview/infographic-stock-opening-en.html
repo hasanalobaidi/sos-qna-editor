@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="infographic-stock-opening-en"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-stock-opening-en</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «افتتاحية البورصة (إنجليزي)» — Instagram 1080x1350, v3.10.55.
+   Rebuilt from Hasan's artwork (Infographics/الثوابت/اليومي/افتتاحية البورصة/English/insta size/
+   …english info insta size.idml / data on.png). The plate (logos, «Qatar Stock Exchange Index», the
+   seven teal rules, footer) is the artwork's own data-off export; positions below are measured on the
+   data-on export (1pt = 1px). Gold = artwork colour r183 g157 b112. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-stock-opening-en/assets/background.png?v=1796804420057') center/100% 100% no-repeat;color:#fff}
+.so-med{font-family:dinm,din;font-weight:500}
+.so-bold{font-family:din;font-weight:700}
+.so-gold{color:#b79d70}
+.so-white{color:#ffffff}
+.so-center{justify-content:center;text-align:center}
+.so-name{justify-content:flex-start;text-align:left;line-height:1.15}
+.so-pct{justify-content:center;text-align:center}
+.so-lines{line-height:1.2;white-space:pre-line}
+/* Same chevron art as the Arabic post; pivot on the ink centre so the down state stays in place. */
+#stockArrow{transform-origin:50% 45.06%}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-stock-opening-insta-en.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/apply-stock-opening-insta-en-rows.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/apply-stock-opening-insta-en-direction.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-stock-opening-insta-en-sector-rows.js">
+</head><body><main id="infographicCanvas">
+
+<div class="layer label so-white so-center" data-field="date" data-size="30" style="left:140px;top:258px;width:800px;height:42px"></div>
+
+<!-- Left column (centre x = 229) -->
+<div class="layer label so-med so-white so-center so-lines so-headline" data-size="34.5" style="left:79px;top:378px;width:300px;height:90px;font-size:34.5px">General Index
+Gaining</div>
+<div class="layer label so-med so-gold so-center" data-field="change" data-size="62" style="left:79px;top:505px;width:300px;height:88px"></div>
+<div class="layer label so-med so-white so-center" data-size="34.5" style="left:79px;top:599px;width:300px;height:46px;font-size:34.5px">Points</div>
+<img class="layer" id="stockArrow" src="/sos-qna-editor/templates/infographic-stock-opening/assets/arrow.png" alt="" style="left:147px;top:693px;width:160px;height:324px;object-fit:contain">
+<div class="layer label so-med so-gold so-center" data-field="index" data-size="77" style="left:40px;top:950px;width:378px;height:106px"></div>
+<div class="layer label so-med so-gold so-center so-lines" data-size="36.6" style="left:79px;top:1042px;width:300px;height:132px;font-size:36.6px">General
+indicator
+level</div>
+<div class="layer label" data-field="direction" style="display:none"></div>
+
+<!-- Seven sector rows, sorted biggest gain first (names left, % right) -->
+<div class="layer label so-bold so-name so-gold" data-row="1" data-size="35" style="left:450px;top:455.0px;width:300px;height:90px"></div>
+<div class="layer label so-med so-pct so-gold" data-row="1" data-field="sector0" data-field-managed="1" data-size="40" style="left:850px;top:470.0px;width:148px;height:60px"></div>
+
+<div class="layer label so-bold so-name so-gold" data-row="2" data-size="35" style="left:450px;top:557.0px;width:300px;height:90px"></div>
+<div class="layer label so-med so-pct so-gold" data-row="2" data-field="sector1" data-field-managed="1" data-size="40" style="left:850px;top:572.0px;width:148px;height:60px"></div>
+
+<div class="layer label so-bold so-name so-gold" data-row="3" data-size="35" style="left:450px;top:659.0px;width:300px;height:90px"></div>
+<div class="layer label so-med so-pct so-gold" data-row="3" data-field="sector2" data-field-managed="1" data-size="40" style="left:850px;top:674.0px;width:148px;height:60px"></div>
+
+<div class="layer label so-bold so-name so-gold" data-row="4" data-size="35" style="left:450px;top:761.0px;width:300px;height:90px"></div>
+<div class="layer label so-med so-pct so-gold" data-row="4" data-field="sector3" data-field-managed="1" data-size="40" style="left:850px;top:776.0px;width:148px;height:60px"></div>
+
+<div class="layer label so-bold so-name so-gold" data-row="5" data-size="35" style="left:450px;top:863.0px;width:300px;height:90px"></div>
+<div class="layer label so-med so-pct so-gold" data-row="5" data-field="sector4" data-field-managed="1" data-size="40" style="left:850px;top:878.0px;width:148px;height:60px"></div>
+
+<div class="layer label so-bold so-name so-gold" data-row="6" data-size="35" style="left:450px;top:964.5px;width:300px;height:90px"></div>
+<div class="layer label so-med so-pct so-gold" data-row="6" data-field="sector5" data-field-managed="1" data-size="40" style="left:850px;top:979.5px;width:148px;height:60px"></div>
+
+<div class="layer label so-bold so-name so-gold" data-row="7" data-size="35" style="left:450px;top:1063.0px;width:300px;height:90px"></div>
+<div class="layer label so-med so-pct so-gold" data-row="7" data-field="sector6" data-field-managed="1" data-size="40" style="left:850px;top:1078.0px;width:148px;height:60px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-stock-opening-insta-en.js?v=20261004_open_insta_en_1"></script>
+</body></html>

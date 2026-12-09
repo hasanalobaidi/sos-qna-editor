@@ -1,0 +1,64 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   اتصال الأمير (amir-call-post) — editor panel styles
+   ------------------------------------------------------------------------------
+   This template owns every rule that concerns it. Nothing here belongs in the
+   shared public/editor.css, and nothing here may target another template.
+   Everything is scoped to body[data-template="amir-call-post"] or to the ids of
+   this template's own inputs, so no other template can be affected.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Controls that do not apply to this template ──────────────────────────────
+   Declarative on purpose. Visibility used to be set imperatively from several
+   code paths (template switch, archive load, layout transition, logo detection),
+   each writing .style.display or .hidden on the same panels — last writer won and
+   the order varied, so these showed up most of the time but not always (v1.25).
+   A rule keyed off the body attribute cannot be undone by a later inline style;
+   !important is required to beat those inline styles. */
+body[data-template="amir-call-post"] #xPostSection,
+body[data-template="amir-call-post"] #governmentLogosSection,
+body[data-template="amir-call-post"] [data-template-control="headline-y-offset"],
+body[data-template="amir-call-post"] [data-template-control="text-gap"],
+body[data-template="amir-call-post"] .image-display-options-section,
+body[data-template="amir-call-post"] .logo-variant-section,
+body[data-template="amir-call-post"] #qnaLogoXOffsetSection,
+body[data-template="amir-call-post"] .logo-editor-section,
+body[data-template="amir-call-post"] #swimmingLogosContainer,
+body[data-template="amir-call-post"] .swimming-logos-container,
+body[data-template="amir-call-post"] #qnaGameSection,
+body[data-template="amir-call-post"] .qna-game-section,
+body[data-template="amir-call-post"] #t2Section,
+body[data-template="amir-call-post"] .preview-slider-height-container {
+  display: none !important;
+}
+
+/* ── الطرف الثاني caller inputs ───────────────────────────────────────────────
+   Same light-green treatment as النص الرئيسي, declared here rather than by
+   extending the shared #headlineInput rule. */
+#callT1Input,
+#callT2Input {
+  background: #f2fff4;
+  border-color: #bfe8c6;
+  min-height: 84px;
+  height: 84px;
+  resize: vertical;
+  line-height: 1.35;
+  font-size: 14px;
+}
+
+#callT3Input {
+  background: #f2fff4;
+  border-color: #bfe8c6;
+}
+
+#callT1Input:focus,
+#callT2Input:focus,
+#callT3Input:focus {
+  background: #ffffff;
+  border-color: var(--qna-maroon);
+  box-shadow: 0 0 0 3px rgba(63, 63, 70, 0.12), 0 0 0 6px rgba(34, 197, 94, 0.12);
+}
+
+/* ── المسافة بين الأسطر slider — visible only on this template ────────────────── */
+body[data-template="amir-call-post"] #amirCallLineHeightSection {
+  display: block !important;
+}

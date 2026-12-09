@@ -1,0 +1,54 @@
+/* DIN Next LT W23 - the Arabic-named files ARE the W23 family. */
+@font-face { font-family: dinmedium; src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf'); font-display: block; }
+@font-face { font-family: dinheavy;  src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf'); font-display: block; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background: center/cover no-repeat;
+  font-family: dinmedium, Arial, sans-serif;
+  direction: rtl;
+}
+
+.mcrest, .mstadium { position: absolute; object-fit: contain; }
+
+/* Names are positioned by their CENTRE, so a long name grows both ways and stays centred in its
+   half of the card. Sizes calibrated against «بداية المباراة sample.png». */
+.mname {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 37px;
+  line-height: 1;
+  color: #830632;   /* sampled from the glyph core in the samples */
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.mstadium-name {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 33px;
+  line-height: 1;
+  color: #830632;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* Score - measured from «بداية الشوط الثاني sample.png»: digits ~65px ink tall, the colon a touch
+   smaller and sitting lower. Positioned by centre so a two-digit score grows both ways. */
+.mscore {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: dinheavy, Arial, sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+  direction: ltr;
+  margin-top: -4px;
+}
+
+.mscore-colon { margin-top: 0; }

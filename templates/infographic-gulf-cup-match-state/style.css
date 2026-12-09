@@ -1,0 +1,68 @@
+/* DIN Next LT W23 — the Arabic-named files ARE the W23 family. The IDML uses three styles here:
+   Medium for the country names, Black for the score, Regular for the venue line. */
+@font-face { font-family: dingulfmedium;  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');  font-display: block; }
+@font-face { font-family: dingulfregular; src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf'); font-display: block; }
+@font-face { font-family: dingulfblack;   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_BLACK.otf');  font-display: block; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background: center/cover no-repeat;
+  font-family: dingulfmedium, Arial, sans-serif;
+  direction: rtl;
+}
+
+.gflag, .gstadium, .gtrophy, .gpin { position: absolute; object-fit: contain; }
+
+/* The trophy is IN FRONT of the venue cut-out: its stem runs down over the bowl's interior and
+   front rim. Checked against the designer's sample — behind looks plausible in a numeric fit but
+   is visibly wrong, the stem disappears. */
+.gstadium  { z-index: 1; }
+.gtrophy   { z-index: 2; }
+
+/* Country name: positioned by its CENTRE, so a long name grows both ways and stays under
+   its flag. See meta.json — the INDD justifies these to a fixed width with kashida, which
+   CSS cannot do, so they render at their natural width instead. */
+.gname {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: dingulfmedium, Arial, sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Score: one layout only, a digit centred under each name. */
+.gscore {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: dingulfblack, Arial, sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* Venue line: the name and its pin CENTRED as one unit on groupCenterX (v3.09.59), as in the
+   designer's exports. Left-to-right so the pin stays on the right of the Arabic name. */
+.gstadium-line {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  direction: ltr;
+  transform: translateX(-50%);
+}
+.gstadium-line .gpin { position: static; flex: none; }
+.gstadium-name {
+  position: static;
+  direction: rtl;
+  flex: none;
+  font-family: dingulfregular, Arial, sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: right;
+}

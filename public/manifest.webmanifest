@@ -1,0 +1,32 @@
+{
+  "name": "QNA Post Editor",
+  "short_name": "QNA Editor",
+  "description": "Create and export QNA branded news posts.",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f5f7",
+  "theme_color": "#7a1f3d",
+  "icons": [
+    {
+      "src": "/sos-qna-editor/public/qna-app-icon-192.png?v=20260720_pwa_icons_1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/sos-qna-editor/public/qna-app-icon-512.png?v=20260720_pwa_icons_1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/sos-qna-editor/public/qna-app-icon-512.png?v=20260720_pwa_icons_1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

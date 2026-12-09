@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="infographic-metal-prices-en"><head><meta charset="utf-8"><title>infographic-metal-prices-en</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «Metal Prices (EN)» — Instagram 4:5 (1080×1350)
+   Rebuilt on the artwork's data-off plate (English edition).
+   Static branding, titles, column headers, per-ounce markers and bottom cityscape are part of the plate.
+   Dynamic content: Date, and the 6 prices (Gold, Platinum, Silver buying & selling). */
+@font-face { font-family: dinm; src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf'); }
+#infographicCanvas {
+  background: url('/sos-qna-editor/templates/infographic-metal-prices-en/assets/background.jpg') center/100% 100% no-repeat;
+}
+.mp-price {
+  font-family: din;
+  font-weight: 700;
+  color: #8a1538;
+  direction: ltr;
+  transform: scaleX(0.97);
+}
+.mp-date {
+  font-family: dinm;
+  color: #57554b;
+  direction: ltr;
+  transform: scaleX(0.97);
+}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label mp-date" data-field="date" data-size="28" style="left:240px;top:302px;width:600px;height:40px"></div>
+
+<!-- Gold (Center Column) -->
+<div class="layer label mp-price" data-field="buy1"  data-prefix="USD " data-size="28" style="left:420px;top:716px;width:240px;height:40px"></div>
+<div class="layer label mp-price" data-field="sell1" data-prefix="USD " data-size="28" style="left:420px;top:859px;width:240px;height:40px"></div>
+
+<!-- Platinum (Left Column) -->
+<div class="layer label mp-price" data-field="buy0"  data-prefix="USD " data-size="28" style="left:62.5px;top:805px;width:240px;height:40px"></div>
+<div class="layer label mp-price" data-field="sell0" data-prefix="USD " data-size="28" style="left:62.5px;top:949px;width:240px;height:40px"></div>
+
+<!-- Silver (Right Column) -->
+<div class="layer label mp-price" data-field="buy2"  data-prefix="USD " data-size="28" style="left:766.5px;top:805px;width:240px;height:40px"></div>
+<div class="layer label mp-price" data-field="sell2" data-prefix="USD " data-size="28" style="left:766.5px;top:949px;width:240px;height:40px"></div>
+
+</main><script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js"></script></body></html>

@@ -1,0 +1,26 @@
+/* v3.11.30 — «🪄 الخلفيات المولّدة — تنزيل» as a dropdown with search (right panel) */
+.qna-gen-bg-dd { position: relative; margin: 8px 0; }
+.qna-gen-bg-dd__toggle { width: 100%; text-align: start; padding: 8px 10px; border: 1px solid #d9c3ca; border-radius: 8px; background: #fbf4f6; color: #8A1538; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.qna-gen-bg-dd.is-open .qna-gen-bg-dd__toggle, .qna-gen-bg-dd__toggle:hover { border-color: #8A1538; }
+.qna-gen-bg-dd__menu { position: absolute; inset-inline: 0; top: calc(100% + 4px); z-index: 60; background: #fff; border: 1px solid #d9c3ca; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 8px; }
+.qna-gen-bg-dd__search { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #d0d0d8; border-radius: 7px; font: inherit; font-size: 13px; margin-bottom: 6px; }
+.qna-gen-bg-dd__search:focus { outline: none; border-color: #8A1538; }
+.qna-gen-bg-dd__list { max-height: 300px; overflow-y: auto; display: grid; gap: 4px; }
+.qna-gen-bg-dd__row { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; align-items: center; padding: 4px; border-radius: 7px; }
+.qna-gen-bg-dd__row[hidden] { display: none; }
+.qna-gen-bg-dd__row:hover { background: #fbf4f6; }
+.qna-gen-bg-dd__row img { width: 36px; height: 45px; object-fit: cover; border-radius: 5px; background: #f2f2f4; }
+.qna-gen-bg-dd__meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 12.5px; }
+.qna-gen-bg-dd__text { color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qna-gen-bg-dd__info { color: #888; font-size: 11px; }
+.qna-gen-bg-dd__tag { font-size: 10.5px; padding: 0 5px; border-radius: 5px; background: #eee; color: #555; }
+.qna-gen-bg-dd__tag.is-saved { background: #e7f4ea; color: #1f7a3a; }
+.qna-gen-bg-dd__btn { border: 1px solid #8A1538; background: #fff; color: #8A1538; border-radius: 7px; padding: 4px 8px; cursor: pointer; font: inherit; font-size: 13px; }
+.qna-gen-bg-dd__btn:hover { background: #8A1538; color: #fff; }
+.qna-gen-bg-dd__empty { padding: 8px; text-align: center; color: #888; font-size: 12.5px; }
+/* v3.11.35 — «🖼️ استخدام» next to ⬇️ */
+.qna-gen-bg-dd__row { grid-template-columns: 36px 1fr auto auto; }
+.qna-gen-bg-dd__use { background: #8A1538; color: #fff; font-size: 12.5px; white-space: nowrap; }
+.qna-gen-bg-dd__use:hover { background: #6d102c; }
+.qna-gen-bg-dd__use:disabled { opacity: .7; cursor: wait; }
+.qna-gen-bg-dd__info { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

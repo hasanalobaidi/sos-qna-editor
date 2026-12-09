@@ -1,0 +1,12 @@
+/* Layout measured from the supplied 2250 x 2813 JPEG, normalized to 1080 x 1350. */
+.shade{display:none}
+.logo{top:57px;left:492px;width:96px;height:85px;object-fit:contain}
+h1{top:156px;font-size:64px;line-height:90px}
+.city{display:none}
+.date{top:255px;font-family:dinbold;font-size:29px;line-height:39px}
+.times{top:354px;left:273px;width:534px;gap:18px}
+.times>div{position:relative;height:78px;border:0;border-radius:0;background:url('/sos-qna-editor/templates/infographic-prayer-times/assets/prayer-row.svg') center/100% 100% no-repeat;padding:0 48px;display:grid;grid-template-columns:1fr 1fr;align-items:center;font:29px/1 dinbold;text-align:center}
+.times>div::after{content:'';position:absolute;width:43px;height:43px;left:calc(50% - 21.5px);top:17px;background:url('/sos-qna-editor/templates/infographic-prayer-times/assets/rosette.svg') center/contain no-repeat}
+.times b{font:35px/1 dinbold;min-width:0;letter-spacing:.5px}
+.hadith{position:absolute;top:951px;left:229px;width:596px;text-align:center;color:white;font:23px/40px dinbold;white-space:pre-line}
+.footer{position:absolute;bottom:23px;left:230px;width:610px;height:30px;object-fit:contain;filter:brightness(0) invert(1)}

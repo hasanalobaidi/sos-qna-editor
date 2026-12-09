@@ -1,0 +1,17 @@
+{
+ "id": "base-background",
+ "area": "base",
+ "nameAr": "صورة الخلفية كاملة",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  897,
+  1350
+ ],
+ "sourcePage": 4,
+ "decor": "/sos-qna-editor/public/infographic-parts/base/base-background/decor.png",
+ "texts": [],
+ "images": [],
+ "needsBackgroundImage": true
+}

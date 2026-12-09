@@ -1,0 +1,179 @@
+{
+  "name": "infographic-gulf-cup-match-state",
+  "displayName": "Gulf Cup 27 — Match Start / End",
+  "displayNameAr": "بداية ونهاية المباراة",
+  "category": "infographics",
+  "section": "رياضة",
+  "competition": "خليجي 27",
+  "competitionFolder": "خليجي 27",
+  "stadiumFolder": "السعودية",
+  "bundledSchedule": true,
+  "bundledScheduleNote": "The official خليجي 27 schedule ships in sport-schedules/خليجي 27/schedule.json. The panel lists it the moment it opens; «جلب المباريات» then tries the live site for updates and scores, and falls back to the stored list if the site cannot be read.",
+  "canvas": {
+    "width": 1080,
+    "height": 1080
+  },
+  "geometry": {
+    "note": "Measured two ways and cross-checked, exactly as «infographic-match-state» was. (1) «بداية ونهاية المباراة خليجي 27.idml» — every frame's PathGeometry composed through its ItemTransform and its parent groups', then shifted by the spread offset (+540,+540) into canvas units; the page is 1080pt and exports at 1080px, so points ARE canvas units here. (2) A pixel diff of each «… sample.jpg» against its own «… background.jpg», plus a composite fit that re-pasted the real flag/stadium/trophy artwork over the plate and minimised the residual. The two agreed to within a pixel on every text frame. Do not re-derive by eye.",
+    "flags": {
+      "note": "All eight flags are the SAME 640x480 export of one flutter shape with identical alpha bounds, so they share one frame and one size — there is no per-team sizing here, unlike the Qatari club crests. Placed untrimmed: the transparent margin is part of the registration.",
+      "width": 215.44,
+      "height": 161.58,
+      "top": 517.18,
+      "frameLeft": {
+        "right": 646.28,
+        "left": 218.28
+      },
+      "shadow": {
+        "note": "From the IDML: every flag frame carries DropShadowSetting Mode=Drop, Opacity 40, XOffset 8.61, YOffset 8.61, Size 6.15 (all four spreads identical). CSS drop-shadow blur is not InDesign's Size, so blur and opacity were FITTED against «بداية المباراة sample.jpg»: best at blur 3px / 35% (flag-region error 5.94 without the shadow → 3.27 with it; full-image 0.78 → 0.57). The offsets are the IDML's exactly.",
+        "x": 8.61,
+        "y": 8.61,
+        "blur": 3,
+        "color": "rgba(0, 0, 0, 0.35)"
+      }
+    },
+    "name": {
+      "note": "Frame centres from the IDML (340.89 / 741.66); the measured ink centres were 340.0 / 741.0, i.e. the same to within a pixel. Text is anchored by its BASELINE, never by the box or the ink: baselineRatio is where the baseline sits inside a line-height:1 box as a fraction of fontSize (measured headless: DIN Next LT W23 Medium reports ascent 19 / descent 6 at 25px), so a name with descenders and one without still sit on the same line. justifyWidth reproduces the INDD's kashida justification - see elongate-arabic-name.js.",
+      "centerX": {
+        "right": 741.66,
+        "left": 340.89
+      },
+      "fontSize": 25,
+      "color": "#82263D",
+      "colorSource": "IDML swatch «Logo Color», RGB 130 38 61",
+      "baselineY": 714.0,
+      "baselineRatio": 0.76,
+      "justifyWidth": 134.62
+    },
+    "score": {
+      "note": "ONE layout for all three scoring states - unlike «infographic-match-state», which has two that must never be swapped. A digit sits under each country name, sharing its centre x exactly. Measured digit ink in the sample: 45x64, top 749 bottom 812; DIN Next Arabic Black reports inkAscent 62 / inkDescent 1 at 90px, which puts the baseline at 811 from both edges independently.",
+      "centerX": {
+        "right": 741.66,
+        "left": 340.89
+      },
+      "fontSize": 90,
+      "color": "#87103C",
+      "colorSource": "IDML swatch «PANTONE 1955 C»; the sampled pixel core is #87113D, and the existing Doha Bank template already uses #87103C for the same swatch",
+      "baselineY": 811.0,
+      "baselineRatio": 0.9666667
+    },
+    "trophy": {
+      "note": "The Khaleeji 27 trophy, extracted from «gcc cup 27.psd». Fixed on every state and for every venue — it is NOT the stadium. It is drawn IN FRONT of the venue cut-out: its stem runs down over the bowl's interior. ⚠️ It is also CROPPED at the base, to render height 131 instead of the full 144: in the designer's file the bowl's front rim covers the trophy's foot, and a flat z-order cannot do both. The rows where our render and the sample diverged were exactly y862-872, the foot. If a venue with a different silhouette is ever added, this crop is what to revisit.",
+      "left": 512,
+      "top": 730,
+      "width": 52,
+      "height": 131,
+      "file": "trophy.png",
+      "fileWithoutVenue": "trophy-full.png",
+      "heightWithoutVenue": 144,
+      "noteWithoutVenue": "When the chosen venue has NO drawing yet (name-only, e.g. استاد الأمير عبدالله الفيصل until its cut-out arrives) the cropped trophy would stand on a hard cut in mid-air - the crop only makes sense while the bowl's rim hides the foot. The full, uncropped trophy (with its base) is drawn instead, same top-left, full 144 height.",
+      "byVenue": {
+        "prince-abdullah-al-faisal": {
+          "note": "Hasan's own layout for this venue (2026-09-23, page 2 «نهاية الشوط الأول» of «بداية ونهاية المباراة خليجي 27sample .idml», frame u1c1ea): the WHOLE cup from «gcc cup 27.png», NOT cropped - its foot stands inside the bowl, which is lower and more open than مدينة الملك عبدالله الرياضية's. The cropped 131 trophy looked cut off here. Placement = the image's own frame through the IDML transforms, trimmed to its alpha box; drawn in front of the venue, as in the IDML's z-order. The IDML also puts a GRADIENT FEATHER on that frame (Angle -90, Length 16.35 from y 860.73 to 877.07): the foot fades out into the pitch. It is baked into the PNG's alpha rather than done with CSS mask-image, so every exporter (headless and in-browser) shows it the same.",
+          "file": "trophy-prince-abdullah-al-faisal.png",
+          "left": 507.23,
+          "top": 723.2,
+          "width": 57.3,
+          "height": 158.62
+        }
+      }
+    },
+    "stadium": {
+      "note": "BOTTOM-anchored, same rule as the Qatari drawings: place by baseLineY, never by a centre, or a shorter venue floats. centerX/baseLineY come from the composite fit (213x109 at left=431 top=813).",
+      "centerX": 537.5,
+      "baseLineY": 922.0,
+      "name": {
+        "note": "CENTRED WITH ITS PIN, as one unit (v3.09.59, Hasan: \"the stadium name should be centered with the stadium icon, same as the exported pngs\"). Measured in the designer's exports: [name + pin] spans 401-679 for مدينة الملك عبدالله الرياضية and 428-654 for استاد الأمير عبدالله الفيصل - centre 540 / 541 both times, so a shorter name pulls the pin in rather than leaving it at the right. groupCenterX is the centre of the IDML box [text frame 400.33-657.65 + pin to 680] = 540.165, which reproduces the previous right-anchored placement exactly for the long name. The pin overlaps the text frame by pinOverlap (654 vs 657.65). Vertically the name is still anchored by its BASELINE and the pin keeps its top.",
+        "groupCenterX": 540.165,
+        "pinOverlap": 3.65,
+        "rightX": 657.65,
+        "fontSize": 20,
+        "color": "#595959",
+        "colorSource": "IDML swatch «QNA Gray», RGB 89 89 89",
+        "baselineY": 972.0,
+        "baselineRatio": 0.75
+      },
+      "pin": {
+        "note": "Not in the data-off plates — it was cut out of the sample by keying the plate against it, so it has to be drawn. Fixed position, never moves. Colour: the IDML's own fill for the pin polygon on every page, swatch «Logo Color» RGB 130 38 61 (#82263D) - v3.09.49-58 drew it in QNA Gray by mistake (v3.09.59).",
+        "left": 654,
+        "top": 953,
+        "width": 26,
+        "height": 22,
+        "file": "pin.png",
+        "color": "#82263D",
+        "rev": "3.09.59"
+      },
+      "byVenue": {
+        "prince-abdullah-al-faisal": {
+          "note": "Same IDML page (frame u1c1e4): the cut-out's ink box lands at x 425.63-656.20, bottom 923.80 - wider (230.57) than the 213 used until v3.09.58 and centred 3.4px further right.",
+          "centerX": 540.91,
+          "baseLineY": 923.8
+        }
+      }
+    }
+  },
+  "states": [
+    {
+      "id": "match-start",
+      "titleAr": "بداية المباراة",
+      "background": "bg-match-start.jpg",
+      "score": "none",
+      "rev": "3.09.59"
+    },
+    {
+      "id": "first-half-end",
+      "titleAr": "نهاية الشوط الأول",
+      "background": "bg-first-half-end.jpg",
+      "score": "under-name",
+      "rev": "3.09.59"
+    },
+    {
+      "id": "second-half-start",
+      "titleAr": "بداية الشوط الثاني",
+      "background": "bg-second-half-start.jpg",
+      "score": "under-name",
+      "rev": "3.09.59"
+    },
+    {
+      "id": "match-end",
+      "titleAr": "نهاية المباراة",
+      "background": "bg-match-end.jpg",
+      "score": "under-name",
+      "rev": "3.09.59"
+    }
+  ],
+  "statesNote": "All four states exist here. «infographic-match-state» (دوري نجوم بنك الدوحة) still has only three — نهاية الشوط الأول is missing its plate there.",
+  "fields": {
+    "state": {
+      "type": "match-state",
+      "label": "حالة المباراة",
+      "default": "match-start"
+    },
+    "homeClub": {
+      "type": "club",
+      "label": "المنتخب (يمين)",
+      "default": ""
+    },
+    "awayClub": {
+      "type": "club",
+      "label": "المنتخب (يسار)",
+      "default": ""
+    },
+    "stadium": {
+      "type": "stadium",
+      "label": "الملعب",
+      "default": ""
+    },
+    "homeScore": {
+      "type": "number",
+      "label": "هدف المنتخب (يمين)",
+      "default": ""
+    },
+    "awayScore": {
+      "type": "number",
+      "label": "هدف المنتخب (يسار)",
+      "default": ""
+    }
+  },
+  "assetRevNote": "rev on each state's plate and on the pin goes into the image URL as ?v=: images are served with a one-day cache plus a week of stale-while-revalidate, so a re-made plate (v3.09.59: the new خليجي 27 logo) or the recoloured pin would otherwise stay old in editors' browsers. Bump it whenever one of those files is replaced under the same name."
+}

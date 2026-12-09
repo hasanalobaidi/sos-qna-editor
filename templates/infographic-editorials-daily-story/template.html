@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-editorials-daily-story"><head><meta charset="utf-8"><title>infographic-editorials-daily-story</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «افتتاحيات الصحف — ستوري» — Story 1080×1920 (Arabic), companion of infographic-editorials-daily.
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/افتتاحيات الصحف/story size/اففتاحية الصحف ستوري Folder/اففتاحية الصحف ستوري.idml).
+   Uses QNA Maroon #8A1538 and the mandatory approved Nov 2026 footer (/sos-qna-editor/public/qna-brand/footer-nov-2026-white.png,
+   549×24 preserved aspect ratio 389×17 over the desk). */
+@font-face{font-family:dinhvy;src:url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf')}
+@font-face{font-family:dinbld;src:url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')}
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+@font-face{font-family:dinreg;src:url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf')}
+#infographicCanvas{width:1080px;height:1920px;background:url('/sos-qna-editor/templates/infographic-editorials-daily-story/assets/background.png') center/100% 100% no-repeat;position:relative;overflow:hidden}
+.editorials-qna-logo{position:absolute;left:486px;top:156px;width:108px;height:97px;object-fit:contain;pointer-events:none}
+.editorials-footer{position:absolute;left:625px;top:1850px;width:389px;height:17px;display:block;pointer-events:none}
+.editorials-headline{font-family:dinbld,din,sans-serif;font-weight:700;line-height:1;left:140px;top:274px;width:800px;height:66px;color:#8A1538;white-space:nowrap}
+.editorials-headline .qna-baseline-run{white-space:nowrap}
+.layer[data-field=date]{font-family:dinreg,din,sans-serif;line-height:1;left:240px;top:332px;width:600px;height:52px;color:#595959;white-space:nowrap}
+.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+.editorials-date-divider{position:absolute;left:408.5px;top:392.7px;width:263px;height:1px;background:linear-gradient(90deg,rgba(110,110,110,0.08),rgba(110,110,110,0.55),rgba(110,110,110,0.08));pointer-events:none}
+#editorialsBlocksRoot{position:absolute;inset:0;pointer-events:none}
+.editorials-col-divider{position:absolute;width:1px;background:rgba(199,156,105,0.65);pointer-events:none}
+.editorials-block{position:absolute;box-sizing:border-box}
+.editorials-block.is-draggable{cursor:grab;pointer-events:auto;touch-action:none}
+.editorials-block.is-draggable:active{cursor:grabbing}
+.editorials-block.is-selected-block{outline:2px dashed rgba(138,21,56,0.55);outline-offset:4px;border-radius:8px}
+.editorials-logo-wrap{position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.editorials-logo-img{max-width:168px;max-height:58px;object-fit:contain;display:block}
+.editorials-body{position:absolute;left:0;top:78px;width:430.4px;font-family:dinreg,din,sans-serif;font-weight:400;font-size:22px;line-height:30px;color:#111111;direction:rtl}
+.editorials-body.is-preview{opacity:0.78}
+.editorials-line{width:430.4px;line-height:30px;direction:rtl;white-space:normal}
+.editorials-line.is-justified{text-align:justify;text-align-last:justify}
+.editorials-line.is-last-right{text-align:right;text-align-last:right}
+.editorials-line.is-last-center{text-align:center;text-align-last:center}
+.editorials-prefix{font-family:dinbld,din,sans-serif;font-weight:700;font-size:27px;line-height:30px;color:#c79c69}
+</style>
+</head><body><main id="infographicCanvas">
+
+<img class="editorials-qna-logo" src="/sos-qna-editor/public/qna-brand/qna-logo-anabi.png" alt="">
+
+<div class="layer label editorials-headline" data-field="headline" data-field-managed="1" data-baseline="319.0" data-size="45"></div>
+
+<div class="layer label" data-field="date" data-field-managed="1" data-baseline="366.5" data-size="30"></div>
+<div class="editorials-date-divider"></div>
+
+<div id="editorialsBlocksRoot"></div>
+
+<img class="editorials-footer" src="/sos-qna-editor/public/qna-brand/footer-nov-2026-white.png" alt="">
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20261127_ed_8"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/editorials-daily/init-editorials-daily-page.js?v=20261128_ed_12"></script>
+</body></html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-stock-closing-story"><head><meta charset="utf-8"><title>infographic-stock-closing-story</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «ختام البورصة - ستوري» — Built from InDesign artwork
+   (Infographics/الثوابت/اليومي/ختام البورصة/story/ختام البورصة - story.idml).
+   Page 1080x1920 pt (1pt = 1px).
+   Canvas background uses the approved clean 1080x1920 artwork plate. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');font-weight:500}
+#infographicCanvas{position:relative;width:1080px;height:1920px;overflow:hidden;background:url('/sos-qna-editor/templates/infographic-stock-closing-story/assets/background.png') center/100% 100% no-repeat;color:#ffffff}
+.sc-reg{font-family:din;font-weight:400}
+.sc-med{font-family:dinm,din;font-weight:500}
+.sc-bold{font-family:din;font-weight:700}
+.sc-white{color:#ffffff}
+.sc-center{justify-content:center;text-align:center}
+.sc-right{justify-content:flex-start;text-align:right}
+.sc-ltr{direction:ltr;unicode-bidi:isolate}
+
+/* Top Date */
+.sc-date{line-height:48px}
+
+/* Market Metrics Cards */
+.sc-metric{line-height:38px}
+.sc-change-pts{line-height:32px}
+.sc-change-pct{line-height:32px}
+
+/* Tables */
+.sc-name{line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-pct{line-height:40px}
+
+/* Bottom Counters */
+.sc-counter{line-height:46px}
+</style>
+</head><body><main id="infographicCanvas">
+
+<!-- التاريخ -->
+<div class="layer label sc-reg sc-white sc-center sc-date" data-field="date" data-size="40" style="left:0px;top:345px;width:1080px;height:48px"></div>
+
+<!-- بطاقات المؤشرات الخمسة (Y: ~550..610) -->
+<!-- 1. المؤشر العام -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="index" data-size="26" style="left:845px;top:570px;width:175px;height:38px"></div>
+
+<!-- 2. التغيير (نقاط ونسبة) -->
+<div class="layer label sc-bold sc-white sc-center sc-change-pts sc-ltr" data-field="change_points" data-size="26" style="left:705px;top:552px;width:132px;height:32px"></div>
+<div class="layer label sc-bold sc-white sc-center sc-change-pct sc-ltr" data-field="change_percent" data-size="24" style="left:705px;top:588px;width:132px;height:32px"></div>
+
+<!-- 3. حجم التداول -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="volume" data-size="26" style="left:510px;top:570px;width:192px;height:38px"></div>
+
+<!-- 4. قيمة التداول (ر.ق) -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="value" data-size="26" style="left:245px;top:570px;width:260px;height:38px"></div>
+
+<!-- 5. عدد الصفقات -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="trades" data-size="26" style="left:55px;top:570px;width:180px;height:38px"></div>
+
+<!-- جدول الشركات الأكثر ربحاً (أعلى) - 5 صفوف مرتبة تلقائياً من الأكبر للأصغر -->
+<!-- الصف 1 (Y center: 767) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-gainer-name-row="1" data-size="24" style="left:465px;top:747px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-gainer-pct-row="1" data-size="27" style="left:330px;top:747px;width:115px;height:40px"></div>
+
+<!-- الصف 2 (Y center: 841) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-gainer-name-row="2" data-size="24" style="left:465px;top:821px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-gainer-pct-row="2" data-size="27" style="left:330px;top:821px;width:115px;height:40px"></div>
+
+<!-- الصف 3 (Y center: 920) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-gainer-name-row="3" data-size="24" style="left:465px;top:900px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-gainer-pct-row="3" data-size="27" style="left:330px;top:900px;width:115px;height:40px"></div>
+
+<!-- الصف 4 (Y center: 998) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-gainer-name-row="4" data-size="24" style="left:465px;top:978px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-gainer-pct-row="4" data-size="27" style="left:330px;top:978px;width:115px;height:40px"></div>
+
+<!-- الصف 5 (Y center: 1074) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-gainer-name-row="5" data-size="24" style="left:465px;top:1054px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-gainer-pct-row="5" data-size="27" style="left:330px;top:1054px;width:115px;height:40px"></div>
+
+<!-- جدول الشركات الأكثر خسارة (أسفل) - 5 صفوف مرتبة تلقائياً من الأكبر للأصغر -->
+<!-- الصف 1 (Y center: 1270) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-loser-name-row="1" data-size="24" style="left:465px;top:1250px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-loser-pct-row="1" data-size="27" style="left:330px;top:1250px;width:115px;height:40px"></div>
+
+<!-- الصف 2 (Y center: 1344) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-loser-name-row="2" data-size="24" style="left:465px;top:1324px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-loser-pct-row="2" data-size="27" style="left:330px;top:1324px;width:115px;height:40px"></div>
+
+<!-- الصف 3 (Y center: 1422) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-loser-name-row="3" data-size="24" style="left:465px;top:1402px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-loser-pct-row="3" data-size="27" style="left:330px;top:1402px;width:115px;height:40px"></div>
+
+<!-- الصف 4 (Y center: 1501) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-loser-name-row="4" data-size="24" style="left:465px;top:1481px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-loser-pct-row="4" data-size="27" style="left:330px;top:1481px;width:115px;height:40px"></div>
+
+<!-- الصف 5 (Y center: 1577) -->
+<div class="layer label sc-bold sc-name sc-white sc-right" data-loser-name-row="5" data-size="24" style="left:465px;top:1557px;width:285px;height:40px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-center sc-ltr" data-loser-pct-row="5" data-size="27" style="left:330px;top:1557px;width:115px;height:40px"></div>
+
+<!-- عدادات الشركات في أسفل الإنفوجرافيك (Y: 1667) -->
+<!-- عدد الشركات الرابحة -->
+<div class="layer label sc-bold sc-white sc-center sc-counter" data-field="gainers_count" data-size="31" style="left:928px;top:1667px;width:53px;height:46px"></div>
+
+<!-- عدد الشركات الخاسرة -->
+<div class="layer label sc-bold sc-white sc-center sc-counter" data-field="losers_count" data-size="31" style="left:627px;top:1667px;width:53px;height:46px"></div>
+
+<!-- عدد الشركات المستقرة -->
+<div class="layer label sc-bold sc-white sc-center sc-counter" data-field="unchanged_count" data-size="31" style="left:320px;top:1667px;width:53px;height:46px"></div>
+
+<!-- حقول البيانات الأولية المرجعية لقيم الجداول الخمسة -->
+<div id="stockClosingData" style="display:none" aria-hidden="true">
+  <span data-field="gainer_name_0"></span><span data-field="gainer_pct_0"></span>
+  <span data-field="gainer_name_1"></span><span data-field="gainer_pct_1"></span>
+  <span data-field="gainer_name_2"></span><span data-field="gainer_pct_2"></span>
+  <span data-field="gainer_name_3"></span><span data-field="gainer_pct_3"></span>
+  <span data-field="gainer_name_4"></span><span data-field="gainer_pct_4"></span>
+
+  <span data-field="loser_name_0"></span><span data-field="loser_pct_0"></span>
+  <span data-field="loser_name_1"></span><span data-field="loser_pct_1"></span>
+  <span data-field="loser_name_2"></span><span data-field="loser_pct_2"></span>
+  <span data-field="loser_name_3"></span><span data-field="loser_pct_3"></span>
+  <span data-field="loser_name_4"></span><span data-field="loser_pct_4"></span>
+</div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-stock-closing.js"></script>
+</body></html>

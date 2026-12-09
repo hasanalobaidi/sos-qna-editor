@@ -1,0 +1,7 @@
+/* v3.11.24 — «تذييل قنا: تلقائي / عنابي / أبيض» */
+.qna-footer-color { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e0c9d0; }
+.qna-footer-color__label { font-size: 14px; color: #555; margin-bottom: 6px; }
+.qna-footer-color__row { display: flex; gap: 6px; }
+.qna-footer-color__row button { flex: 1; border: 1px solid #c9a9b3; background: #fff; color: #8A1538; border-radius: 8px; padding: 6px 4px; cursor: pointer; font: inherit; font-size: 14px; }
+.qna-footer-color__row button[data-mode="white"] { background: #6b6b6b; color: #fff; border-color: #6b6b6b; }
+.qna-footer-color__row button.is-active { outline: 3px solid #8A1538; outline-offset: 1px; font-weight: 700; }

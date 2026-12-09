@@ -1,0 +1,4 @@
+/* v3.11.83 — Hasan (2026-10-21): the generator status chip right under «💬 الدعم / مساعدة» in the preview panel
+   (place-ai-background-chip-under-chat.js). v3.11.84 — back to its original size (the 2× size of 3.11.83 removed). */
+.ai-bg-gen-chip.is-under-chat { position: absolute; left: auto; bottom: auto; z-index: 10001; white-space: nowrap; }
+.ai-bg-gen-chip[hidden] { display: none !important; }

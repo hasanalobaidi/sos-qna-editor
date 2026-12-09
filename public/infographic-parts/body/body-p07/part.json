@@ -1,0 +1,357 @@
+{
+ "id": "body-p07",
+ "area": "body",
+ "nameAr": "3 صور",
+ "groups": [
+  "statements"
+ ],
+ "band": [
+  447,
+  897
+ ],
+ "sourcePage": 11,
+ "decor": "/sos-qna-editor/public/infographic-parts/body/body-p07/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "body_p1_title",
+   "label": "اللقب (المسؤول 1)",
+   "default": "اللقب",
+   "box": [
+    738.83,
+    728.1,
+    255.17,
+    31.86
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.6,
+   "lines": 1
+  },
+  {
+   "key": "body_p1_name",
+   "label": "الاسم (المسؤول 1)",
+   "default": "الاسم الاسم الاسم الاسم الاسم",
+   "box": [
+    738.83,
+    759.46,
+    255.17,
+    31.87
+   ],
+   "font": "bold",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 20.64,
+   "lines": 1,
+   "group": "body_p1_title"
+  },
+  {
+   "key": "body_p1_role",
+   "label": "المنصب (المسؤول 1)",
+   "default": "المنصب المنصب المنصب المنصب\nالمنصب المنصب المنصب المنصب",
+   "box": [
+    743.39,
+    791.33,
+    246.05,
+    54.67
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 23.3,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.57,
+   "lines": 2,
+   "group": "body_p1_title"
+  },
+  {
+   "key": "body_p2_title",
+   "label": "اللقب (المسؤول 2)",
+   "default": "اللقب",
+   "box": [
+    412.42,
+    728.1,
+    255.17,
+    31.86
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.6,
+   "lines": 1
+  },
+  {
+   "key": "body_p2_name",
+   "label": "الاسم (المسؤول 2)",
+   "default": "الاسم الاسم الاسم الاسم الاسم",
+   "box": [
+    412.42,
+    759.46,
+    255.17,
+    31.87
+   ],
+   "font": "bold",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 20.64,
+   "lines": 1,
+   "group": "body_p2_title"
+  },
+  {
+   "key": "body_p2_role",
+   "label": "المنصب (المسؤول 2)",
+   "default": "المنصب المنصب المنصب المنصب\nالمنصب المنصب المنصب المنصب",
+   "box": [
+    416.98,
+    791.33,
+    246.05,
+    54.67
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 23.3,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.57,
+   "lines": 2,
+   "group": "body_p2_title"
+  },
+  {
+   "key": "body_p3_title",
+   "label": "اللقب (المسؤول 3)",
+   "default": "اللقب",
+   "box": [
+    87.03,
+    728.1,
+    255.17,
+    31.86
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.6,
+   "lines": 1
+  },
+  {
+   "key": "body_p3_name",
+   "label": "الاسم (المسؤول 3)",
+   "default": "الاسم الاسم الاسم الاسم الاسم",
+   "box": [
+    87.03,
+    759.46,
+    255.17,
+    31.87
+   ],
+   "font": "bold",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 20.64,
+   "lines": 1,
+   "group": "body_p3_title"
+  },
+  {
+   "key": "body_p3_role",
+   "label": "المنصب (المسؤول 3)",
+   "default": "المنصب المنصب المنصب المنصب\nالمنصب المنصب المنصب المنصب",
+   "box": [
+    91.59,
+    791.33,
+    246.05,
+    54.67
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 23.3,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.57,
+   "lines": 2,
+   "group": "body_p3_title"
+  }
+ ],
+ "images": [
+  {
+   "key": "body_p1_photo",
+   "label": "الصورة الشخصية 1",
+   "kind": "portrait",
+   "box": [
+    780.0,
+    492.6,
+    952.8,
+    715.5
+   ],
+   "circle": [
+    755.1,
+    481.9,
+    977.7,
+    704.6
+   ],
+   "unit": [
+    "body_p1_title",
+    "body_p1_name",
+    "body_p1_role"
+   ],
+   "cutoutObjects": [
+    {
+     "key": "body_obj1",
+     "label": "عنصر 1",
+     "box": [
+      733.0,
+      716.5,
+      266.5,
+      2.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-1.png?v=abe8c01e",
+     "z": 1
+    },
+    {
+     "key": "body_obj2",
+     "label": "عنصر 2",
+     "box": [
+      758.5,
+      609.5,
+      216.0,
+      107.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-2.png?v=96f73e11",
+     "z": 2
+    }
+   ]
+  },
+  {
+   "key": "body_p2_photo",
+   "label": "الصورة الشخصية 2",
+   "kind": "portrait",
+   "box": [
+    453.6,
+    492.6,
+    626.4,
+    715.5
+   ],
+   "circle": [
+    428.7,
+    481.9,
+    651.3,
+    704.6
+   ],
+   "unit": [
+    "body_p2_title",
+    "body_p2_name",
+    "body_p2_role"
+   ],
+   "cutoutObjects": [
+    {
+     "key": "body_obj3",
+     "label": "عنصر 3",
+     "box": [
+      407.0,
+      716.5,
+      266.5,
+      2.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-3.png?v=abe8c01e",
+     "z": 3
+    },
+    {
+     "key": "body_obj4",
+     "label": "عنصر 4",
+     "box": [
+      432.0,
+      609.5,
+      216.0,
+      107.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-4.png?v=6aa60a54",
+     "z": 4
+    }
+   ]
+  },
+  {
+   "key": "body_p3_photo",
+   "label": "الصورة الشخصية 3",
+   "kind": "portrait",
+   "box": [
+    128.2,
+    492.6,
+    301.0,
+    715.5
+   ],
+   "circle": [
+    103.3,
+    481.9,
+    325.9,
+    704.6
+   ],
+   "unit": [
+    "body_p3_title",
+    "body_p3_name",
+    "body_p3_role"
+   ],
+   "cutoutObjects": [
+    {
+     "key": "body_obj5",
+     "label": "عنصر 5",
+     "box": [
+      81.5,
+      716.5,
+      266.5,
+      2.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-5.png?v=abe8c01e",
+     "z": 5
+    },
+    {
+     "key": "body_obj6",
+     "label": "عنصر 6",
+     "box": [
+      106.5,
+      609.5,
+      216.0,
+      107.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-6.png?v=c91e61f0",
+     "z": 6
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "key": "body_obj7",
+   "label": "عنصر 7",
+   "box": [
+    704.5,
+    636.0,
+    2.5,
+    261.0
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-7.png?v=66c4c5cb",
+   "z": 7
+  },
+  {
+   "key": "body_obj8",
+   "label": "عنصر 8",
+   "box": [
+    378.0,
+    636.0,
+    2.0,
+    261.0
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/body/body-p07/obj-8.png?v=959ce6f1",
+   "z": 8
+  }
+ ],
+ "objectsSplit": true
+}

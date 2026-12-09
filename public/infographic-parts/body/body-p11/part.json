@@ -1,0 +1,112 @@
+{
+ "id": "body-p11",
+ "area": "body",
+ "nameAr": "صندوق بارز وعمودان",
+ "groups": [
+  "general"
+ ],
+ "band": [
+  447,
+  897
+ ],
+ "sourcePage": 17,
+ "decor": "/sos-qna-editor/public/infographic-parts/body/body-p11/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "body_head",
+   "label": "العنوان البارز",
+   "default": "العنوان 1 العنوان 1 العنوان 1 العنوان 1 \nالعنوان 1 العنوان 1 العنوان 1 العنوان 1 \nالعنوان 1 العنوان 1 العنوان 1",
+   "box": [
+    274.02,
+    502.4,
+    533.04,
+    154.0
+   ],
+   "font": "bold",
+   "size": 34.757,
+   "lead": 48.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 32.5,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      246.0,
+      478.5,
+      589.5,
+      195.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p11/shape-body_head-1.png?v=3ecf3162",
+     "z": 3,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "body_text1",
+   "label": "النص 1",
+   "default": "العنوان 2 العنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2",
+   "box": [
+    617.11,
+    743.09,
+    345.78,
+    120.4
+   ],
+   "font": "regular",
+   "size": 24.0,
+   "lead": 28.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 24.41,
+   "lines": 4,
+   "shapes": [
+    {
+     "box": [
+      776.5,
+      715.0,
+      27.0,
+      17.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p11/shape-body_text1-1.png?v=5efc2a09",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "body_text2",
+   "label": "النص 2",
+   "default": "العنوان 3 العنوان 3 العنوان 3 العنوان 3 \nالعنوان 3 العنوان 3 العنوان 3 العنوان 3 \nالعنوان 3 العنوان 3 العنوان 3 العنوان 3 \nالعنوان 3 العنوان 3 العنوان 3",
+   "box": [
+    119.97,
+    743.09,
+    345.79,
+    120.4
+   ],
+   "font": "regular",
+   "size": 24.0,
+   "lead": 28.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 24.41,
+   "lines": 4,
+   "shapes": [
+    {
+     "box": [
+      279.5,
+      715.0,
+      27.0,
+      17.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p11/shape-body_text2-1.png?v=2fd4979b",
+     "z": 2,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

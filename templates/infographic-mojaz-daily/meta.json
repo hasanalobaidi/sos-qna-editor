@@ -1,0 +1,17 @@
+{
+  "name": "infographic-mojaz-daily",
+  "displayNameAr": "موجز الأخبار",
+  "displayName": "موجز الأخبار",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": { "width": 1080, "height": 1350 },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/موجز الأخبار/x and insta size/مجوز الأخبار x size.idml",
+  "fields": {
+    "date": { "type": "auto-date", "label": "التاريخ", "default": "", "multiline": false },
+    "headline": { "type": "text", "label": "العنوان الرئيسي", "default": "موجز لأهم أخبار أمس", "multiline": false },
+    "cardBorder": { "type": "text", "label": "نمط إطار البطاقات", "default": "gold", "multiline": false },
+    "alignMode": { "type": "text", "label": "نمط محاذاة الصناديق", "default": "top", "multiline": false },
+    "gridSnap": { "type": "text", "label": "جذب الشبكة التلقائي", "default": "1", "multiline": false },
+    "itemsJson": { "type": "text", "label": "عناصر الموجز", "default": "__DEFAULT__", "multiline": true }
+  }
+}

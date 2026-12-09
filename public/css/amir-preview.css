@@ -1,0 +1,123 @@
+/* Amir X post preview window (v3.02.0)
+ *
+ * Its own stylesheet rather than an addition to editor.css: one feature, one file, and nothing
+ * to untangle if the preview is ever changed or removed. Follows the chat widget's precedent.
+ *
+ * The window is FIXED and inset-inline-end, not left or right, so it sits on the correct side
+ * in both the Arabic and English interfaces without a second rule. */
+
+/* The window covers the editor while it is open, then leaves nothing behind. A modal rather
+ * than a docked panel because an editor opens it to read, decides, and goes back to work -
+ * a permanent panel would have to live somewhere, and wherever it lived it would cover
+ * something in use. */
+
+#amirPostPreviewOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(17, 17, 19, .55);
+  /* Blurring what is behind makes it unmistakable that the page is not the thing being read,
+   * without hiding where the editor is about to return to. */
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  font-family: 'Noto Kufi Arabic', 'Segoe UI', sans-serif;
+  animation: amirModalIn .16s ease-out;
+}
+#amirPostPreviewOverlay[hidden] { display: none; }
+@keyframes amirModalIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* Scroll is taken from the page while the window is up, so a stray wheel does not move the
+ * editor out from under the editor. */
+body.amir-modal-open { overflow: hidden; }
+
+.amir-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 640px;
+  max-width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .38);
+}
+
+.amir-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 18px; background: #8a1538; color: #fff; flex: 0 0 auto;
+}
+.amir-modal-title { font-size: 15px; font-weight: 700; }
+.amir-modal-x {
+  background: transparent; border: 1px solid rgba(255, 255, 255, .45); color: #fff;
+  width: 30px; height: 30px; border-radius: 7px; cursor: pointer; font: inherit; font-size: 15px;
+}
+.amir-modal-x:hover { background: rgba(255, 255, 255, .18); }
+
+/* The post itself scrolls; the title bar and the buttons never do, so "موافق" is always
+ * reachable however long the post is. */
+.amir-modal-body { padding: 18px 20px; overflow: auto; flex: 1 1 auto; }
+
+.amir-modal-actions {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 13px 18px; border-top: 1px solid #ececee; background: #fafafb; flex: 0 0 auto;
+}
+.amir-btn-primary, .amir-btn-plain {
+  font: inherit; font-size: 13.5px; padding: 8px 20px; border-radius: 8px;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.amir-btn-primary { background: #8a1538; border: 1px solid #8a1538; color: #fff; font-weight: 700; }
+.amir-btn-primary:hover { background: #74102f; }
+.amir-btn-plain { background: #fff; border: 1px solid #d3d3d6; color: #333; }
+.amir-btn-plain:hover { background: #f2f2f3; }
+
+.amir-preview-loading { padding: 22px 6px; text-align: center; color: #777; font-size: 13px; }
+.amir-preview-head { margin-bottom: 8px; }
+.amir-preview-author { font-weight: 700; font-size: 14px; color: #111; }
+.amir-preview-handle { font-size: 12px; color: #777; }
+
+/* pre-wrap, because the Amir's posts carry their own line breaks and a paragraph collapsed
+ * into one block is materially harder to read back to somebody. */
+.amir-preview-text {
+  font-size: 14px; line-height: 1.9; color: #1a1a1a;
+  white-space: pre-wrap; word-break: break-word; margin: 10px 0;
+}
+
+.amir-preview-photos { display: grid; gap: 6px; margin-top: 10px; }
+.amir-preview-photos.is-grid { grid-template-columns: 1fr 1fr; }
+.amir-preview-photo img {
+  width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #eee;
+}
+
+.amir-preview-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee; flex-wrap: wrap;
+}
+.amir-preview-date { font-size: 12px; color: #888; }
+.amir-preview-actions { display: flex; gap: 8px; }
+.amir-preview-copy, .amir-preview-open {
+  font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 6px;
+  cursor: pointer; text-decoration: none;
+}
+.amir-preview-copy { background: #f2f2f3; border: 1px solid #d8d8da; color: #333; }
+.amir-preview-open { background: #8a1538; border: 1px solid #8a1538; color: #fff; }
+
+.amir-preview-stale {
+  background: #fff8e6; border: 1px solid #f0e0b8; color: #7a5c12;
+  border-radius: 8px; padding: 8px 11px; font-size: 12px; margin-bottom: 10px; line-height: 1.6;
+}
+.amir-preview-error { text-align: center; padding: 16px 6px; }
+.amir-preview-error-title { font-weight: 700; color: #b3261e; margin-bottom: 6px; font-size: 14px; }
+.amir-preview-error-reason {
+  font-size: 12px; color: #777; margin-bottom: 12px; word-break: break-word; line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  #amirPostPreviewOverlay { padding: 10px; }
+  .amir-modal { max-height: 94vh; }
+  .amir-modal-actions { padding: 11px 14px; }
+  .amir-btn-primary, .amir-btn-plain { flex: 1 1 auto; text-align: center; }
+}

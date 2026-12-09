@@ -1,0 +1,81 @@
+{
+ "id": "base-p11",
+ "area": "base",
+ "nameAr": "صورة بين عمودين",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  897,
+  1350
+ ],
+ "sourcePage": 17,
+ "decor": "/sos-qna-editor/public/infographic-parts/base/base-p11/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "base_text1",
+   "label": "النص 1",
+   "default": "العنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3",
+   "box": [
+    910.26,
+    931.63,
+    82.6,
+    293.74
+   ],
+   "font": "medium",
+   "size": 23.345,
+   "lead": 32.8,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 21.77,
+   "lines": 7
+  },
+  {
+   "key": "base_text2",
+   "label": "النص 2",
+   "default": "العنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3\nالعنوان 3",
+   "box": [
+    89.66,
+    931.63,
+    82.6,
+    293.74
+   ],
+   "font": "medium",
+   "size": 23.345,
+   "lead": 32.8,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 21.77,
+   "lines": 7
+  }
+ ],
+ "images": [
+  {
+   "key": "base_photo",
+   "label": "صورة الجزء السفلي",
+   "kind": "photo",
+   "box": [
+    226.2,
+    909.0,
+    854.9,
+    1224.9
+   ],
+   "radius": 20
+  }
+ ],
+ "objects": [
+  {
+   "key": "base_obj1",
+   "label": "عنصر 1",
+   "box": [
+    225.5,
+    908.5,
+    630.0,
+    317.0
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/base/base-p11/obj-1.png?v=612c1499",
+   "z": 1
+  }
+ ],
+ "objectsSplit": true
+}

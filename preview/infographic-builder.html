@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بناء الإنفوجرافيك</title>
+  <base href="/sos-qna-editor/templates/infographic-builder/">
+  <link rel="stylesheet" href="/sos-qna-editor/templates/infographic-builder/style.css?v=1796804419928">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/builder-linked-portraits.css?v=31158">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/init.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/unpack-builder-preview-fields.js?v=1796804419928">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/set-values.js?v=1796804419928">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/set-background.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/set-builder-second-logo.js?v=1796804419928">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/ready.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/set-builder-background-and-footer.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-footer-shadow.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/render-builder-parts.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-footer-color.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/set-builder-extra-logos.js?v=1796804419928">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/fit-builder-logos.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/set-builder-logo-separator.js?v=1796804419928">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/wait-for-template-background.js">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/fit-builder-text-backgrounds.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/attach-builder-title-underlines.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-text-colors.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/fit-builder-number-boxes.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/reset-linked-builder-portraits.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/link-builder-portrait-captions.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-photo-framing.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/builder-objects/append-added-builder-objects.js">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/get-builder-choices.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/load-builder-part.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/append-builder-text-units.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-units.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/create-builder-image-slot.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-texts.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-images.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/load-builder-fonts.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/append-builder-objects.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/create-builder-portrait-circle.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/create-builder-object.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/attach-builder-portraits-to-units.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-portrait-styles.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-objects.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/group-builder-portrait-objects.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-portrait-groups.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-portrait-circle-empty.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/apply-builder-photo-boxes.js?v=1796804419925">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/group-builder-photo-objects.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/pick-builder-footer-color.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/fit-builder-text-background.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/find-builder-text-background-piece.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/read-builder-image-main-color.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/tint-builder-background-image.js?v=1796804419928">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/builder-objects/append-free-builder-object-part.js">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/create-builder-part-text-background.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/create-builder-text.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/create-builder-text-shape.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/fit-builder-text.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/fit-builder-center-text.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/create-builder-vector-shape.js?v=1796804419926">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/draw-builder-portrait-frame.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/plan-builder-text-background.js?v=1796804419927">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-builder/stretch-builder-vector-path.js?v=1796804419928">
+</head>
+<body>
+<div class="canvas clean-bg" id="canvas">
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="builder-layer builder-photos" id="builderPhotos"></div>
+  <div class="builder-layer builder-decor" id="builderDecor"></div>
+  <div class="builder-layer builder-portraits" id="builderPortraits"></div>
+  <div class="builder-layer builder-texts" id="builderTexts"></div>
+  <div class="builder-logos" id="builderLogos">
+    <img class="builder-logo-qna" id="builderQnaLogo" src="/sos-qna-editor/templates/infographic-builder/assets/qna-logo.png?v=1796804419926" alt="وكالة الأنباء القطرية">
+    <img class="builder-logo-second" id="builderSecondLogo" alt="" style="display:none">
+  </div>
+  <div class="builder-footer-shadow" aria-hidden="true"></div><!-- v3.11.49: soft wide shadow behind the QNA footer -->
+  <img class="builder-footer" src="/sos-qna-editor/public/qna-brand/footer-nov-2026-anabi.png" alt="QNA Social Media">
+</div>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-text-box-layout.js">// v3.10.99 — «⚙️ خيارات» per «عام» text box (template side): position and size.
+//   <key>BoxX / <key>BoxY  moves the box (px on the 1080×1350 canvas; + = right / down)
+//   <key>BoxSize           box size in % (100 = as designed), grows from the text's own edge
+// Uses the CSS `translate` / `scale` properties, not `transform`, so it adds to a template's own
+// transform (the builder's baseline fit) and never changes the layout the fit loops measure.
+// Boxes without any of the three values are left exactly as the template drew them.
+function applyInfographicTextBoxLayout(data, root) {
+  const scope = root || (typeof document !== 'undefined' ? document : null);
+  if (!scope || !data || typeof data !== 'object') return;
+  const num = (v, d) => { const n = Number(v); return v === '' || v === null || v === undefined || !Number.isFinite(n) ? d : n; };
+  for (const el of scope.querySelectorAll('[data-field], .builder-text[data-key], .builder-unit[data-key], [data-field-unit]')) {
+    const key = el.dataset.field || el.dataset.key || (el.dataset.fieldUnit && !/\s/.test(el.dataset.fieldUnit.trim()) ? el.dataset.fieldUnit.trim() : '');
+    if (!key || !['BoxSize', 'BoxX', 'BoxY'].some((s) => data[key + s] !== undefined)) continue;
+    // v3.11.01: a text that owns its background element alone (data-field-unit="<key>", e.g. a ribbon)
+    // moves / sizes that element — the text inside goes with it — instead of the text by itself.
+    const owner = el.closest('[data-field-unit]');
+    if (owner && owner !== el && owner.dataset.fieldUnit.trim() === key) continue;
+    const size = Math.min(200, Math.max(50, num(data[key + 'BoxSize'], 100))) / 100;
+    const x = num(data[key + 'BoxX'], 0);
+    const y = num(data[key + 'BoxY'], 0);
+    el.style.translate = x || y ? `${x}px ${y}px` : '';
+    el.style.scale = size !== 1 ? String(size) : '';
+    const align = getComputedStyle(el).textAlign;
+    const ltr = getComputedStyle(el).direction === 'ltr';
+    const edge = align === 'center' ? 'center' : (align === 'left' || (align === 'start' && ltr) || (align === 'justify' && ltr)) ? 'left' : 'right';
+    el.style.transformOrigin = size !== 1 ? `${edge} top` : '';
+  }
+}
+
+if (typeof window !== 'undefined') window.applyInfographicTextBoxLayout = applyInfographicTextBoxLayout;
+if (typeof module !== 'undefined' && module.exports) module.exports = applyInfographicTextBoxLayout;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-text-box-layout.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/builder/add-builder-portrait-copies-to-parts.js">// Neutral composition shared by editor metadata and template/export rendering.
+function addBuilderPortraitCopiesToParts(parts, extras) {
+  const copies = extras.filter(entry=>entry?.kind==='portrait-unit');
+  if (!copies.length) return parts;
+  const out = parts.map(part=>part?{...part,texts:[...(part.texts||[])],images:[...(part.images||[])],objects:[...(part.objects||[])]}:part);
+  for (const entry of copies) {
+    const spec = entry.portrait, texts = entry.texts, keys = entry.captionKeys;
+    if (!/^[a-zA-Z0-9_]+$/.test(entry.key||'') || spec?.kind!=='portrait' || !Array.isArray(spec.unit) || !spec.unit.length || !Array.isArray(texts) || !keys || !spec.unit.every(key=>texts.some(text=>text.key===key)&&/^[a-zA-Z0-9_]+$/.test(keys[key]||''))) { console.warn('[QNA] invalid linked portrait copy'); continue; }
+    let part = out.find(part=>part?.area===entry.area);
+    if (!part && entry.area==='free') {
+      part={id:'free-objects',area:'free',nameAr:'عناصر مضافة',band:[150,1260],decor:'/sos-qna-editor/public/infographic-objects/empty.png',texts:[],images:[],objects:[]};
+      out.push(part);
+    }
+    if (!part || part.images.some(image=>image.key===entry.key)) { console.warn('[QNA] linked portrait copy part missing or key repeated'); continue; }
+    const dx=Number(entry.dx)||0,dy=Number(entry.dy)||0;
+    const shift=box=>[box[0]+dx,box[1]+dy,box[2],box[3]];
+    const corners=box=>[box[0]+dx,box[1]+dy,box[2]+dx,box[3]+dy];
+    for (const text of texts) {
+      const clone={...text,key:keys[text.key],label:text.label+' (نسخة)',box:shift(text.box),copyOf:text.key};
+      if (text.shape) clone.shape={...text.shape,box:shift(text.shape.box)};
+      if (text.shapes) clone.shapes=text.shapes.map(shape=>({...shape,box:shift(shape.box)}));
+      if (text.group && keys[text.group]) clone.group=keys[text.group]; else delete clone.group;
+      part.texts.push(clone);
+    }
+    part.images.push({...spec,key:entry.key,label:spec.label+' (نسخة)',box:corners(spec.box),...(spec.circle?{circle:corners(spec.circle)}:{}),unit:spec.unit.map(key=>keys[key]),cutoutObjects:(spec.cutoutObjects||[]).map(object=>({...object,box:shift(object.box)})),copyOf:entry.from});
+  }
+  return out;
+}
+if (typeof window!=='undefined') { window.QNA ||= {}; window.QNA.addBuilderPortraitCopiesToParts=addBuilderPortraitCopiesToParts; }
+if (typeof module!=='undefined' && module.exports) module.exports=addBuilderPortraitCopiesToParts;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/builder/add-builder-portrait-copies-to-parts.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/builder/add-builder-extras-to-parts.js">// v3.11.21 — Copies made on the canvas (Cmd/Ctrl+D, «⧉ تكرار») become real items of the part their
+// source belongs to. Used by the editor (fields, export check, archive) AND the preview page (drawing),
+// so both always see the same copies. extras = builderExtras (JSON text or array):
+//   [{ key: 'base_text1_c1', from: 'base_text1', dx: 24, dy: 24, group?: '<leader copy key>' }, …]
+// A text copy keeps the source's font / size / box (moved by dx, dy) and its linked objects (shapes);
+// an object copy keeps the image. Returns new part objects; the given parts are not changed.
+function addBuilderExtrasToParts(parts, extras) {
+  let list = extras;
+  if (typeof list === 'string') { try { list = list ? JSON.parse(list) : []; } catch (e) { list = []; } }
+  if (!Array.isArray(list) || !list.length) return parts;
+  const shift = (box, dx, dy) => [box[0] + dx, box[1] + dy, box[2], box[3]];
+  const out = (parts || []).map((p) => (p ? { ...p, texts: [...(p.texts || [])], objects: [...(p.objects || [])] } : p));
+  for (const ex of list) {
+    if (!ex || !ex.key || !ex.from) continue;
+    const dx = Number(ex.dx) || 0, dy = Number(ex.dy) || 0;
+    for (const p of out) {
+      if (!p) continue;
+      if (p.texts.some((t) => t.key === ex.key) || p.objects.some((o) => o.key === ex.key)) break;
+      const t = p.texts.find((x) => x.key === ex.from);
+      if (t) {
+        const n = list.filter((e) => e.from === ex.from).indexOf(ex) + 1;
+        const copy = { ...t, key: ex.key, label: `${t.label} (نسخة ${n})`, box: shift(t.box, dx, dy), copyOf: ex.from };
+        delete copy.shape;
+        copy.shapes = [...(t.shape ? [t.shape] : []), ...(t.shapes || [])].map((s) => ({ ...s, box: shift(s.box, dx, dy) }));
+        if (ex.group) copy.group = ex.group; else delete copy.group;
+        p.texts.push(copy);
+        break;
+      }
+      const o = p.objects.find((x) => x.key === ex.from);
+      if (o) {
+        p.objects.push({ ...o, key: ex.key, label: `${o.label || 'عنصر'} (نسخة)`, box: shift(o.box, dx, dy), z: (o.z || 0) + 0.5, copyOf: ex.from });
+        break;
+      }
+    }
+  }
+  return addBuilderExtrasToParts.portraitCopies ? addBuilderExtrasToParts.portraitCopies(out, list) : (typeof module !== 'undefined' && module.exports ? require('./add-builder-portrait-copies-to-parts')(out,list) : out);
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  addBuilderExtrasToParts.portraitCopies = window.QNA.addBuilderPortraitCopiesToParts;
+  window.QNA.addBuilderExtrasToParts = addBuilderExtrasToParts;
+  window.addBuilderExtrasToParts = addBuilderExtrasToParts; // the preview page replaces window.QNA
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = addBuilderExtrasToParts;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/builder/add-builder-extras-to-parts.js
+</script>
+<script type="module" src="/sos-qna-editor/templates/infographic-builder/init.js?v=1796804419927"></script>
+</body>
+</html>

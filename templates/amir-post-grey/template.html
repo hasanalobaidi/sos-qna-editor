@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QNA Amir Post Grey Template</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .canvas-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+    filter: grayscale(100%) brightness(2);
+  }
+
+  .photo-wrap {
+    position: absolute;
+    left: var(--photo-left, 10px);
+    top: 174px;
+    width: var(--photo-width, 1060px);
+    height: var(--photo-height, 703px);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 4px solid #ffffff;
+    border-radius: inherit;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .photo-wrap img.user-photo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-x, 50%) var(--image-y, 0%);
+    display: block;
+    user-select: none;
+    z-index: 1;
+  }
+
+  .photo-wrap.no-image {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .placeholder {
+    color: rgba(255,255,255,0.54);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 34px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+
+  .headline {
+    position: absolute;
+    left: 83px;
+    top: var(--headline-top, 914px);
+    width: 914px;
+    height: 137px;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-weight: 300;
+    font-size: var(--headline-font-size, 54px);
+    line-height: 1.6;
+    color: #ffffff;
+    text-shadow: 0 5px 0 rgba(0, 0, 0, 0.92);
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    z-index: 3;
+  }
+
+  .date {
+    position: absolute;
+    left: 53px;
+    top: 36px;
+    width: 114px;
+    height: 53px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-size: 20px;
+    line-height: 29px;
+    color: #ffffff;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg" src="/sos-qna-editor/templates/amir-post-grey/background.png" alt="">
+
+    <div class="photo-wrap no-image" id="photoWrap">
+      <img class="user-photo" id="userPhoto" src="" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="📷 Click here to update the image">📷 اضغط هنا لتحديث الصورة</div>
+    </div>
+
+    <div class="headline" id="headline">دولة قطر تدين تسلل مجموعة مسلحة لتنفيذ أعمال عدائية</div>
+    <div class="date" id="date">الإثنين<br>27 أبريل 2026</div>
+  </div>
+
+  <script src="/sos-qna-editor/templates/amir-post-grey/js/apply-secondary-image-fit.js?v=20260714"></script>
+  <script>
+    window.QNA = {
+      setImage(dataUrlOrPath) {
+        const photo = document.getElementById('userPhoto');
+        const ph = document.getElementById('placeholder');
+        const wrap = document.getElementById('photoWrap');
+        if (!dataUrlOrPath) {
+          photo.style.display = 'none';
+          photo.removeAttribute('src');
+          if (wrap) wrap.classList.add('no-image');
+          if (ph) ph.style.display = '';
+          return;
+        }
+        photo.onload = function() {
+          const currentY = photo.style.getPropertyValue('--image-y') || '0%';
+          if (window.QNA.setImagePosition) {
+            window.QNA.setImagePosition(currentY);
+          }
+        };
+        photo.src = dataUrlOrPath;
+        photo.style.display = '';
+        if (wrap) wrap.classList.remove('no-image');
+        if (ph) ph.style.display = 'none';
+      },
+      setHeadline(text) {
+        window.QNA.currentHeadlineText = text || '';
+        document.getElementById('headline').textContent = text || '';
+      },
+      setDate(text) {
+        const dateEl = document.getElementById('date');
+        if (!dateEl) return;
+        let clean = String(text || '').replace(/\s+/g, ' ').trim();
+        clean = clean.replace(/،/g, '').replace(/,/g, '');
+        const parts = clean.split(' ');
+        if (parts.length > 1) {
+          const day = parts.shift();
+          dateEl.innerHTML = `${day}<br>${parts.join(' ')}`;
+        } else {
+          dateEl.textContent = clean;
+        }
+      },
+      setHeadlineSize(pt) {
+        const headline = document.getElementById('headline');
+        if (!headline) return;
+        const value = parseFloat(pt);
+        const safe = Math.max(11, Math.min(15, isNaN(value) ? 13 : value));
+        headline.style.setProperty('--headline-font-size', (54 * (safe / 13)) + 'px');
+      },
+      setPhotoFrame(heightPx, scalePercent, gapPx) {
+        const wrap = document.getElementById('photoWrap');
+        const headline = document.getElementById('headline');
+        if (!wrap) return;
+        const h = parseInt(heightPx, 10);
+        const scale = Math.max(0.1, (parseFloat(scalePercent) || 100) / 100);
+        const gap = Math.max(0, parseInt(gapPx, 10) || 28);
+        const width = Math.round(1060 * scale);
+        const left = Math.round((1080 - width) / 2);
+        if (isNaN(h) || h <= 0) {
+          wrap.style.removeProperty('--photo-height');
+          wrap.style.removeProperty('--photo-width');
+          wrap.style.removeProperty('--photo-left');
+          if (headline) headline.style.removeProperty('--headline-top');
+          if (window.isSecondary) {
+            const top = Math.round((1350 - 703) / 2);
+            wrap.style.top = top + 'px';
+            wrap.style.setProperty('--photo-height', '703px');
+          } else {
+            wrap.style.top = '174px';
+          }
+        } else {
+          const scaledHeight = Math.round(h * scale);
+          wrap.style.setProperty('--photo-height', scaledHeight + 'px');
+          wrap.style.setProperty('--photo-width', width + 'px');
+          wrap.style.setProperty('--photo-left', left + 'px');
+          if (window.isSecondary) {
+            const top = Math.round((1350 - scaledHeight) / 2);
+            wrap.style.top = top + 'px';
+          } else {
+            wrap.style.top = '174px';
+            if (headline) headline.style.setProperty('--headline-top', (174 + scaledHeight + gap) + 'px');
+          }
+        }
+      },
+      setPhotoHeight(px) {
+        this.setPhotoFrame(px, 100);
+      },
+      setImagePosition(yPercent) {
+        const wrap = document.getElementById('photoWrap');
+        const photo = document.getElementById('userPhoto');
+        if (window.applyAmirSecondaryImageFit && window.applyAmirSecondaryImageFit(photo, wrap)) {
+          return;
+        }
+        const y = Math.max(0, Math.min(100, parseFloat(yPercent)));
+        const pct = (isNaN(y) ? 50 : y) + '%';
+        if (wrap) wrap.style.setProperty('--image-y', pct);
+        if (photo) {
+          photo.style.objectFit = 'cover';
+          photo.style.setProperty('--image-y', pct);
+          const xPct = photo.style.getPropertyValue('--image-x') || '50%';
+          photo.style.objectPosition = `${xPct} ${pct}`;
+
+          const frameW = wrap ? wrap.clientWidth : 1045;
+          const frameH = wrap ? wrap.clientHeight : 655;
+          const imgW = photo.naturalWidth || 1;
+          const imgH = photo.naturalHeight || 1;
+          if (frameW / frameH <= imgW / imgH) {
+            const transY = -y * 4;
+            photo.style.transform = `translateY(${transY}px)`;
+          } else {
+            photo.style.transform = '';
+          }
+        }
+      },
+      setImageXPosition(xPercent) {
+        const wrap = document.getElementById('photoWrap');
+        const photo = document.getElementById('userPhoto');
+        const x = Math.max(0, Math.min(100, parseFloat(xPercent)));
+        const pct = (isNaN(x) ? 50 : x) + '%';
+        if (wrap) wrap.style.setProperty('--image-x', pct);
+        if (photo) {
+          photo.style.setProperty('--image-x', pct);
+          const yPct = photo.style.getPropertyValue('--image-y') || '0%';
+          photo.style.objectPosition = `${pct} ${yPct}`;
+        }
+      },
+      setRenderMode(on) {
+        const ph = document.getElementById('placeholder');
+        if (ph) ph.style.display = on ? 'none' : '';
+      },
+      setAll(data) {
+        if ('secondary' in data) {
+          window.isSecondary = (data.secondary === true || data.secondary === 'true' || data.secondary === '1');
+        }
+        const headline = document.getElementById('headline');
+        const date = document.getElementById('date');
+        if (window.isSecondary) {
+          if (headline) headline.style.display = 'none';
+          if (date) date.style.display = ''; // Keep date visible
+        } else {
+          if (headline) headline.style.display = '';
+          if (date) date.style.display = '';
+          if ('headline' in data) this.setHeadline(data.headline);
+        }
+        if ('date' in data) this.setDate(data.date);
+        if ('image' in data) this.setImage(data.image);
+        if ('photoHeight' in data || 'picScale' in data || 'textGap' in data) this.setPhotoFrame(data.photoHeight, data.picScale || 100, data.textGap || 28);
+        if ('imageY' in data) this.setImagePosition(data.imageY);
+        if ('imageX' in data) this.setImageXPosition(data.imageX);
+        if ('textSize' in data) this.setHeadlineSize(data.textSize);
+        if ('renderMode' in data) this.setRenderMode(data.renderMode);
+      },
+      async ready() {
+        for (const image of document.images) {
+          if (!image.src || image.src.endsWith('/')) continue;
+          try {
+            await image.decode();
+          } catch (_) {
+            // A missing optional image must not block the template preview.
+          }
+        }
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    window.isSecondary = params.get('secondary') === '1' || params.get('secondary') === 'true';
+    if (window.isSecondary) {
+      const headline = document.getElementById('headline');
+      if (headline) headline.style.display = 'none';
+    } else {
+      if (params.has('headline')) window.QNA.setHeadline(params.get('headline'));
+    }
+    if (params.has('date')) window.QNA.setDate(params.get('date'));
+    if (params.has('image')) window.QNA.setImage(params.get('image'));
+    if (params.has('photoHeight') || params.has('picScale') || params.has('textGap')) window.QNA.setPhotoFrame(params.get('photoHeight'), params.get('picScale') || 100, params.get('textGap') || 28);
+    if (params.has('imageY')) window.QNA.setImagePosition(params.get('imageY'));
+    if (params.has('imageX')) window.QNA.setImageXPosition(params.get('imageX'));
+    if (params.has('textSize')) window.QNA.setHeadlineSize(params.get('textSize'));
+    if (params.has('renderMode')) window.QNA.setRenderMode(params.get('renderMode') === '1');
+  </script>
+  <script src="/sos-qna-editor/public/js/is-ltr-content.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/get-content-direction-vars.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-content-direction-to-document.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-background-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-image-placeholder-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/set-template-content-language.js?v=20260719_content_lang_1"></script>
+  <script>
+    // Direction is pure CSS custom properties here - this template's text is
+    // centered, so nothing needs re-measuring after the switch.
+    window.QNA.setContentLanguage(
+      new URLSearchParams(location.search).get('contentLang') || 'ar'
+    );
+  </script>
+  <script src="/sos-qna-editor/public/js/install-date-text-fitter.js?v=20260719_content_lang_1"></script>
+  <script>window.QNA.installDateTextFitter();</script>
+</body>
+</html>

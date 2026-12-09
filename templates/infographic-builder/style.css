@@ -1,0 +1,75 @@
+/* بناء الإنفوجرافيك — 3-part builder canvas (v3.10.97). Part geometry comes from
+   /public/infographic-parts/<area>/<id>/part.json (measured from Hasan's IDML + PDF). */
+@font-face { font-family: 'DINNextArabic-Regular'; src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'DINNextArabic-Medium';  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')  format('truetype'); font-display: block; }
+@font-face { font-family: 'DINNextArabic-Bold';    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')   format('truetype'); font-display: block; }
+@font-face { font-family: 'DINNextArabic-Heavy';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf')  format('opentype'); font-display: block; }
+@font-face { font-family: 'DINNextArabic-Black';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_BLACK.otf')  format('opentype'); font-display: block; }
+
+html, body { margin: 0; padding: 0; background: transparent; }
+.canvas { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #ffffff; direction: rtl; }
+.bg-layer { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; }
+.builder-layer { position: absolute; inset: 0; pointer-events: none; }
+.builder-photos { z-index: 1; }
+.builder-decor { z-index: 2; }
+.builder-portraits { z-index: 3; }
+.builder-texts { z-index: 4; }
+.builder-decor img { position: absolute; left: 0; width: 1080px; }
+
+.builder-text {
+  position: absolute; margin: 0; padding: 0; direction: rtl; white-space: pre-wrap;
+  overflow-wrap: break-word; font-kerning: normal;
+}
+.builder-text.is-one-line { white-space: pre; }
+.builder-text.is-hidden { display: none; }
+.f-regular { font-family: 'DINNextArabic-Regular', sans-serif; }
+.f-medium  { font-family: 'DINNextArabic-Medium', sans-serif; }
+.f-bold    { font-family: 'DINNextArabic-Bold', sans-serif; }
+.f-heavy   { font-family: 'DINNextArabic-Heavy', sans-serif; }
+.f-black   { font-family: 'DINNextArabic-Black', sans-serif; }
+
+.builder-portrait { position: absolute; overflow: visible; }
+.builder-portrait img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transform-origin: center bottom; }
+.builder-photo { position: absolute; overflow: hidden; }
+.builder-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.builder-photo.is-empty { background: rgba(138, 21, 56, 0.05); }
+
+.builder-logos { position: absolute; top: 36px; left: 0; width: 1080px; height: 96px; display: flex; justify-content: center; align-items: center; gap: 49px; z-index: 5; direction: rtl; }
+.builder-logo-qna { height: 96px; width: auto; }
+/* v3.11.01 (Hasan): the second logo is exactly as tall as the QNA logo, full width at that height; the pair is centred as one.
+   620px is only a safety limit for extremely long logos (the pair then still fits the canvas). */
+.builder-logo-second { height: 96px; width: auto; max-width: 620px; object-fit: contain; flex: none; }
+.builder-logo-qna { flex: none; }
+.builder-footer { position: absolute; left: 267.5px; top: 1286px; width: 550px; height: 24px; object-fit: contain; z-index: 5; }
+/* v3.11.01 — text units: background shape + text, or number + its texts */
+.builder-unit { position: absolute; text-align: center; }
+.builder-unit.is-hidden { display: none; }
+.builder-text-shape { position: absolute; display: block; }
+/* v3.11.19 — free objects of a part */
+.builder-object { position: absolute; display: block; text-align: center; user-select: none; }
+.builder-object.is-hidden { display: none; }
+/* v3.11.45 — circle portrait (default style) — the frame is drawn by draw-builder-portrait-frame.js */
+.builder-portrait-circle { position: absolute; }
+.builder-portrait-circle__clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.builder-portrait-circle__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transform-origin: center center; }
+.builder-portrait-circle__frame { position: absolute; inset: 0; pointer-events: none; }
+/* v3.11.47 — a portrait (cut-out objects + slot + circle) is one canvas object; sized by apply-builder-portrait-groups.js */
+.builder-portrait-group { position: absolute; text-align: center; }
+.builder-portrait-group.is-hidden { display: none; }
+/* v3.11.48 — an empty circle is grey (Hasan), the frame stays on top; the lower photo is a canvas box */
+.builder-portrait-circle.is-empty .builder-portrait-circle__clip { background: #D1D3D4; }
+.builder-photo-group { position: absolute; text-align: center; }
+.builder-photo-group > .builder-object { pointer-events: none; }
+.builder-photo-group.is-hidden { display: none; }
+/* v3.11.49 — header: logos 3, 4, … like the second logo (same height); the row stays one centred group (fit-builder-logos.js) */
+.builder-logo-extra { height: 96px; width: auto; max-width: 620px; object-fit: contain; flex: none; }
+/* v3.11.49 — Hasan: a soft, wide, transparent shadow behind the QNA footer (not a stroke): white behind the Anabi footer,
+   dark grey behind the white footer (footer data-color from apply-builder-footer-color.js) */
+.builder-footer-shadow { position: absolute; left: 112px; top: 1243px; width: 861px; height: 110px; z-index: 5; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45) 45%, rgba(255, 255, 255, 0) 100%); }
+.builder-footer-shadow:has(+ .builder-footer[data-color="white"]) {
+  background: radial-gradient(closest-side, rgba(51, 51, 51, 0.55), rgba(51, 51, 51, 0.3) 45%, rgba(51, 51, 51, 0) 100%); }
+/* v3.11.65 — Hasan: vertical line between the QNA logo and the other logos, 80 % of the logo height (96 px).
+   v3.11.66: −25.5 px each side = the line sits in the middle of the SAME 49 px gap (23.5 + 2 + 23.5), so the
+   row is exactly as wide as without lines and fit-builder-logos.js keeps it inside 1000 px (40 px protection each side). */
+.builder-logo-separator { flex: none; width: 2px; height: 76.8px; background: #8A1538; border-radius: 1px; margin: 0 -25.5px; }

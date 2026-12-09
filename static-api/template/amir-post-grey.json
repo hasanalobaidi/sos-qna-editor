@@ -1,0 +1,73 @@
+{
+  "name": "amir-post-grey",
+  "displayName": "POST — Amir Post (Grey)",
+  "displayNameAr": "قالب الأمير / رمادي",
+  "canvas": { "width": 1080, "height": 1350 },
+  "background": "background.png",
+  "fields": {
+    "image": {
+      "type": "image",
+      "left": 10,
+      "top": 174,
+      "width": 1060,
+      "height": 703,
+      "heightAdjustable": true,
+      "heightMin": 300,
+      "heightMax": 900,
+      "autoHeightFromImage": true,
+      "scaleAdjustable": true,
+      "scaleMin": 50,
+      "scaleMax": 100,
+      "borderRadius": "12px",
+      "borderRadiusNote": "Amir PSD frame uses all-corner rounded rectangle, not diagonal POST corners.",
+      "stroke": { "width": 4, "color": "#ffffff", "inset": true },
+      "fit": "cover"
+    },
+    "headline": {
+      "type": "text",
+      "label": "Headline (نص العنوان)",
+      "left": 83,
+      "top": 914,
+      "width": 914,
+      "height": 137,
+      "font": "DINNextArabic-Regular",
+      "fontWeight": "light-visual",
+      "fontSize": 54.17,
+      "lineHeightFactor": 1.6,
+      "color": "#ffffff",
+      "effects": {
+        "dropShadow": {
+          "mode": "multiply",
+          "color": "#000000",
+          "opacity": 0.92,
+          "angle": 90,
+          "distance": 5,
+          "blur": 0,
+          "spread": 0
+        }
+      },
+      "align": "center",
+      "direction": "rtl",
+      "verticalAlign": "top",
+      "gapFromImage": 28,
+      "gapMin": 20,
+      "gapMax": 250,
+      "default": "دولة قطر تدين تسلل مجموعة مسلحة لتنفيذ أعمال عدائية"
+    },
+    "date": {
+      "type": "date",
+      "label": "Date (التاريخ)",
+      "left": 53,
+      "top": 36,
+      "width": 114,
+      "height": 53,
+      "font": "DINNextArabic-Bold",
+      "fontSize": 20,
+      "color": "#ffffff",
+      "align": "center",
+      "direction": "rtl",
+      "format": "ar-day-line-date",
+      "default": "today"
+    }
+  }
+}

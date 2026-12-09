@@ -1,0 +1,23 @@
+/* v3.11.72 — Hasan (2026-10-20): «⬆ رفع شعار» and «➕ إضافة شعار آخر» look the same — full width, same height, font,
+   dashed Anabi frame and hover. The upload button carries inline styles (install-builder-logo-upload.js), hence !important.
+   Scoped to the «عام» logo box only. */
+#infographicBuilderLogoBox .infographic-builder-logo-upload,
+#infographicBuilderLogoBox .infographic-builder-extra-logos__add {
+  box-sizing: border-box !important; align-self: stretch !important; width: 100% !important; min-height: 42px !important;
+  margin: 2px 0 !important; padding: 8px 12px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px;
+  border: 1.5px dashed #8A1538 !important; border-radius: 10px !important; background: #ffffff !important;
+  color: #8A1538 !important; font: inherit !important; font-size: 14px !important; font-weight: 700 !important; line-height: 1.2 !important;
+  font-variant-emoji: text; cursor: pointer; transition: background-color .15s ease, border-style .15s ease;
+}
+#infographicBuilderLogoBox .infographic-builder-logo-upload:hover:not(:disabled),
+#infographicBuilderLogoBox .infographic-builder-extra-logos__add:hover {
+  background: rgba(138, 21, 56, 0.07) !important; border-style: solid !important;
+}
+#infographicBuilderLogoBox .infographic-builder-logo-upload:focus-visible,
+#infographicBuilderLogoBox .infographic-builder-extra-logos__add:focus-visible { outline: 2px solid #8A1538; outline-offset: 2px; }
+#infographicBuilderLogoBox .infographic-builder-logo-upload:disabled { opacity: .55; cursor: progress; }
+/* v3.11.74 — Hasan: no line between the logo picker and «إضافة شعار آخر» / «رفع شعار جديد» (was the extras box's
+   border-top, builder-combined-logo-controls.css); «رفع شعار جديد» sits right under «إضافة شعار آخر». */
+#infographicBuilderLogoBox > #infographicBuilderExtraLogos { border-top: 0 !important; padding-top: 0 !important; margin-top: 2px !important; }
+#infographicBuilderLogoBox .infographic-builder-append-logo-upload { display: grid; width: 100%; }

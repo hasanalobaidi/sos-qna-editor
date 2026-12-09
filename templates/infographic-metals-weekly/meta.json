@@ -1,0 +1,81 @@
+{
+  "name": "infographic-metals-weekly",
+  "displayNameAr": "أسعار المعادن في الأسبوع",
+  "displayName": "أسعار المعادن في الأسبوع",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/اسبوعي/أسعــار المعــــادن في الأسبوع/المعادن اسبوعي.idml (redesign exported 2026-11-05 10:43)",
+  "dataSource": "نشرة قنا (QNB SELL prices): Sunday bulletin = start, Thursday bulletin = end, % truncated to 2 decimals; checked against QNA's weekly gold article of that Thursday (/api/infographics/metals-weekly-range)",
+  "fields": {
+    "headline": {
+      "type": "text",
+      "label": "العنوان (يتبع الذهب) — ارتفاع/انخفاض سعر الذهب … بنسبة",
+      "default": "",
+      "multiline": false
+    },
+    "week_date": {
+      "type": "text",
+      "label": "التاريخ (الأحد - الخميس)",
+      "default": "",
+      "multiline": false
+    },
+    "pct1": {
+      "type": "text",
+      "label": "الذهب — نسبة التغير (مثال 1.18 أو 0.56-)",
+      "default": "",
+      "multiline": false
+    },
+    "start1": {
+      "type": "text",
+      "label": "الذهب — بداية الأسبوع (الأحد)",
+      "default": "",
+      "multiline": false
+    },
+    "end1": {
+      "type": "text",
+      "label": "الذهب — نهاية الأسبوع (الخميس)",
+      "default": "",
+      "multiline": false
+    },
+    "pct2": {
+      "type": "text",
+      "label": "الفضة — نسبة التغير",
+      "default": "",
+      "multiline": false
+    },
+    "start2": {
+      "type": "text",
+      "label": "الفضة — بداية الأسبوع (الأحد)",
+      "default": "",
+      "multiline": false
+    },
+    "end2": {
+      "type": "text",
+      "label": "الفضة — نهاية الأسبوع (الخميس)",
+      "default": "",
+      "multiline": false
+    },
+    "pct0": {
+      "type": "text",
+      "label": "البلاتين — نسبة التغير",
+      "default": "",
+      "multiline": false
+    },
+    "start0": {
+      "type": "text",
+      "label": "البلاتين — بداية الأسبوع (الأحد)",
+      "default": "",
+      "multiline": false
+    },
+    "end0": {
+      "type": "text",
+      "label": "البلاتين — نهاية الأسبوع (الخميس)",
+      "default": "",
+      "multiline": false
+    }
+  }
+}

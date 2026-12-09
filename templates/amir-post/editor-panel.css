@@ -1,0 +1,27 @@
+/* Editor-panel rules for «الأمير ومعاليه والعائلة الحاكمة».
+   Scoped to body[data-template="amir-post"], which apply-template-body-attribute.js keeps in
+   sync. CSS rather than imperative .hidden toggles for the reason the call templates learned:
+   several code paths set display on the same panels, so whichever ran last won, and a control
+   would appear on templates it does not belong to. A CSS rule keyed off the attribute cannot be
+   undone by a later imperative call. */
+
+/* Hidden everywhere by default - these controls only mean something on a bordered frame. */
+.amir-frame-row,
+.amir-frame-slider {
+  display: none !important;
+}
+
+body[data-template="amir-post"] .amir-frame-row {
+  display: block !important;
+}
+
+body[data-template="amir-post"] .amir-frame-slider {
+  display: flex !important;
+}
+
+/* The swatch currently in use, so an editor can see at a glance which colour is set without
+   opening the picker. */
+.frame-swatch.is-active {
+  outline: 2px solid #8a1538;
+  outline-offset: 1px;
+}

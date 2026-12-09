@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تقرير محاور مع صورة سفلية (نموذج ١)</title>
+  <base href="/sos-qna-editor/templates/infographic-lower-image-report/">
+  <link rel="stylesheet" href="/sos-qna-editor/templates/infographic-lower-image-report/style.css?v=1796804419976">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-lower-image-report/init.js?v=1796804419976">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-lower-image-report/set-values.js?v=1796804419976">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-lower-image-report/set-ministry-logo.js?v=1796804419976">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-lower-image-report/set-background.js?v=1796804419976">
+<link rel="modulepreload" href="/sos-qna-editor/templates/infographic-lower-image-report/ready.js?v=1796804419976">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/wait-for-template-background.js">
+</head>
+<body>
+
+<div class="canvas has-lower-image" id="canvas">
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-scrim" id="bgScrim"></div>
+
+  <div class="header-logo-qna-wrap">
+    <img src="/sos-qna-editor/templates/infographic-lower-image-report/assets/qna-logo.png?v=1796804419972" alt="وكالة الأنباء القطرية" class="header-logo-qna">
+  </div>
+  <div class="ministry-logo-wrap" id="ministryLogoWrap">
+    <img alt="" class="ministry-logo-img" id="ministryLogo" style="display: none;">
+  </div>
+
+  <div class="category-tag" id="categoryTag" data-field="categoryTag">تمهيدي تمهيدي تهميدي تهميدي</div>
+
+  <h1 class="headline-text" id="headline" data-field="headline">العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي
+العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي</h1>
+
+  <div class="bracket bracket-right" aria-hidden="true"></div>
+  <div class="bracket bracket-left" aria-hidden="true"></div>
+  <p class="highlight-text" id="highlightQuote" data-field="highlightQuote">العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1</p>
+
+  <div class="card-box card-box-1" id="cardRow1" data-field-unit="card1 card2"></div>
+  <div class="card-box card-box-3" id="cardRow3" data-field-unit="card5 card6"></div>
+
+  <div class="dots dots-r1-right"><span class="dot-grey"></span><span class="dot-maroon"></span></div>
+  <div class="dots dots-r1-left"><span class="dot-grey"></span><span class="dot-maroon"></span></div>
+  <div class="statement-text st-r1-right" id="card1" data-field="card1">العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2</div>
+  <div class="statement-text st-r1-left" id="card2" data-field="card2">العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3</div>
+
+  <div class="dots dots-r2-right"><span class="dot-grey"></span><span class="dot-maroon"></span></div>
+  <div class="dots dots-r2-left"><span class="dot-grey"></span><span class="dot-maroon"></span></div>
+  <div class="statement-text st-r2-right" id="card3" data-field="card3">العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4</div>
+  <div class="statement-text st-r2-left" id="card4" data-field="card4">العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5</div>
+
+  <div class="dots dots-r3-right"><span class="dot-grey"></span><span class="dot-maroon"></span></div>
+  <div class="dots dots-r3-left"><span class="dot-grey"></span><span class="dot-maroon"></span></div>
+  <div class="statement-text st-r3-right" id="card5" data-field="card5">العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6</div>
+  <div class="statement-text st-r3-left" id="card6" data-field="card6">العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7</div>
+
+  <footer class="footer-container">
+    <img src="/sos-qna-editor/public/qna-brand/footer-nov-2026-anabi.png" alt="QNA Social Media" class="footer-img">
+  </footer>
+</div>
+
+<script data-inline-src="/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-hidden-texts.js">// v3.10.98 — «إظهار / إخفاء» for «عام» text boxes (template side).
+// A box whose value `<key>Hidden` is '1' (or true) is hidden on the canvas, in the export and in the
+// archive copy. The box keeps its place (visibility, not display), so nothing else on the design moves.
+// Keys without a `<key>Hidden` value are left as they are. Loaded as a plain script by the «عام»
+// templates (they replace window.QNA, so it lives on window like fixArabicMondayHamza).
+function applyInfographicHiddenTexts(data, root) {
+  const scope = root || (typeof document !== 'undefined' ? document : null);
+  if (!scope || !data || typeof data !== 'object') return;
+  for (const el of scope.querySelectorAll('[data-field]')) {
+    const flag = data[el.dataset.field + 'Hidden'];
+    if (flag === undefined || flag === null) continue;
+    const hidden = flag === true || flag === '1';
+    el.style.visibility = hidden ? 'hidden' : '';
+    el.classList.toggle('qna-text-hidden', hidden);
+  }
+  // v3.11.01 — a background element (ribbon, card box) marked data-field-unit="key [key…]" disappears
+  // when ALL its texts are hidden (a card box holding two texts stays while one of them is shown).
+  const isHidden = (k) => data[k + 'Hidden'] === true || data[k + 'Hidden'] === '1';
+  for (const unit of scope.querySelectorAll('[data-field-unit]')) {
+    const keys = unit.dataset.fieldUnit.split(/\s+/).filter(Boolean);
+    if (!keys.some((k) => data[k + 'Hidden'] !== undefined && data[k + 'Hidden'] !== null)) continue;
+    unit.style.visibility = keys.length && keys.every(isHidden) ? 'hidden' : '';
+  }
+}
+
+if (typeof window !== 'undefined') window.applyInfographicHiddenTexts = applyInfographicHiddenTexts;
+if (typeof module !== 'undefined' && module.exports) module.exports = applyInfographicHiddenTexts;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-hidden-texts.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-text-box-layout.js">// v3.10.99 — «⚙️ خيارات» per «عام» text box (template side): position and size.
+//   <key>BoxX / <key>BoxY  moves the box (px on the 1080×1350 canvas; + = right / down)
+//   <key>BoxSize           box size in % (100 = as designed), grows from the text's own edge
+// Uses the CSS `translate` / `scale` properties, not `transform`, so it adds to a template's own
+// transform (the builder's baseline fit) and never changes the layout the fit loops measure.
+// Boxes without any of the three values are left exactly as the template drew them.
+function applyInfographicTextBoxLayout(data, root) {
+  const scope = root || (typeof document !== 'undefined' ? document : null);
+  if (!scope || !data || typeof data !== 'object') return;
+  const num = (v, d) => { const n = Number(v); return v === '' || v === null || v === undefined || !Number.isFinite(n) ? d : n; };
+  for (const el of scope.querySelectorAll('[data-field], .builder-text[data-key], .builder-unit[data-key], [data-field-unit]')) {
+    const key = el.dataset.field || el.dataset.key || (el.dataset.fieldUnit && !/\s/.test(el.dataset.fieldUnit.trim()) ? el.dataset.fieldUnit.trim() : '');
+    if (!key || !['BoxSize', 'BoxX', 'BoxY'].some((s) => data[key + s] !== undefined)) continue;
+    // v3.11.01: a text that owns its background element alone (data-field-unit="<key>", e.g. a ribbon)
+    // moves / sizes that element — the text inside goes with it — instead of the text by itself.
+    const owner = el.closest('[data-field-unit]');
+    if (owner && owner !== el && owner.dataset.fieldUnit.trim() === key) continue;
+    const size = Math.min(200, Math.max(50, num(data[key + 'BoxSize'], 100))) / 100;
+    const x = num(data[key + 'BoxX'], 0);
+    const y = num(data[key + 'BoxY'], 0);
+    el.style.translate = x || y ? `${x}px ${y}px` : '';
+    el.style.scale = size !== 1 ? String(size) : '';
+    const align = getComputedStyle(el).textAlign;
+    const ltr = getComputedStyle(el).direction === 'ltr';
+    const edge = align === 'center' ? 'center' : (align === 'left' || (align === 'start' && ltr) || (align === 'justify' && ltr)) ? 'left' : 'right';
+    el.style.transformOrigin = size !== 1 ? `${edge} top` : '';
+  }
+}
+
+if (typeof window !== 'undefined') window.applyInfographicTextBoxLayout = applyInfographicTextBoxLayout;
+if (typeof module !== 'undefined' && module.exports) module.exports = applyInfographicTextBoxLayout;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-text-box-layout.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/infographics/hidden-text/install-infographic-hidden-texts-from-url.js">// v3.10.98 — the export / server render / archive preview open the template from the URL and never
+// call setAll(), so the hidden boxes are read from `infographicFields` here (after the page's own
+// values are in place, and once more on load for templates that fill boxes late).
+function installInfographicHiddenTextsFromUrl() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  let fields = null;
+  try {
+    const raw = new URLSearchParams(location.search).get('infographicFields');
+    fields = raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    console.warn('[QNA] hidden texts: infographicFields could not be read', e);
+    return;
+  }
+  if (!fields || typeof fields !== 'object') return;
+  // v3.10.99: position / size of the «⚙️ خيارات» menu travel the same way.
+  const apply = () => { window.applyInfographicHiddenTexts?.(fields); window.applyInfographicTextBoxLayout?.(fields); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
+  else apply();
+  window.addEventListener('load', apply, { once: true });
+}
+
+installInfographicHiddenTextsFromUrl();
+if (typeof module !== 'undefined' && module.exports) module.exports = installInfographicHiddenTextsFromUrl;
+
+//# sourceURL=/sos-qna-editor/public/js/infographics/hidden-text/install-infographic-hidden-texts-from-url.js
+</script>
+<script type="module" src="/sos-qna-editor/templates/infographic-lower-image-report/init.js?v=1796804419976"></script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+ "id": "head-p02",
+ "area": "head",
+ "nameAr": "عنوانان فرعيان في مربعين",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  0,
+  447
+ ],
+ "sourcePage": 7,
+ "decor": "/sos-qna-editor/public/infographic-parts/head/head-p02/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "head_top",
+   "label": "السطر فوق العنوان",
+   "default": "عنوان تمهيدي عنوان تمهيدي عنوان تمهيدي",
+   "box": [
+    255.37,
+    167.69,
+    573.19,
+    42.63
+   ],
+   "font": "medium",
+   "size": 28.757,
+   "lead": 48.824,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 28.01,
+   "lines": 1
+  },
+  {
+   "key": "head_title",
+   "label": "العنوان الرئيسي",
+   "default": "العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي العنوان الرئيسي",
+   "box": [
+    155.31,
+    222.57,
+    773.3,
+    107.1
+   ],
+   "font": "heavy",
+   "size": 38.394,
+   "lead": 54.0,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 35.83,
+   "lines": 2
+  },
+  {
+   "key": "head_sub1",
+   "label": "العنوان الفرعي 1",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    571.05,
+    363.9,
+    329.93,
+    64.35
+   ],
+   "font": "medium",
+   "size": 24.118,
+   "lead": 30.0,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 18.1,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      553.5,
+      357.5,
+      365.0,
+      71.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p02/shape-head_sub1-1.png?v=3721a6e1",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "head_sub2",
+   "label": "العنوان الفرعي 2",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    184.76,
+    363.9,
+    329.92,
+    64.35
+   ],
+   "font": "medium",
+   "size": 24.118,
+   "lead": 30.0,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 18.1,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      167.0,
+      357.5,
+      365.0,
+      71.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p02/shape-head_sub2-1.png?v=03346996",
+     "z": 2,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

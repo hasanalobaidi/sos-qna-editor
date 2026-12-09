@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/sos-qna-editor/public/js/sign-in-lock/install-sign-in-required-handler.js?v=20261023_v31202c"></script>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- v3.10.49: phones render at real width -->
+<title>QNA Admin Monitor</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/admin.css">
+  <link rel="stylesheet" href="/sos-qna-editor/public/css/responsive-admin.css?v=20261002_v31049">
+  <link rel="stylesheet" href="/sos-qna-editor/public/css/admin-ram-monitor-layout.css?v=20261019_ram_layout_1"><!-- v3.11.38 -->
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/notifications/infographic-notifications.css?v=20260930_info_notify_1">
+</head>
+<body>
+<nav style="padding:16px"><a href="/video-editor">🎬 محرر الفيديو — القوالب والخلفيات والتشغيل الآلي</a> · <a href="/video-archive">🎬 أرشيف الفيديو Desk</a></nav>
+  <header class="admin-topbar">
+    <div>
+      <h1>QNA Admin Monitor</h1>
+      <p>Mac-only activity log · last 3 months</p>
+    </div>
+    <div class="admin-actions">
+      <select id="userFilter">
+        <option value="">All users</option>
+      </select>
+      <select id="actionFilter">
+        <option value="">All actions</option>
+        <option value="png_exported">Exports</option>
+        <option value="png_export_failed">Export failures</option>
+        <option value="video_edit">Video Archive &amp; Video Editor</option>
+        <option value="archive_item_downloaded">Archive Downloads (Posts &amp; Info)</option>
+        <option value="info_edit">Infographic Edits</option>
+        <option value="image_uploaded">Uploads</option>
+        <option value="x_post_imported">X imports</option>
+        <option value="headline_changed">Text</option>
+        <option value="template_changed">Template</option>
+        <option value="editor_opened">Opened Editor</option>
+        <option value="editor_closed">Closed Editor</option>
+      </select>
+      <!-- v3.13.46 — «Post Templates Settings» page: New Post Template + hide / delete every post template -->
+      <a id="postTemplatesSettingsAdminLink" class="btn-media-library" href="/post-templates-settings" style="background:#0f59a4;color:#fff;border-color:#0f59a4;" dir="ltr">🗂️ Post Templates Settings</a>
+      <a id="mediaLibraryLink" class="btn-media-library" href="/media-library">📚 مكتبة الصور — Pictures</a>
+      <button id="btnToggleMaintenance" class="btn-maintenance" style="display:none;"></button>
+      <button id="btnRefresh">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="storageMonitor" class="storage-monitor"></section>
+    <section id="ramMonitor" class="storage-monitor"></section>
+    <section id="bandwidthMonitor" class="storage-monitor"></section>
+    <section id="generatedBackgroundsMonitor" class="storage-monitor"></section>
+    <section id="infographicsTogglePanel" class="amir-watch-section"></section>
+    <section id="updateAnnouncePanel" class="amir-watch-section"></section>
+    <section id="infographicNotificationsPanel" class="amir-watch-section"></section>
+    <section id="exportFormatPanel" class="amir-watch-section"></section>
+    <!-- v3.13.46 — «🖼️ الصور الرسمية» and «⚙️ إدارة تفعيل القوالب حسب اللغة» moved to /post-templates-settings -->
+    <section id="officeIpsAdminPanel" class="amir-watch-section"></section>
+    <section id="autoTemplatesPanel" class="amir-watch-section"></section>
+  <section id="phoneCallsNotificationsPanel" class="amir-watch-section"></section>
+  <section id="amirWatchPanel" class="amir-watch-section"></section>
+  <section id="accountsPanel" class="accounts-section"></section>
+    <div id="summary" class="summary"></div>
+    <div id="activityList" class="activity-list"></div>
+  </main>
+
+  <script src="/sos-qna-editor/public/js/admin-user-key.js?v=20260702_1"></script>
+  <script src="/sos-qna-editor/public/js/build-admin-user-options.js?v=20260702_1"></script>
+  <script src="/sos-qna-editor/public/js/render-admin-storage-monitor.js?v=20260929_real_disk_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/memory/render-admin-memory-monitor.js?v=20261014_ram_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/memory/install-admin-memory-monitor.js?v=20261103_bw3"></script>
+  <script src="/sos-qna-editor/public/js/admin/bandwidth/render-admin-bandwidth-monitor.js?v=20261103_bw1"></script>
+  <script src="/sos-qna-editor/public/js/admin/bandwidth/install-admin-bandwidth-monitor.js?v=20261103_bw1"></script>
+  <script src="/sos-qna-editor/public/js/admin/generated-backgrounds/render-admin-generated-backgrounds-monitor.js?v=20261019_v31134"></script>
+  <script src="/sos-qna-editor/public/js/admin/generated-backgrounds/install-admin-generated-backgrounds-monitor.js?v=20261103_bw3"></script>
+  <script src="/sos-qna-editor/socket.io/socket.io.js?v=20260821_amir_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/create-chat-socket-connection.js?v=20260821_amir_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/create-amir-auto-post-pending-note.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/mark-amir-auto-post-ready-on-banner.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/mark-amir-auto-post-failed-on-banner.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/start-amir-auto-post-pending-timeout.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/show-amir-alert-banner.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/play-amir-alert-sound.js?v=20260821_amir_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/is-amir-health-notice.js?v=20261004_health"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/show-amir-health-notice.js?v=20261004_health"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/should-auto-open-amir-x-alert.js?v=20261017_amir_announce_only"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/install-amir-alert-listener.js?v=20261017_amir_safety_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/is-amir-watch-health-viewer.js?v=20261017_health_own_channel"></script>
+<script src="/sos-qna-editor/public/js/amir-x/get-amir-chat-socket.js?v=20261017_health_own_channel"></script>
+<script src="/sos-qna-editor/public/js/amir-x/install-amir-watch-health-listener.js?v=20261017_health_own_channel"></script>
+<script src="/sos-qna-editor/public/js/amir-x/show-amir-x-archive-toast.js?v=20261017_amir_recent_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/install-amir-x-archive-listener.js?v=20261017_amir_workflow_1"></script>
+<script src="/sos-qna-editor/public/js/amir-x/show-recent-amir-x-auto-post.js?v=20261017_amir_recent_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/fetch-amir-watch-config.js?v=20260821_amir_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/save-amir-watch-config.js?v=20260821_amir_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/render-amir-watch-panel.js?v=20260821_amir_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/fetch-admin-accounts.js?v=20260902_accounts_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/save-admin-account-enabled.js?v=20260902_accounts_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/save-admin-account-game-access.js?v=20260913_game_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/render-admin-accounts-panel.js?v=20260902_accounts_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/fetch-infographics-enabled.js?v=20260916_info_toggle_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/save-admin-infographics-enabled.js?v=20260916_info_toggle_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/render-admin-infographics-toggle-panel.js?v=20260916_info_toggle_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/fetch-admin-infographic-notifications-settings.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/save-admin-infographic-notifications-settings.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/send-admin-test-infographic-notification.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/render-admin-infographic-notifications-panel.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/admin/render-admin-update-announce-panel.js?v=20261001_update_banner_1"></script>
+  <script src="/sos-qna-editor/public/js/export-format/fetch-export-format-settings.js?v=20261002_v31047"></script>
+  <script src="/sos-qna-editor/public/js/admin/save-admin-export-format-settings.js?v=20261002_v31047"></script>
+  <script src="/sos-qna-editor/public/js/admin/render-admin-export-format-panel.js?v=20261002_v31047"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/play-infographic-notification-sound.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/get-infographic-toast-lifetime-ms.js?v=20261017_toast_30min"></script>
+  <script src="/sos-qna-editor/public/js/notifications/to-arabic-indic-digits.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/format-arabic-elapsed-time.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/paint-notification-age.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/start-notification-age-timer.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/escape-notification-html.js?v=20261101_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/claim-notification-once.js?v=20261101_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/show-infographic-toast-banner.js?v=20261101_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/show-infographic-desktop-notification.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/update-infographic-tab-badge.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/install-infographic-notification-listener.js?v=20261101_2"></script>
+  <script src="/sos-qna-editor/public/js/admin/office-ips/call-admin-office-ips-api.js?v=20261021_v31188"></script>
+  <script src="/sos-qna-editor/public/js/admin/office-ips/render-admin-office-ips-panel.js?v=20261021_v31188"></script>
+  <script src="/sos-qna-editor/public/js/admin/auto-mode/call-admin-auto-templates-api.js?v=20261101_v31314"></script>
+  <script src="/sos-qna-editor/public/js/admin/auto-mode/call-admin-auto-templates-all-api.js?v=20261101_v31314"></script>
+  <script src="/sos-qna-editor/public/js/admin/auto-mode/render-admin-auto-switches-panel.js?v=20261101_v31314"></script>
+  <script src="/sos-qna-editor/public/js/admin/render-admin-phone-calls-notifications-panel.js?v=20261107_v31380"></script>
+  <script src="/sos-qna-editor/public/js/admin/describe-activity-action-label.js?v=20261114_v31436"></script>
+  <script src="/sos-qna-editor/public/js/admin/describe-activity-entry-detail.js?v=20261114_v31436"></script>
+  <script src="/sos-qna-editor/public/js/thumbs/get-archive-thumbnail-url.js?v=20261103_bw3"></script>
+  <script src="/sos-qna-editor/public/js/admin/activity/fetch-admin-activity-data.js?v=20261103_bw3"></script>
+  <script src="/sos-qna-editor/public/js/admin/activity/refresh-admin-activity-if-changed.js?v=20261103_bw3"></script>
+  <script src="/sos-qna-editor/public/admin.js?v=20261114_v31436"></script>
+  <script>
+    // Drawn after admin.js so the panel's helpers are already published on window.QNA.
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.QNA && typeof window.QNA.renderAdminInfographicsTogglePanel === 'function') {
+        window.QNA.renderAdminInfographicsTogglePanel(document.getElementById('infographicsTogglePanel'));
+      }
+      if (window.QNA && typeof window.QNA.renderAdminUpdateAnnouncePanel === 'function') {
+        window.QNA.renderAdminUpdateAnnouncePanel(document.getElementById('updateAnnouncePanel'));
+      }
+      if (window.QNA && typeof window.QNA.renderAdminInfographicNotificationsPanel === 'function') {
+        window.QNA.renderAdminInfographicNotificationsPanel(document.getElementById('infographicNotificationsPanel'));
+      }
+      if (window.QNA && typeof window.QNA.renderAdminExportFormatPanel === 'function') {
+        window.QNA.renderAdminExportFormatPanel(document.getElementById('exportFormatPanel'));
+      }
+      if (window.QNA && typeof window.QNA.renderAdminOfficeIpsPanel === 'function') {
+        window.QNA.renderAdminOfficeIpsPanel(document.getElementById('officeIpsAdminPanel'));
+      }
+      if (window.QNA && typeof window.QNA.renderAdminAutoSwitchesPanel === 'function') {
+        window.QNA.renderAdminAutoSwitchesPanel(document.getElementById('autoTemplatesPanel')); // v3.13.14 — general + per template
+      }
+      if (window.QNA && typeof window.QNA.renderAdminPhoneCallsNotificationsPanel === 'function') {
+        window.QNA.renderAdminPhoneCallsNotificationsPanel(document.getElementById('phoneCallsNotificationsPanel'));
+      }
+      if (window.QNA && typeof window.QNA.renderAmirWatchPanel === 'function') {
+        window.QNA.renderAmirWatchPanel(document.getElementById('amirWatchPanel'));
+      }
+      if (window.QNA && typeof window.QNA.renderAdminAccountsPanel === 'function') {
+        window.QNA.renderAdminAccountsPanel(document.getElementById('accountsPanel'));
+      }
+      // The admin page has no chat widget, so it opens the socket itself before listening.
+      if (window.QNA && typeof window.QNA.createChatSocketConnection === 'function') {
+        window.QNA.createChatSocketConnection();
+      }
+      if (window.QNA && typeof window.QNA.installAmirAlertListener === 'function') {
+        window.QNA.installAmirAlertListener();
+      }
+      if (window.QNA && typeof window.QNA.installAmirWatchHealthListener === 'function') {
+        window.QNA.installAmirWatchHealthListener();
+      }
+      if (window.QNA && typeof window.QNA.installAmirXArchiveListener === 'function') {
+        window.QNA.installAmirXArchiveListener();
+      }
+      if (window.QNA && typeof window.QNA.showRecentAmirXAutoPost === 'function') window.QNA.showRecentAmirXAutoPost();
+      if (window.QNA && typeof window.QNA.installInfographicNotificationListener === 'function') {
+        window.QNA.installInfographicNotificationListener();
+      }
+    });
+  </script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/array-buffer-to-base64.js?v=20261028_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/relay-met-forecast-once.js?v=20261028_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/run-met-relay-check.js?v=20261028_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/weather-daily/install-met-relay-watch.js?v=20261114_v31436b"></script>
+</body>
+</html>

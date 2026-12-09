@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="infographic-stock-closing-en"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-stock-closing-en</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «Stock Closing (EN)» — Info Insta 4:5 (1080×1350)
+   Built on the approved clean artwork plate for English edition.
+   Pre-printed: Header logo, title, 5 metric card outlines and labels,
+   table headers and row dividers, bottom gold count badges and labels.
+   Dynamic: Date, 5 metric card numbers, gainers table (left), losers table (right),
+   and 3 summary company counters. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');font-weight:500}
+#infographicCanvas{position:relative;width:1080px;height:1350px;overflow:hidden;background:url('/sos-qna-editor/templates/infographic-stock-closing-en/assets/background.jpg?v=1796804420051') center/100% 100% no-repeat;color:#ffffff}
+.sc-reg{font-family:din;font-weight:400}
+.sc-med{font-family:dinm,din;font-weight:500}
+.sc-bold{font-family:din;font-weight:700}
+.sc-white{color:#ffffff}
+.sc-center{display:flex;align-items:center;justify-content:center;text-align:center}
+.sc-left{display:flex;align-items:center;justify-content:flex-start;text-align:left}
+.sc-right{display:flex;align-items:center;justify-content:flex-end;text-align:right}
+
+/* Top Date */
+.sc-date{line-height:42px}
+
+/* Market Metrics Cards */
+.sc-metric{line-height:38px}
+.sc-change-pts{line-height:30px}
+.sc-change-pct{line-height:30px}
+
+/* Tables */
+.sc-name{line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-pct{line-height:36px}
+
+/* Bottom Counters */
+.sc-counter{line-height:42px}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-stock-closing-en.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-stock-closing-gainer-rows.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-stock-closing-loser-rows.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/apply-stock-closing-rows.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/format-stock-closing-change-en.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+</head><body><main id="infographicCanvas">
+
+<!-- Date -->
+<div class="layer label sc-reg sc-white sc-center sc-date" data-field="date" data-size="33" style="left:0px;top:255px;width:1080px;height:42px"></div>
+
+<!-- Top 5 Metric Cards (LTR) -->
+<!-- 1. General Index -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="index" data-size="26" style="left:75px;top:430px;width:156px;height:38px"></div>
+
+<!-- 2. Value / Change (points & percent) -->
+<div class="layer label sc-bold sc-white sc-center sc-change-pts" data-field="change_points" data-size="25" style="left:260px;top:410px;width:150px;height:30px"></div>
+<div class="layer label sc-bold sc-white sc-center sc-change-pct" data-field="change_percent" data-size="25" style="left:260px;top:444px;width:150px;height:30px"></div>
+
+<!-- 3. Volume -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="volume" data-size="26" style="left:420px;top:430px;width:174px;height:38px"></div>
+
+<!-- 4. Traded Value -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="value" data-size="26" style="left:600px;top:430px;width:220px;height:38px"></div>
+
+<!-- 5. Trades -->
+<div class="layer label sc-bold sc-white sc-center sc-metric" data-field="trades" data-size="26" style="left:865px;top:430px;width:140px;height:38px"></div>
+
+<!-- Top Gainers Table (Left Table in EN) -->
+<!-- Row 1 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-gainer-name-row="1" data-size="24" style="left:42px;top:605px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-gainer-pct-row="1" data-size="27" style="left:375px;top:605px;width:100px;height:36px"></div>
+
+<!-- Row 2 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-gainer-name-row="2" data-size="24" style="left:42px;top:681px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-gainer-pct-row="2" data-size="27" style="left:375px;top:681px;width:100px;height:36px"></div>
+
+<!-- Row 3 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-gainer-name-row="3" data-size="24" style="left:42px;top:757px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-gainer-pct-row="3" data-size="27" style="left:375px;top:757px;width:100px;height:36px"></div>
+
+<!-- Row 4 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-gainer-name-row="4" data-size="24" style="left:42px;top:840px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-gainer-pct-row="4" data-size="27" style="left:375px;top:840px;width:100px;height:36px"></div>
+
+<!-- Row 5 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-gainer-name-row="5" data-size="24" style="left:42px;top:921px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-gainer-pct-row="5" data-size="27" style="left:375px;top:921px;width:100px;height:36px"></div>
+
+<!-- Top Losers Table (Right Table in EN) -->
+<!-- Row 1 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-loser-name-row="1" data-size="24" style="left:600px;top:605px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-loser-pct-row="1" data-size="27" style="left:935px;top:605px;width:100px;height:36px"></div>
+
+<!-- Row 2 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-loser-name-row="2" data-size="24" style="left:600px;top:681px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-loser-pct-row="2" data-size="27" style="left:935px;top:681px;width:100px;height:36px"></div>
+
+<!-- Row 3 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-loser-name-row="3" data-size="24" style="left:600px;top:757px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-loser-pct-row="3" data-size="27" style="left:935px;top:757px;width:100px;height:36px"></div>
+
+<!-- Row 4 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-loser-name-row="4" data-size="24" style="left:600px;top:840px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-loser-pct-row="4" data-size="27" style="left:935px;top:840px;width:100px;height:36px"></div>
+
+<!-- Row 5 -->
+<div class="layer label sc-bold sc-name sc-white sc-left" data-loser-name-row="5" data-size="24" style="left:600px;top:921px;width:330px;height:36px"></div>
+<div class="layer label sc-bold sc-pct sc-white sc-right" data-loser-pct-row="5" data-size="27" style="left:935px;top:921px;width:100px;height:36px"></div>
+
+<!-- Bottom Summary Counters (in gold badges) -->
+<!-- 1. Profitable Companies -->
+<div class="layer label sc-bold sc-white sc-center sc-counter" data-field="gainers_count" data-size="28" style="left:89px;top:1010px;width:54px;height:42px"></div>
+
+<!-- 2. Losing Companies -->
+<div class="layer label sc-bold sc-white sc-center sc-counter" data-field="losers_count" data-size="28" style="left:402px;top:1010px;width:54px;height:42px"></div>
+
+<!-- 3. Established Companies -->
+<div class="layer label sc-bold sc-white sc-center sc-counter" data-field="unchanged_count" data-size="28" style="left:697px;top:1010px;width:54px;height:42px"></div>
+
+<!-- Data container for input fields -->
+<div id="stockClosingData" style="display:none" aria-hidden="true">
+  <span data-field="gainer_name_0"></span><span data-field="gainer_pct_0"></span>
+  <span data-field="gainer_name_1"></span><span data-field="gainer_pct_1"></span>
+  <span data-field="gainer_name_2"></span><span data-field="gainer_pct_2"></span>
+  <span data-field="gainer_name_3"></span><span data-field="gainer_pct_3"></span>
+  <span data-field="gainer_name_4"></span><span data-field="gainer_pct_4"></span>
+
+  <span data-field="loser_name_0"></span><span data-field="loser_pct_0"></span>
+  <span data-field="loser_name_1"></span><span data-field="loser_pct_1"></span>
+  <span data-field="loser_name_2"></span><span data-field="loser_pct_2"></span>
+  <span data-field="loser_name_3"></span><span data-field="loser_pct_3"></span>
+  <span data-field="loser_name_4"></span><span data-field="loser_pct_4"></span>
+</div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-stock-closing-en.js"></script>
+</body></html>

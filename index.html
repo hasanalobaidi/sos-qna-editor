@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script>
+<script data-inline-src="/sos-qna-editor/public/js/fixed-editor-names.js">window.QNA = window.QNA || {};
+
+window.QNA.fixedEditorNameCategories = [
+  {
+    id: 'management',
+    titleAr: 'الإدارة',
+    titleEn: 'Management',
+    names: [
+      'Admin TEST',
+      'أ. مريم اسحاق',
+      'أ. مها الماس'
+    ]
+  },
+  {
+    id: 'editors',
+    titleAr: 'القسم العربي',
+    titleEn: 'Arabic News Section',
+    names: [
+      'Admin TEST',
+      'أحمد إبراهيم',
+      'أشرف أحمد',
+      'أميرة باي',
+      'أنوار العرفي',
+      'أيمن السخيري',
+      'بديع بن جمعة',
+      'بلال رشيد',
+      'رشيد جراي',
+      'رغد الدحمس',
+      'علي عبدالمقصود',
+      'عمر محمد',
+      'فاتن حسن',
+      'محمد الزعبي',
+      'مريم الرميحي',
+      'منال الطيب',
+      'هند الكبيسي'
+    ]
+  },
+  {
+    id: 'sports',
+    titleAr: 'القسم الرياضي',
+    titleEn: 'Sports News Section',
+    names: [
+      'Admin TEST',
+      'عبدالعزيز جاسم الحمر',
+      'علي محمود صلات',
+      'فهيد سطام الشمري',
+      'محمد عاصم الشيخ',
+      'حصة الساعي',
+      'خلود احمد الحيدر',
+      'شيخة سيف المنصوري',
+      'مريم إبراهيم ال محمود',
+      'معوض حجازي القصاص',
+      'عبدالعزيز محمد شاهين',
+      'احمد القبجي',
+      'محمود الفضلي',
+      'نزار محمد عجيب',
+      'مجتبى عبدالرحمن',
+      'محمد خيري الجامعي',
+      'امجد الفقهاء',
+      'ايمن علي حسب الرسول',
+      'اياد فهمي إبراهيم',
+      'محمد رجب',
+      'محمد الهادي بولعابة',
+      'عادل احمد محمد',
+      'كمال الدين أحمد بخيت'
+    ]
+  },
+  {
+    id: 'english',
+    titleAr: 'القسم الإنجليزي',
+    titleEn: 'English News Section',
+    names: [
+      'Admin TEST',
+      'أحمد زكريا الأمين محمد صالح',
+      'العنود عبدالرحمن الدرهم',
+      'بديع فلاحي',
+      'خالد شوفان الطوالبة',
+      'عبدالعزيز الشافعي',
+      'علاء الدين محمد ادريس',
+      'مريم إسماعيل ساماني',
+      'هديل نعمان',
+      'هناء عبدالماجد محجوب',
+      'هيا طارق النعيمي'
+    ]
+  },
+  {
+    id: 'languages_unit',
+    titleAr: 'قسم وحدة اللغات',
+    titleEn: 'Languages Unit Section',
+    names: [
+      'Admin TEST',
+      'سامر كامرجي / إسباني',
+      'هيثم بن خليفة / إسباني',
+      'إسلام الرياحي / إسباني',
+      'محمد الأمين / إسباني',
+      'أميرة بن رحومة / ألماني',
+      'آمال عبداللاوي / ألماني',
+      'حسن الوافي / ألماني',
+      'تسنيم فؤاد / ألماني',
+      'سندس بن سعيد / ألماني',
+      'مشعل المحمد / روسي',
+      'أحمد ولد المصطف / فرنسي',
+      'آمال بلطي / فرنسي',
+      'أيمن الوافي / فرنسي',
+      'كهينة تابتي / فرنسي',
+      'دلال مناعي / فرنسي'
+    ]
+  },
+  {
+    id: 'economy_section',
+    titleAr: 'قسم الاقتصاد',
+    titleEn: 'Economy Section',
+    names: [
+      'Admin TEST',
+      'عبد الله المراغي',
+      'رشا موفق أبو خالد',
+      'وليد الدرعي',
+      'محمد حمدان النانا',
+      'ولد أحمدسالم محمدن',
+      'نبيل غربي',
+      'طلال الجرمن',
+      'باسم بدري'
+    ]
+  },
+  {
+    id: 'local_section',
+    titleAr: 'قسم المحليات',
+    titleEn: 'Local News Section',
+    names: [
+      'Admin TEST',
+      'عبد الله المراغي',
+      'مازن النعيمي',
+      'محمد الهادي كرموص',
+      'سعيد آل نحيان',
+      'خالد الحمادي',
+      'نبيل عبده أحمد',
+      'ياسين باباسي',
+      'أكرم عبد الحميد',
+      'أحمد الحمادي',
+      'موسى الربايعة',
+      'عبد القادر موسى',
+      'سعيد بو خفة'
+    ]
+  },
+  {
+    id: 'designers',
+    titleAr: 'المصممون',
+    titleEn: 'Designers',
+    names: [
+      'Admin TEST',
+      'محمد شلتوت',
+      'محمد ناصر',
+      'مقداد القاضي',
+      'حسن العبيدي'
+    ]
+  },
+  {
+    id: 'developers',
+    titleAr: 'المطورون',
+    titleEn: 'Developers',
+    names: [
+      'ADMIN حسن العبيدي',
+      'Admin TEST',
+      'IT فراس كتكت'
+    ]
+  }
+];
+
+window.QNA.fixedEditorNames = window.QNA.fixedEditorNameCategories
+  .flatMap(category => category.names);
+
+//# sourceURL=/sos-qna-editor/public/js/fixed-editor-names.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/is-english-editor.js">window.QNA = window.QNA || {};
+
+window.QNA.isEnglishEditor = (name, email) => {
+  const cleanName = String(name || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const cleanMail = String(email || '').replace(/\s+/g, '').trim().toLowerCase();
+
+  const englishEmails = new Set([
+    'ah.zakaria@qna.org.qa',
+    'b.felhi@qna.org.qa',
+    'a.idris@qna.org.qa',
+    'abd.al-shafai@qna.org.qa',
+    'a.aldarhim@qna.org.qa',
+    'm.samani@qna.org.qa',
+    'h.rihan@qna.org.qa',
+    'h.al-nuaimi@qna.org.qa',
+    'k.altawallbeh@qna.org.qa',
+    'h.mahjub@qna.org.qa'
+  ]);
+
+  if (cleanMail && englishEmails.has(cleanMail)) return true;
+
+  if (cleanName === 'admin test' || cleanMail === 'admintest@qna.org.qa') {
+    const selectedCat = (sessionStorage.getItem('qnaSelectedCategoryId') || '').toLowerCase();
+    return selectedCat === 'english';
+  }
+
+  const categories = window.QNA.fixedEditorNameCategories || [];
+  const englishCategory = categories.find(cat => cat.id === 'english');
+  if (!englishCategory || !englishCategory.names) return false;
+
+  return englishCategory.names.some(englishName => {
+    const eName = String(englishName).replace(/\s+/g, ' ').trim().toLowerCase();
+    if (eName === 'admin test') return false;
+    return eName === cleanName || (cleanName && (cleanName.includes(eName) || eName.includes(cleanName)));
+  });
+};
+
+//# sourceURL=/sos-qna-editor/public/js/is-english-editor.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/is-languages-editor.js">(function initLanguagesEditorMatchers() {
+  'use strict';
+
+  window.QNA = window.QNA || {};
+
+  // Single email -> content language map for Languages Unit accounts.
+  // Names and officeAliases are resolved directly from window.QNA.fixedEditorNameCategories ('languages_unit')
+  // so staff names are never duplicated outside fixed-editor-names.js.
+  var EMAIL_TO_LANG = {
+    's.kamerji@qna.org.qa': 'es',
+    'h.benkhalifa@qna.org.qa': 'es',
+    'i.riahi@qna.org.qa': 'es',
+    'm.taleb@qna.org.qa': 'es',
+    'a.rhouma@qna.org.qa': 'de',
+    'a.abdellaoui@qna.org.qa': 'de',
+    'hasan.alwafi@qna.org.qa': 'de',
+    't.hassan@qna.org.qa': 'de',
+    's.bensaid@qna.org.qa': 'de',
+    'm.almohammad@qna.org.qa': 'ru',
+    'a.elmoustaph@qna.org.qa': 'fr',
+    'abalti@qna.org.qa': 'fr',
+    'a.elwafi@qna.org.qa': 'fr',
+    'k.tabti@qna.org.qa': 'fr',
+    'd.mannai@qna.org.qa': 'fr'
+  };
+
+  function findLanguagesCategoryEntry(cleanName) {
+    if (!cleanName) return '';
+    var categories = window.QNA.fixedEditorNameCategories || [];
+    var languagesCategory = null;
+    for (var i = 0; i < categories.length; i += 1) {
+      if (categories[i] && categories[i].id === 'languages_unit') {
+        languagesCategory = categories[i];
+        break;
+      }
+    }
+    if (!languagesCategory || !Array.isArray(languagesCategory.names)) return '';
+    for (var j = 0; j < languagesCategory.names.length; j += 1) {
+      var lName = String(languagesCategory.names[j] || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!lName || lName === 'admin test') continue;
+      var baseAlias = lName.split('/')[0].trim();
+      if (lName === cleanName || (baseAlias && baseAlias === cleanName) || (cleanName.indexOf('/') >= 0 && lName.indexOf(cleanName) >= 0)) {
+        return lName;
+      }
+    }
+    return '';
+  }
+
+  function detectLangFromLabel(text) {
+    if (!text) return '';
+    if (text.indexOf('ألماني') >= 0 || text.indexOf('الماني') >= 0 || text.indexOf('german') >= 0) return 'de';
+    if (text.indexOf('فرنسي') >= 0 || text.indexOf('french') >= 0) return 'fr';
+    if (text.indexOf('إسباني') >= 0 || text.indexOf('اسباني') >= 0 || text.indexOf('spanish') >= 0) return 'es';
+    if (text.indexOf('روسي') >= 0 || text.indexOf('russian') >= 0) return 'ru';
+    return '';
+  }
+
+  window.QNA.isLanguagesEditor = function isLanguagesEditor(name, email) {
+    var cleanName = String(name || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var cleanMail = String(email || '').replace(/\s+/g, '').trim().toLowerCase();
+
+    if (cleanMail && EMAIL_TO_LANG[cleanMail]) return true;
+
+    if (cleanName === 'admin test' || cleanMail === 'admintest@qna.org.qa') {
+      try {
+        var selectedCat = String((typeof sessionStorage !== 'undefined' && sessionStorage.getItem('qnaSelectedCategoryId')) || '').toLowerCase();
+        return selectedCat === 'languages_unit';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    return Boolean(findLanguagesCategoryEntry(cleanName));
+  };
+
+  window.QNA.getLanguagesUnitContentLang = function getLanguagesUnitContentLang(name, email) {
+    var cleanMail = String(email || '').replace(/\s+/g, '').trim().toLowerCase();
+    var cleanName = String(name || '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+    if (cleanMail && EMAIL_TO_LANG[cleanMail]) return EMAIL_TO_LANG[cleanMail];
+
+    var fromDirectLabel = detectLangFromLabel(cleanName);
+    if (fromDirectLabel) return fromDirectLabel;
+
+    var matchedCategoryEntry = findLanguagesCategoryEntry(cleanName);
+    var fromCategoryEntry = detectLangFromLabel(matchedCategoryEntry);
+    if (fromCategoryEntry) return fromCategoryEntry;
+
+    if (cleanName === 'admin test' || cleanMail === 'admintest@qna.org.qa') {
+      try {
+        var saved = String((typeof localStorage !== 'undefined' && localStorage.getItem('qnaContentLang')) || '').toLowerCase();
+        if (saved === 'fr' || saved === 'de' || saved === 'es' || saved === 'ru') return saved;
+      } catch (_) {}
+    }
+
+    return 'de';
+  };
+})();
+
+//# sourceURL=/sos-qna-editor/public/js/is-languages-editor.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/boot/apply-early-ui-direction.js">// Synchronously resolves and applies the section/saved UI language direction (ar/rtl or en/ltr)
+// before First Paint and before editor.js initializes uiLang/contentLang.
+// Delegates section matching to fixed-editor-names.js + is-english-editor.js + is-languages-editor.js (zero duplicated staff lists).
+window.QNA = window.QNA || {};
+
+window.QNA.applyEarlyUiDirection = function applyEarlyUiDirection() {
+  var uiLang = 'ar';
+  var contentLang = 'ar';
+  var foreignLang = '';
+  try {
+    var ls = window.localStorage;
+    var rawProfile = ls ? ls.getItem('qnaEditorProfile') : null;
+    var profile = rawProfile ? JSON.parse(rawProfile) : null;
+    var rawName = profile && profile.name ? String(profile.name).trim() : '';
+    var rawMail = profile && profile.email ? String(profile.email).trim() : '';
+
+    if (rawName || rawMail) {
+      var isLangUnit = Boolean(window.QNA.isLanguagesEditor && window.QNA.isLanguagesEditor(rawName, rawMail));
+      var isEnglishSec = !isLangUnit && Boolean(window.QNA.isEnglishEditor && window.QNA.isEnglishEditor(rawName, rawMail));
+
+      if (isLangUnit) {
+        var detectedForeign = window.QNA.getLanguagesUnitContentLang
+          ? window.QNA.getLanguagesUnitContentLang(rawName, rawMail)
+          : 'de';
+        uiLang = 'en';
+        contentLang = detectedForeign;
+        foreignLang = detectedForeign;
+      } else if (isEnglishSec) {
+        uiLang = 'en';
+        contentLang = 'en';
+      } else {
+        uiLang = 'ar';
+        contentLang = 'ar';
+      }
+
+      if (ls) {
+        ls.setItem('qnaEditorArabicDefault20260701', '1');
+        ls.setItem('qnaEditorLang', uiLang);
+        ls.setItem('qnaContentLang', contentLang);
+      }
+    } else if (ls && ls.getItem('qnaEditorArabicDefault20260701')) {
+      uiLang = ls.getItem('qnaEditorLang') === 'en' ? 'en' : 'ar';
+      if (uiLang === 'en') {
+        var savedContent = String(ls.getItem('qnaContentLang') || '').toLowerCase();
+        if (savedContent === 'fr' || savedContent === 'de' || savedContent === 'es' || savedContent === 'ru') {
+          contentLang = savedContent;
+          foreignLang = savedContent;
+        } else {
+          contentLang = 'en';
+        }
+      }
+    }
+  } catch (_) {
+    uiLang = 'ar';
+    contentLang = 'ar';
+    foreignLang = '';
+  }
+
+  window.QNA.__earlyBootLangState = {
+    uiLang: uiLang,
+    contentLang: contentLang,
+    foreignLang: foreignLang
+  };
+
+  var root = document.documentElement;
+  if (root) {
+    root.lang = uiLang;
+    root.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+  }
+  var syncBody = function () {
+    if (!document.body) return false;
+    document.body.classList.toggle('ui-ar', uiLang === 'ar');
+    document.body.classList.toggle('ui-en', uiLang === 'en');
+    return true;
+  };
+  if (!syncBody() && typeof MutationObserver === 'function' && root) {
+    var obs = new MutationObserver(function () {
+      if (syncBody()) obs.disconnect();
+    });
+    obs.observe(root, { childList: true });
+  }
+  return uiLang;
+};
+
+window.QNA.applyEarlyUiDirection();
+
+//# sourceURL=/sos-qna-editor/public/js/boot/apply-early-ui-direction.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/boot/apply-early-english-shell.js">// Synchronously translates initial shell [data-i18n] nodes, language chips, and #systemUpdateBadge
+// during HTML parsing when the user opens in English/LTR mode, eliminating any brief Arabic text flash.
+window.QNA = window.QNA || {};
+
+window.QNA.applyEarlyEnglishShell = function applyEarlyEnglishShell() {
+  var bootState = (window.QNA && window.QNA.__earlyBootLangState) || null;
+  var uiLang = bootState ? bootState.uiLang : (document.documentElement && document.documentElement.lang);
+  if (uiLang !== 'en') return false;
+
+  var foreignLang = bootState ? String(bootState.foreignLang || '') : '';
+  var FOREIGN_NAMES = {
+    fr: 'الفرنسية',
+    de: 'الألمانية',
+    es: 'الإسبانية',
+    ru: 'الروسية'
+  };
+  var EN = {
+    pwaInstallButton: '📥 Install App',
+    pwaInstallTitle: 'Install QNA Post Editor as a desktop app',
+    template: 'Post Templates:',
+    infographicsLabel: 'Infographics:',
+    exportMethod1: 'Export / Save',
+    experimentalExportTitle: 'Experimental Export',
+    exportMethod2: 'Method 2 · Native (no lib)',
+    exportMethod3: 'Method 3 · Server v2',
+    exportMethod4: 'Method 4 · snapDOM',
+    exportMethod5: 'Method 5 · html2canvas',
+    exportMethod6: 'Method 6 · html-to-image',
+    exportMethod7: 'Method 7 · Server Playwright',
+    exportMethod8: 'Method 8 · Verified snapshot ✓',
+    copyPost: 'Copy Post (Experimental)',
+    exportLocalPng: 'Export (Client-side Canvas)',
+    exportPng: 'Experimental export (Server Puppeteer)',
+    reset: 'Reset',
+    adminMonitor: '📊 QNA Admin Monitor',
+    signOut: 'Sign out',
+    identityTitle: 'User details',
+    identitySubtitle: 'Choose your approved name. Password is required for admin only. Add QNA email only for first registration.',
+    chooseFixedName: 'Choose your name',
+    selectedName: 'Selected:',
+    noneSelected: 'None',
+    workEmail: 'Work email (registration only)',
+    password: 'Password',
+    passwordPlaceholder: 'Password',
+    identityEmailHint: 'Email is required only for first registration. Office-registered users can continue by choosing their name.',
+    continue: 'Continue',
+    dailyConfirmTitle: 'Confirm user details',
+    dailyConfirmGreeting: 'Hello,',
+    fieldName: 'Name:',
+    fieldEmail: 'Email:',
+    dailyConfirmNote: 'This confirmation appears once a day, after 7:00 am',
+    confirmContinue: 'Confirm and continue',
+    signOutNewUser: 'Sign out / register a new user',
+    imageLayoutTitle: 'Image display format:',
+    logoLayout: 'Logo format',
+    defaultLayout: 'Default format',
+    xPostLink: 'X post link',
+    xPostHint: 'imports text and photo',
+    import: 'Import',
+    logosPanelTitle: '🏛️ Logos / Ministries / Other',
+    chooseCategory: 'Choose category...',
+    chooseGovLogo: 'Choose logo...',
+    officialPhotosTitle: '🖼️ Official Photos',
+    officialPhotoActive: '✓ Active',
+    chooseOfficialPhoto: 'Choose official photo...',
+    officialPhotoQualityHint: 'High-resolution official photo',
+    portraitsPanelTitle: '🧑 Officials and leaders',
+    choosePortraitCountry: 'Choose country...',
+    choosePortrait: 'Choose the official...',
+    amirOfficialPhotoTitle: '👑 Amir Official Photo',
+    amirOfficialPhotoActive: '✓ Active',
+    applyAmirOfficialPhoto: 'Insert Amir Official Photo',
+    photo: 'Photo',
+    photoHint: 'drop, paste, or click',
+    dropImage: 'Drop one or more images here',
+    dropImageHint: 'or click to choose · or paste from clipboard',
+    imageUnavailable: 'Image not available',
+    remove: '✕ Delete image',
+    useSuggestedLogo: 'Use suggested logo',
+    chooseLogo: 'Choose another logo',
+    chooseLogoPlaceholder: 'Choose logo...',
+    customLogoHint: 'For a custom logo, paste or drop it in the image box above.',
+    picSize: 'Image size control',
+    photoHeight: 'Frame height',
+    imageFullSize: 'Show Full Image',
+    centerImageVertically: 'Center image vertically',
+    logoVariant: 'QNA Logo color',
+    logoAnabi: 'Anabi',
+    logoWhite: 'White',
+    logoGray: 'Gray',
+    qnaLogoVisibility: 'Show / Hide QNA logo',
+    qnaLogoShow: 'Show',
+    qnaLogoHide: 'Hide',
+    logoEditor: 'Design Studio',
+    swimmingLogosEffect: '✨ QND 2026',
+    superQnaGame: '🎮 Super QNA Adventure',
+    livePreview: 'Live preview · 1080 × 1350',
+    imagePositionX: 'Move image horizontally',
+    imagePosition: 'Move image vertically',
+    alertCropped: 'Parts of the image are not visible',
+    alertLowHeight: 'Image height is low · please review the settings',
+    alertCenterMode: 'Vertical centering mode is on<br>Please use this option as a last resort<br>when people are in shot and the image cannot be cropped',
+    alertLogoProcessing: 'Processing<br>the logo',
+    progressProcessing: 'Processing and saving',
+    progressUploading: 'Uploading the image',
+    betaNotice: 'The post editor is still in its beta stage',
+    contentLanguage: 'Text language (LTR)',
+    contentLanguageHint: 'direction of the post text (LTR)',
+    t2Text: 'Subtitle Text',
+    t2Placeholder: 'Subtitle',
+    t2Size: 'Subtitle font size',
+    t2YOffset: 'Vertical alignment of Subtitle',
+    callerPanelTitle: 'Second party:',
+    callerT1: 'Title',
+    callerT1Placeholder: 'His Excellency',
+    callerT2: 'Name',
+    callerT2Placeholder: 'Full name',
+    callerT3: 'Official position',
+    callerT3Placeholder: 'Official position and country',
+    headline: 'Headline',
+    headlinePlaceholder: 'Write the main headline here...',
+    textSize: 'Main font size',
+    defaultTextSize: 'Default Size 13',
+    lineSpacing: 'Line spacing',
+    headlineYOffset: 'Vertical alignment of Main text',
+    textGap: 'Text gap',
+    openArchivePageText: 'Posts Archive Desk',
+    openInfographicsArchivePageText: 'Infographics Archive Desk',
+    date: 'Date',
+    today: 'Today',
+    templateDisabledTitle: 'Editing not allowed',
+    templateDisabledLine1: 'This post uses a template the administrator has disabled for your section.',
+    templateDisabledLine2: 'It cannot be opened for editing. Please contact the system administrator if you need it.',
+    ok: 'OK',
+    modalLowHeightLine1: 'Image height is low · the image was cropped on both sides',
+    modalLowHeightLine2: 'Please review and adjust the image settings before exporting',
+    modalLowHeightLine3: 'Move the image horizontally or vertically, or change the frame height',
+    modalWarningTitle: 'Warning!',
+    modalCroppedSides: 'The image is cropped on both sides',
+    modalReviewedExport: 'Reviewed / export',
+    modalReturnToEdit: 'Do not export · return to editing',
+    modalLowHeightShort: 'Image height is low',
+    modalEmptySpaceBelow: 'Empty space was left below the image',
+    modalAdjustOrReplace: 'Please adjust the image settings appropriately, or replace the image',
+    modalBigGap: 'There is a large gap between the bottom of the image and the subtitle',
+    modalCannotExport: 'The post cannot be saved or exported!',
+    modalAdjustOrReplaceShort: 'Please adjust the image appropriately, or replace it',
+    modalCheckImageSettings: 'Please check the image settings'
+  };
+
+  var formatEarlyBadgeEn = function (isoStr) {
+    if (!isoStr) return '';
+    var d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return '';
+    try {
+      var formatted = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Qatar',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).format(d);
+      return 'Last System update: ' + formatted;
+    } catch (_) {
+      return '';
+    }
+  };
+
+  var patchElement = function (el) {
+    if (!el || el.nodeType !== 1) return;
+    var ds = el.dataset || {};
+    if (ds.i18n && EN[ds.i18n]) el.textContent = EN[ds.i18n];
+    if (ds.i18nPlaceholder && EN[ds.i18nPlaceholder]) el.placeholder = EN[ds.i18nPlaceholder];
+    if (ds.i18nTitle && EN[ds.i18nTitle]) el.title = EN[ds.i18nTitle];
+    if (ds.i18nHtml && EN[ds.i18nHtml]) el.innerHTML = EN[ds.i18nHtml];
+    if (el.hasAttribute('data-ui-dir')) el.dir = 'ltr';
+    if (ds.langChoice) {
+      el.classList.toggle('is-active', !foreignLang && ds.langChoice === 'en');
+    }
+    if (el.id === 'btnForeignLangToggle' && foreignLang && FOREIGN_NAMES[foreignLang]) {
+      el.classList.add('is-active');
+      var lbl = el.querySelector('.foreign-lang-label');
+      if (lbl) lbl.textContent = 'وحدة اللغات (' + FOREIGN_NAMES[foreignLang] + ')';
+    }
+    if (el.classList && el.classList.contains('foreign-lang-label') && foreignLang && FOREIGN_NAMES[foreignLang]) {
+      el.textContent = 'وحدة اللغات (' + FOREIGN_NAMES[foreignLang] + ')';
+      if (el.parentElement && el.parentElement.id === 'btnForeignLangToggle') {
+        el.parentElement.classList.add('is-active');
+      }
+    }
+    if (el.id === 'systemUpdateBadge') {
+      var bootStamp = ds.bootUpdatedAt
+        || (document.getElementById('brandVersion') && document.getElementById('brandVersion').dataset
+          ? document.getElementById('brandVersion').dataset.bootUpdatedAt
+          : '');
+      var enBadge = formatEarlyBadgeEn(bootStamp);
+      if (enBadge) {
+        el.textContent = enBadge;
+        el.hidden = false;
+      }
+    }
+    if (el.id === 'templateSelect' && el.options && el.options.length === 1 && el.options[0].value === 'post') {
+      el.options[0].textContent = 'General';
+    }
+    if (el.classList && el.classList.contains('content-language-field')) {
+      el.hidden = false;
+    }
+  };
+
+  var patchSubtree = function (node) {
+    if (!node || node.nodeType !== 1) return;
+    patchElement(node);
+    if (!node.querySelectorAll) return;
+    var nodes = node.querySelectorAll(
+      '[data-i18n],[data-i18n-placeholder],[data-i18n-title],[data-i18n-html],[data-ui-dir],[data-lang-choice],#btnForeignLangToggle,.foreign-lang-label,#systemUpdateBadge,#templateSelect,.content-language-field'
+    );
+    for (var i = 0; i < nodes.length; i += 1) {
+      patchElement(nodes[i]);
+    }
+  };
+
+  if (document.body) patchSubtree(document.body);
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    var obs = new MutationObserver(function (records) {
+      for (var r = 0; r < records.length; r += 1) {
+        var added = records[r].addedNodes;
+        for (var j = 0; j < added.length; j += 1) {
+          patchSubtree(added[j]);
+        }
+      }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    var stop = function () {
+      obs.disconnect();
+      if (document.body) patchSubtree(document.body);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', stop, { once: true });
+    } else {
+      stop();
+    }
+  }
+  return true;
+};
+
+window.QNA.applyEarlyEnglishShell();
+
+//# sourceURL=/sos-qna-editor/public/js/boot/apply-early-english-shell.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/sign-in-lock/install-sign-in-required-handler.js">// v3.12.02 — A locked answer (401 + X-QNA-Sign-In-Required) on an open page means nobody is signed in on the server:
+//   editor page (/) → after 2.5 s the server is asked again: still not signed in → the sign-in window is shown in place
+//     (never a reload — no loop; after sign-in the page reloads once with the session, after-cloud-sign-in.js). The wait lets
+//     the editor's own silent re-sign-in finish first (users sign in with name + e-mail only — Hasan: only the admin has a
+//     password), so a user whose sign-in ended is usually signed back in without ever seeing the window.
+//   any other page (archives, admin) → /?next=<this page>, back here after sign-in (at most once per 30 s).
+// Every other answer, and every server without the lock, is untouched. Wraps window.fetch once.
+function installSignInRequiredHandler() {
+  if (typeof window === 'undefined' || typeof window.fetch !== 'function') return false;
+  window.QNA = window.QNA || {};
+  if (window.QNA.signInRequiredHandlerInstalled) return true;
+  window.QNA.signInRequiredHandlerInstalled = true;
+  const original = window.fetch;
+  window.fetch = function fetchWithSignInCheck() {
+    return original.apply(this, arguments).then((res) => {
+      if (!(res && res.status === 401 && res.headers && res.headers.get('X-QNA-Sign-In-Required') === '1')) return res;
+      window.QNA.signInLockRefused = true; // after-cloud-sign-in.js reloads only when something was really refused
+      if (window.location.pathname === '/') {
+        if (!window.QNA.signInCheckPending) {
+          window.QNA.signInCheckPending = true;
+          setTimeout(() => {
+            original('/api/editor', { cache: 'no-store' }).then((r) => r.json()).catch(() => null).then((data) => {
+              window.QNA.signInCheckPending = false;
+              if (data && data.known) return;
+              const gate = document.getElementById('identityGate');
+              if (gate && gate.hidden) gate.hidden = false;
+            });
+          }, 2500);
+        }
+        return res;
+      }
+      let last = 0;
+      try { last = Number(sessionStorage.getItem('qnaSignInRedirectAt') || 0); } catch (_) {}
+      if (Date.now() - last > 30000) {
+        try { sessionStorage.setItem('qnaSignInRedirectAt', String(Date.now())); } catch (_) {}
+        window.location.href = `/?next=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`;
+      }
+      return res;
+    });
+  };
+  return true;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.installSignInRequiredHandler = installSignInRequiredHandler;
+  installSignInRequiredHandler();
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = installSignInRequiredHandler;
+
+//# sourceURL=/sos-qna-editor/public/js/sign-in-lock/install-sign-in-required-handler.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/sign-in-lock/after-cloud-sign-in.js">// v3.12.02 — Called by the editor right after a successful sign-in (the sign-in window — NOT the 7 am «continue» window,
+// which stays exactly as it was). Only when the sign-in lock is ON and something on this page was really refused before
+// sign-in (templates / data loaded while signed out) does the page reload once — or go to the page the visitor asked for
+// (/?next=/infographics-archive …, same site only). Lock off / local / nothing refused: does nothing.
+async function afterCloudSignIn() {
+  const next = new URLSearchParams(window.location.search).get('next') || '';
+  if (!(window.QNA && window.QNA.signInLockRefused) && !next) return false;
+  try {
+    const res = await fetch(`/api/editor?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.headers.get('X-QNA-Sign-In-Lock') !== 'on') return false;
+    const data = await res.json().catch(() => null);
+    if (!data || !data.known) return false;
+    if (/^\/(?!\/)[^\s]*$/.test(next)) window.location.href = next;
+    else window.location.reload();
+    return true;
+  } catch (error) {
+    console.warn('[QNA] after sign-in check failed:', error);
+    return false;
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.afterCloudSignIn = afterCloudSignIn;
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = afterCloudSignIn;
+
+//# sourceURL=/sos-qna-editor/public/js/sign-in-lock/after-cloud-sign-in.js
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1f3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="QNA Editor">
+<title>QNA Post Editor</title>
+<link rel="manifest" href="/sos-qna-editor/public/manifest.webmanifest?v=20260720_v113_1">
+<link rel="icon" href="/sos-qna-editor/public/qna-logo.jpeg?v=20260704_qna_icon_1" type="image/jpeg">
+<link rel="apple-touch-icon" href="/sos-qna-editor/public/qna-logo.jpeg?v=20260704_qna_icon_1">
+<link rel="stylesheet" href="/sos-qna-editor/public/__bundle/editor-styles.css?v=cc569f11a9c2">
+<link rel="preload" href="/sos-qna-editor/public/editor.js?v=f68537e74ad4" as="script" fetchpriority="high">
+<link rel="preload" href="/sos-qna-editor/public/__bundle/editor-features-1.js?v=00d201c9a1d1" as="script">
+<link rel="preload" href="/sos-qna-editor/public/__bundle/editor-features-2.js?v=2b7e7990c4fd" as="script">
+<link rel="preload" href="/sos-qna-editor/public/__bundle/editor-features-3.js?v=c361498a1368" as="script">
+<link rel="preload" href="/sos-qna-editor/public/__bundle/editor-features-4.js?v=927a70f0430d" as="script">
+<link rel="preload" href="/sos-qna-editor/public/__bundle/editor-features-5.js?v=e30a2fe94da4" as="script">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/clamp-text-size.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/amir-post/clamp-main-text-size-for-template.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/process-un-logo-image.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/is-un-template-name.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/new-post-template/is-un-news-blue-based.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/new-post-template/is-new-post-template.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/new-post-template/resolve-new-post-template-photo.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/create-un-dotted-line-layer.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/filter-un-text.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/resolve-un-auto-photo-height.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/collect-generated-fields-payload.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/image-editor/to-western-digits.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/get-generated-field-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/get-pending-generated-fields.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/fit-image-y-slider-to-frame.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/show-fitted-field-sizes.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/harvest-generated-field-dom-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/reset-generated-field-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/sync-generated-fields-on-language-change.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/trim-and-remove-white-logo.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/calculate-un-headline-metrics.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/un-group/calculate-un-smart-photo-height.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/strip-shadowing-generated-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/get-generated-slot-canvas-rect.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/generated-template/list-declared-field-names.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/image-editor/remove-white-from-image-data.js">
+</head>
+<body class="ui-ar">
+<script data-inline-src="/sos-qna-editor/public/js/splash/should-show-national-day-splash.js">if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+}
+
+// National Day opening splash (Hasan, 2026-12-01): decides whether the 5-second splash plays.
+// Shows only inside the date window, 10–20 Dec 2026 Qatar time, once per browser tab, never inside an iframe
+// (hidden render frames) or an automated browser (tests). `?splash=1` forces it, `?splash=0` hides it.
+// env = { nowMs, search, inIframe, webdriver, alreadySeen }
+((typeof window !== 'undefined' && window.QNA) || (typeof module !== 'undefined' ? module : {})).shouldShowNationalDaySplash = function shouldShowNationalDaySplash(env) {
+  const e = env || {};
+  const params = new URLSearchParams(e.search || '');
+  if (params.get('splash') === '0') return false;
+  if (e.inIframe) return false;
+  if (params.get('splash') === '1') return true;
+  if (e.webdriver) return false;
+  if (e.alreadySeen) return false;
+  const START_MS = Date.parse('2026-12-10T00:00:00+03:00'); // Hasan 2026-12-01: start on 10 Dec
+  const END_MS = Date.parse('2026-12-21T00:00:00+03:00'); // last day shown: 20 Dec
+  const now = Number(e.nowMs);
+  return Number.isFinite(now) && now >= START_MS && now < END_MS;
+};
+
+if (typeof module !== 'undefined' && module.exports && module.shouldShowNationalDaySplash) {
+  module.exports = module.shouldShowNationalDaySplash;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/splash/should-show-national-day-splash.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/splash/build-national-day-splash.js">window.QNA = window.QNA || {};
+
+// National Day opening splash: builds the overlay (sky, stars, fireworks canvas, Doha skyline with Lusail's Katara Towers (L1) in Anabi/white/black tones
+// + reflection, white QNA logo, «أنتم ذخر الوطن» slogan, skip hint) and adds it to <body>.
+// Images load only when the splash is shown. Returns { root, canvas }.
+window.QNA.buildNationalDaySplash = function buildNationalDaySplash() {
+  const SKYLINE = '/sos-qna-editor/public/splash/doha-lusail-skyline-l1.webp?v=20261201_nd8';
+  const root = document.createElement('div');
+  root.id = 'qna-nd-splash';
+  root.setAttribute('aria-hidden', 'true');
+  root.innerHTML =
+    '<svg class="qnd-stars" viewBox="0 0 100 60" preserveAspectRatio="none"><path fill="#FFFFFF"></path></svg>' +
+    '<canvas class="qnd-fw"></canvas>' +
+    '<div class="qnd-reflect"><img alt="" src="' + SKYLINE + '"></div>' +
+    '<div class="qnd-water"></div>' +
+    '<div class="qnd-skyline"><img alt="" src="' + SKYLINE + '"></div>' +
+    '<div class="qnd-brand">' +
+      '<div class="qnd-glow"><div class="qnd-logo"></div></div>' +
+      '<div class="qnd-glow qnd-glow-wide"><div class="qnd-slogan"></div></div>' +
+    '</div>' +
+    '<div class="qnd-skip">حرّك الماوس للمتابعة</div>';
+
+  let seed = 2026;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  let d = '';
+  for (let i = 0; i < 70; i++) {
+    const x = (rnd() * 100).toFixed(2), y = (rnd() * 60).toFixed(2), r = (0.08 + rnd() * 0.14).toFixed(3);
+    d += 'M' + x + ' ' + y + 'm-' + r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 -' + (2 * r) + ' 0';
+  }
+  root.querySelector('.qnd-stars path').setAttribute('d', d);
+
+  document.body.appendChild(root);
+  return { root, canvas: root.querySelector('.qnd-fw') };
+};
+
+//# sourceURL=/sos-qna-editor/public/js/splash/build-national-day-splash.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/splash/run-splash-fireworks.js">window.QNA = window.QNA || {};
+
+// National Day splash: plays the fixed fireworks show (9 bursts, white + Anabi shades) on one canvas,
+// repeating it every 4.2 s for `seconds`, then stops (the canvas fades clear). Seeded random. Returns stop().
+window.QNA.runSplashFireworks = function runSplashFireworks(canvas, seconds) {
+  const ctx = canvas.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  const resize = () => {
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const PALETTE = ['#FFFFFF', '#D9577E', '#B8325A', '#8A1538', '#FFFFFF'];
+  // [launch s, x 0..1, burst height 0..1, colour, size] — bursts after 1.8 s stay at the sides (logo/slogan in the middle)
+  const SHOW = [[0.35, .24, .30, 1, 1], [0.7, .76, .26, 2, 1.1], [0.95, .62, .44, 0, 1.15], [1.6, .16, .32, 3, 1],
+    [2.05, .84, .30, 1, 1.05], [2.6, .12, .22, 4, .95], [2.9, .88, .20, 0, 1], [3.3, .22, .38, 2, .9], [3.6, .78, .36, 1, .9]];
+  const rockets = [], parts = [];
+  let fired = 0, t0 = 0, raf = 0, stopped = false;
+
+  const burst = (x, y, color, size) => {
+    const n = Math.round(90 * size);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + rnd() * 0.2;
+      const s = (1.9 + rnd() * 2.4) * size * Math.min(W, 1400) / 700;
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: 0.012 + rnd() * 0.01, c: rnd() < 0.2 ? '#FFFFFF' : color });
+    }
+  };
+
+  const tick = (now) => {
+    if (stopped) return;
+    if (!t0) t0 = now;
+    const t = (now - t0) / 1000;
+    const CYCLE = 4.2;
+    let launchAt;
+    while ((launchAt = SHOW[fired % SHOW.length][0] + Math.floor(fired / SHOW.length) * CYCLE) <= t && t < seconds - 1.5) {
+      const [, fx, fy, ci, sz] = SHOW[fired++ % SHOW.length];
+      if (t - launchAt > 1) continue; // tab was in the background: skip missed bursts, no pile-up
+      rockets.push({ x: fx * W, y: H * 0.78, ty: fy * H, c: PALETTE[ci], sz });
+    }
+    ctx.globalCompositeOperation = 'destination-out';   // fade the last frame → trails
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';       // true palette colours (no pink/white hot spots)
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.y -= Math.max(4, (r.y - r.ty) * 0.09);
+      ctx.globalAlpha = 1; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(r.x - 1, r.y, 2, 6);
+      if (r.y - r.ty < 6) { burst(r.x, r.y, r.c, r.sz); rockets.splice(i, 1); }
+    }
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vx *= 0.975; p.vy = p.vy * 0.975 + 0.035; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      if (p.life <= 0) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; }
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = p.life * 0.22; ctx.fillRect(p.x - 3.5, p.y - 3.5, 7, 7);   // soft glow
+      ctx.globalAlpha = p.life;        ctx.fillRect(p.x - 1.6, p.y - 1.6, 3.2, 3.2); // core
+    }
+    ctx.globalAlpha = 1;
+    if (t < seconds || parts.length || rockets.length) raf = requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, W, H);
+  };
+  raf = requestAnimationFrame(tick);
+
+  return function stop() {
+    stopped = true;
+    cancelAnimationFrame(raf);
+    window.removeEventListener('resize', resize);
+  };
+};
+
+//# sourceURL=/sos-qna-editor/public/js/splash/run-splash-fireworks.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/splash/show-national-day-splash.js">window.QNA = window.QNA || {};
+
+// National Day splash (Hasan, 2026-12-01): Doha skyline, fireworks, QNA logo, «أنتم ذخر الوطن».
+// mode 'open'   = when the editor opens (once per tab, 10–20 Dec);
+// mode 'idle'   = after 5 minutes idle, instead of the magic QNA logos (10–20 Dec);
+// mode 'button' = the sidebar «QND 2026» button (any day).
+// The last two are called from install-magic-qna-cursor-trail.js. The splash stays on screen until the
+// user moves the mouse / clicks / types / scrolls / touches, then fades out over 3 s (editor usable at once).
+// Returns true when the splash is shown (or already on screen), false otherwise.
+window.QNA.showNationalDaySplash = function showNationalDaySplash(mode) {
+  const old = document.getElementById('qna-nd-splash');
+  if (old && !old.classList.contains('qnd-end')) return true;
+  let inIframe = true;
+  try { inIframe = window.self !== window.top; } catch (_) {}
+  let show = false;
+  if (mode === 'button') {
+    show = !inIframe;
+  } else {
+    let seen = false;
+    try { seen = mode !== 'idle' && sessionStorage.getItem('qnaNationalDaySplashSeen') === '1'; } catch (_) {}
+    show = window.QNA.shouldShowNationalDaySplash({
+      nowMs: Date.now(), search: location.search, inIframe, webdriver: navigator.webdriver === true, alreadySeen: seen,
+    });
+  }
+  if (!show || !document.body) return false;
+  if (mode === 'open') { try { sessionStorage.setItem('qnaNationalDaySplashSeen', '1'); } catch (_) {} }
+  if (old) old.remove(); // a splash still fading out is replaced by the new one
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { root, canvas } = window.QNA.buildNationalDaySplash();
+  const stop = reduced ? () => {} : window.QNA.runSplashFireworks(canvas, 60); // fireworks repeat for 60 s, then the scene stays still
+  const shownAt = Date.now();
+  // ignore movement at first: page still loading (open/idle), or the hand that just clicked the button
+  const graceMs = mode === 'button' ? 4000 : 1500;
+  // a click (Hasan, 2026-12-01: «one click is enough») closes it at once — no waiting time for clicks
+  const EVENTS = ['mousemove', 'keydown', 'wheel', 'scroll', 'touchstart', 'pointerdown'];
+  let done = false;
+  function onActivity(e) {
+    const isClick = e && e.type === 'pointerdown';
+    if (done || (!isClick && Date.now() - shownAt < graceMs)) return;
+    done = true;
+    EVENTS.forEach((ev) => window.removeEventListener(ev, onActivity, true));
+    root.classList.add('qnd-end');
+    if (isClick) { // the closing click must not press anything in the editor underneath
+      root.classList.add('qnd-catch-click');
+      setTimeout(() => root.classList.remove('qnd-catch-click'), 450);
+    }
+    setTimeout(() => { stop(); root.remove(); }, 3050);
+  }
+  EVENTS.forEach((ev) => window.addEventListener(ev, onActivity, { capture: true, passive: true }));
+  return true;
+};
+
+if (document.body) window.QNA.showNationalDaySplash('open');
+
+//# sourceURL=/sos-qna-editor/public/js/splash/show-national-day-splash.js
+</script>
+
+<header class="topbar">
+  <div class="topbar-main">
+    <div class="brand-block">
+      <img class="brand-logo" src="/sos-qna-editor/public/qna-logo-ui.png" width="105" height="94" alt="QNA Logo"><!-- v3.13.42: 300 px copy for the header (was the 1024 px / 128 KB original) -->
+      <div class="brand-details">
+        <div class="brand-title-row">
+          <span class="brand-version" id="brandVersion" data-boot-version="3.14.136" data-boot-updated-at="2026-12-09T11:08:03+03:00">v3.14.136</span>
+          <span class="brand-name">QNA Post Editor</span>
+        </div>
+        <a id="betaModeLink" class="beta-mode-link" href="https://qna-editor-beta.onrender.com" target="_blank" rel="noopener" data-admin-only="true" hidden>Beta 🧪</a>
+        <button id="btnInstallPwa" class="btn btn-pwa-install" data-i18n="pwaInstallButton" data-i18n-title="pwaInstallTitle" title="تثبيت محرر منشورات قنا كتطبيق على سطح المكتب">📥 تثبيت التطبيق</button>
+        <div class="system-update-badge" id="systemUpdateBadge">آخر تحديث للنظام: اليوم 9 ديسمبر 2026، 11:08 ص</div>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <!-- Upper Row: Post + Infographics template menus (language moved to the lower row in v3.10.48) -->
+      <div class="topbar-row topbar-row-templates" id="topbarRowTemplates">
+        <label class="template-picker">
+          <span class="template-picker-label" data-i18n="template">قوالب المنشورات:</span>
+          <select id="templateSelect">
+            <option value="post">POST</option>
+          </select>
+        </label>
+
+      </div>
+
+      <!-- Lower Row: Save/Export & Reset Actions (Always beside each other on the same line, below templates) -->
+      <div class="topbar-row topbar-row-actions" id="topbarRowActions">
+        <div class="topbar-actions">
+          <div id="experimentalFormat" class="format-picker" role="group" aria-label="Export format">
+            <button type="button" class="chip is-active" data-exp-format="png">PNG</button>
+            <button type="button" class="chip" data-exp-format="jpg">JPG</button>
+            <button type="button" class="chip" data-exp-format="webp">WebP</button>
+          </div>
+
+          <button id="btnExportMethod1" class="btn btn-anabi" data-i18n="exportMethod1">تصدير / حفظ</button>
+          
+          <div class="experimental-submenu" style="display: none !important;" hidden>
+            <button type="button" id="btnToggleExperimental" class="btn btn-submenu-toggle">
+              <span data-i18n="experimentalExportTitle">تصدير تجريبي</span>
+              <span class="submenu-arrow">▼</span>
+            </button>
+            <div id="experimentalSubmenuContent" class="submenu-content" style="display: none;">
+              <button id="btnExportMethod2" class="btn btn-ghost" data-i18n="exportMethod2">Method 2 · Native (no lib)</button>
+              <button id="btnExportMethod3" class="btn btn-ghost" data-i18n="exportMethod3">Method 3 · Server v2</button>
+              <button id="btnExportMethod4" class="btn btn-ghost" data-i18n="exportMethod4">Method 4 · snapDOM</button>
+              <button id="btnExportMethod5" class="btn btn-ghost" data-i18n="exportMethod5">Method 5 · html2canvas</button>
+              <button id="btnExportMethod6" class="btn btn-ghost" data-i18n="exportMethod6">Method 6 · html-to-image</button>
+              <button id="btnExportMethod7" class="btn btn-ghost" data-i18n="exportMethod7">Method 7 · Server Playwright</button>
+              <button id="btnExportMethod8" class="btn btn-ghost" data-i18n="exportMethod8">Method 8 · Verified snapshot ✓</button>
+              
+              <hr class="submenu-divider">
+              
+              <button id="btnCopyImage" class="btn btn-ghost" data-i18n="copyPost">Copy Post</button>
+              <button id="btnExportLocal" class="btn btn-ghost" data-i18n="exportLocalPng">Export</button>
+              <button id="btnExport" class="btn btn-ghost" data-i18n="exportPng">Experimental export</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider between export and reset -->
+        <div class="topbar-divider"></div>
+
+        <!-- v3.10.48: language control moved between «تصدير / حفظ» and «تفريغ الحقول» (Hasan) -->
+        <!-- Language Picker -->
+        <div class="language-picker" role="group" aria-label="Interface language">
+          <button type="button" class="chip" data-lang-choice="en">English</button>
+          <button type="button" class="chip is-active" data-lang-choice="ar">العربية</button>
+
+          <!-- Foreign Languages Unit Dropdown (وحدة اللغات) -->
+          <div class="foreign-lang-dropdown" id="foreignLangDropdown">
+            <button type="button" id="btnForeignLangToggle" class="chip foreign-lang-toggle" aria-expanded="false">
+              <span class="foreign-lang-label">وحدة اللغات</span>
+              <span class="dropdown-arrow">▼</span>
+            </button>
+            <div id="foreignLangMenu" class="foreign-lang-menu" style="display: none;">
+              <button type="button" class="foreign-lang-item" data-foreign-lang="fr">الفرنسية (French)</button>
+              <button type="button" class="foreign-lang-item" data-foreign-lang="de">الألمانية (German)</button>
+              <button type="button" class="foreign-lang-item" data-foreign-lang="es">الإسبانية (Spanish)</button>
+              <button type="button" class="foreign-lang-item" data-foreign-lang="ru">الروسية (Russian)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider between language and reset -->
+        <div class="topbar-divider"></div>
+
+        <!-- Reset Button -->
+        <button id="btnReset" class="btn btn-anabi topbar-reset" data-i18n="reset">تفريغ الحقول / منشور جديد</button>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <a id="adminMonitorLink" class="admin-monitor-link" href="/admin" target="_blank" rel="noopener" data-admin-only="true" data-i18n="adminMonitor" hidden>📊 لوحة تحكم الإدارة</a>
+      <span id="editorWelcome" class="editor-welcome"></span>
+      <div id="signedInBanner" class="signed-in-banner" hidden>
+        <strong id="signedInName"></strong>
+        <button type="button" id="signOutBtn" class="sign-out-btn" data-i18n="signOut">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="identityGate" class="identity-gate" hidden>
+  <form id="identityForm" class="identity-card">
+    <div class="identity-title" data-i18n="identityTitle">User details</div>
+    <div class="identity-subtitle" data-i18n="identitySubtitle">Enter your name and QNA work email to continue.</div>
+    <fieldset class="identity-name-fieldset">
+      <legend class="field-label" data-i18n="chooseFixedName">Choose your name</legend>
+      <div id="identityNameCategories" class="identity-name-categories" data-ui-dir></div>
+      <input type="hidden" id="identityName" required>
+      <div class="identity-selected-name">
+        <span data-i18n="selectedName">Selected:</span>
+        <strong id="identitySelectedName" data-i18n="noneSelected">None</strong>
+      </div>
+    </fieldset>
+    <label class="field-label" for="identityEmail" data-i18n="workEmail">Work email</label>
+    <input type="email" id="identityEmail" autocomplete="email" placeholder="name@qna.org.qa">
+    <div id="identityPasswordRow" class="identity-password-row" hidden>
+      <label class="field-label" for="identityPassword" data-i18n="password">Password</label>
+      <input type="password" id="identityPassword" autocomplete="current-password" placeholder="Password" data-i18n-placeholder="passwordPlaceholder">
+    </div>
+    <div class="identity-hint" data-i18n="identityEmailHint">Email is required only for first registration. Office-registered users can continue by choosing their name.</div>
+    <div id="identityError" class="identity-error"></div>
+    <div class="identity-actions-row">
+      <button class="btn btn-primary" type="submit" data-i18n="continue">Continue</button>
+      <button class="btn btn-ghost new-user-trigger-btn" type="button" id="btnNewUserRegister">➕ مستخدم جديد (غير مدرج في القائمة)</button>
+    </div>
+  </form>
+</div>
+
+<div id="newUserGate" class="identity-gate new-user-gate" hidden>
+  <form id="newUserForm" class="identity-card new-user-card" dir="rtl">
+    <div class="identity-title">تسجيل مستخدم جديد</div>
+    <div class="identity-subtitle">يرجى إدخال اسمك الكامل باللغة العربية وبريدك الإلكتروني الرسمي التابع لوكالة الأنباء القطرية.</div>
+    <label class="field-label" for="newUserNameAr">الاسم باللغة العربية</label>
+    <input type="text" id="newUserNameAr" placeholder="مثال: أحمد علي المحمود" required autocomplete="name">
+    <label class="field-label" for="newUserEmail">البريد الإلكتروني الرسمي (@qna.org.qa)</label>
+    <input type="email" id="newUserEmail" placeholder="name@qna.org.qa" required autocomplete="email">
+    <div class="identity-hint">ملاحظة: يُقبل فقط البريد الإلكتروني الرسمي المنتهي بـ @qna.org.qa. لا تتطلب هذه العملية كلمة مرور.</div>
+    <div id="newUserError" class="identity-error"></div>
+    <div class="new-user-actions-row">
+      <button class="btn btn-primary" type="submit">تسجيل وتأكيد الدخول</button>
+      <button class="btn btn-ghost" type="button" id="btnCancelNewUser">رجوع لقائمة الأسماء</button>
+    </div>
+  </form>
+</div>
+
+<div id="dailyConfirmationGate" class="identity-gate daily-confirmation-gate" hidden>
+  <form id="dailyConfirmationForm" class="identity-card daily-confirmation-card" data-ui-dir>
+    <div class="identity-title" data-i18n="dailyConfirmTitle">Confirm user details</div>
+    <div class="daily-confirmation-message">
+      <p data-i18n="dailyConfirmGreeting">Hello,</p>
+      <div class="daily-confirmation-profile">
+        <div><span data-i18n="fieldName">Name:</span> <strong id="dailyConfirmationName"></strong></div>
+        <div><span data-i18n="fieldEmail">Email:</span> <strong id="dailyConfirmationEmail"></strong></div>
+      </div>
+      <p data-i18n="dailyConfirmNote">This confirmation appears once a day, after 7:00 am</p>
+    </div>
+    <div id="dailyConfirmationPasswordRow" class="identity-password-row" hidden>
+      <label class="field-label" for="dailyConfirmationPassword" data-i18n="password">Password</label>
+      <input type="password" id="dailyConfirmationPassword" autocomplete="current-password" placeholder="Password" data-i18n-placeholder="passwordPlaceholder">
+    </div>
+    <div id="dailyConfirmationError" class="identity-error"></div>
+    <button class="btn btn-primary" type="submit" data-i18n="confirmContinue">Confirm and continue</button>
+    <button class="btn btn-ghost daily-confirmation-signout" type="button" id="dailyConfirmationSignOut" data-i18n="signOutNewUser">Sign out / register a new user</button>
+  </form>
+</div>
+
+<main class="layout">
+  <!-- RIGHT SIDEBAR: Image Settings (first child, renders on right in RTL) -->
+  <aside class="panel panel-image-settings">
+
+    
+    <section class="field" id="logoLayoutToggleRow" data-ui-dir style="display: none; align-items: center; justify-content: space-between; border: 1px solid var(--qna-maroon); border-radius: 12px; padding: 16px; margin-bottom: 22px; background: rgba(135, 25, 67, 0.02);">
+      <span style="font-size: 13px; font-weight: bold; color: var(--qna-maroon); margin: 0;" data-i18n="imageLayoutTitle">Image display format:</span>
+      <div style="display: flex; gap: 4px; background: #e4e4e9; padding: 3px; border-radius: 8px;">
+        <button type="button" id="btnToggleLogoMode" class="btn btn-sm" style="padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s;" data-i18n="logoLayout">Logo format</button>
+        <button type="button" id="btnToggleDefaultMode" class="btn btn-sm" style="padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s;" data-i18n="defaultLayout">Default format</button>
+      </div>
+    </section>
+
+    <section class="field" id="xPostSection">
+      <label class="field-label" for="xPostInput">
+        <span data-i18n="xPostLink">رابط منشور X</span>
+        <span class="field-hint" data-i18n="xPostHint">استيراد النص والصورة</span>
+      </label>
+      <div class="x-import-row">
+        <input type="text" id="xPostInput" dir="ltr" placeholder="https://x.com/.../status/...">
+        <button class="btn btn-ghost btn-sm" id="btnImportX" data-i18n="import">استيراد</button>
+      </div>
+      <div id="xImageChoices" class="x-image-choices"></div>
+    </section>
+
+    <!-- Government Logos Panel (Anabi Rectangle) -->
+    <section class="field government-logos-section" id="governmentLogosSection" style="border: 2px solid var(--qna-maroon); border-radius: 12px; padding: 16px; margin-bottom: 22px; background: rgba(122, 31, 61, 0.03);">
+      <label class="field-label" style="font-weight: bold; color: var(--qna-maroon); margin-bottom: 12px; font-size: 13.5px; display: flex; align-items: center; gap: 6px;">
+        <span data-i18n="logosPanelTitle">🏛️ الشعارات / الوزارات / أخرى</span>
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <select id="govCategorySelect" style="width: 100%; border: 1px solid #cfcfd6; border-radius: 8px; padding: 8px; font-size: 13.5px;">
+          <option value="" data-i18n="chooseCategory">اختر التصنيف...</option>
+        </select>
+        <select id="govLogoSelect" style="width: 100%; border: 1px solid #cfcfd6; border-radius: 8px; padding: 8px; font-size: 13.5px;" disabled>
+          <option value="" data-i18n="chooseGovLogo">اختر الشعار...</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Official Photos Panel (الصور الرسمية) -->
+    <section class="field official-photos-section" id="officialPhotosSection" hidden style="display:none; border: 2px solid var(--qna-maroon); border-radius: 12px; padding: 16px; margin-bottom: 22px; background: rgba(122, 31, 61, 0.03);">
+      <label class="field-label" style="font-weight: bold; color: var(--qna-maroon); margin-bottom: 12px; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between;">
+        <span data-i18n="officialPhotosTitle">🖼️ الصور الرسمية</span>
+        <span id="officialPhotoActiveBadge" class="chip is-active" style="display: none; background: #8a1538; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 6px;" data-i18n="officialPhotoActive">✓ مفعلة</span>
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <select id="officialPhotoSelect" style="width: 100%; border: 1px solid #cfcfd6; border-radius: 8px; padding: 8px; font-size: 13.5px;">
+          <option value="" data-i18n="chooseOfficialPhoto">اختر الصورة الرسمية...</option>
+        </select>
+        <div id="officialPhotoPreviewBox" style="display: none; align-items: center; gap: 12px; background: #ffffff; padding: 10px; border-radius: 8px; border: 1px solid rgba(135, 25, 67, 0.15);">
+          <img id="officialPhotoThumbnail" alt="معاينة الصورة الرسمية" width="84" height="50" style="width: 84px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; box-shadow: 0 1px 4px rgba(0,0,0,0.1);">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
+            <span id="officialPhotoNameLabel" style="font-weight: bold; font-size: 13px; color: #111;"></span>
+            <span style="font-size: 11px; color: #666;" data-i18n="officialPhotoQualityHint">صورة رسمية عالية الدقة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portraits of officials and leaders, for the phone call templates only. Hidden for every
+         other template by apply-portrait-picker-availability.js: their image is a news picture
+         or a logo, and a portrait would land in a frame never meant for one. -->
+    <section class="field" id="portraitPickerSection" hidden>
+      <label class="field-label" style="font-weight: bold; color: var(--qna-maroon); margin-bottom: 12px; font-size: 13.5px; display: flex; align-items: center; gap: 6px;">
+        <span data-i18n="portraitsPanelTitle">🧑 مسؤولون وقادة</span>
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <select id="portraitCountrySelect" style="width: 100%; border: 1px solid #cfcfd6; border-radius: 8px; padding: 8px; font-size: 13.5px;">
+          <option value="" data-i18n="choosePortraitCountry">اختر الدولة...</option>
+        </select>
+        <select id="portraitPersonSelect" style="width: 100%; border: 1px solid #cfcfd6; border-radius: 8px; padding: 8px; font-size: 13.5px;" disabled>
+          <option value="" data-i18n="choosePortrait">اختر المسؤول...</option>
+        </select>
+        <!-- Faces for the chosen country. A native <select> cannot draw images in its options,
+             so the preview sits beside it and the two stay in sync. -->
+        <div id="portraitThumbnails" class="portrait-thumbnails" hidden></div>
+      </div>
+    </section>
+
+    <!-- UN Amir Official Photo Section (UN Amir Post only) -->
+    <section class="field un-ameer-official-photo-section" id="unAmeerOfficialPhotoSection" data-template-control="un-ameer-official-photo" style="border: 2px solid var(--qna-maroon); border-radius: 12px; padding: 14px; margin-bottom: 22px; background: rgba(122, 31, 61, 0.03);" hidden>
+      <label class="field-label" style="font-weight: bold; color: var(--qna-maroon); margin-bottom: 10px; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between;">
+        <span data-i18n="amirOfficialPhotoTitle">👑 الصورة الرسمية لسمو الأمير</span>
+        <span id="amirOfficialPhotoActiveBadge" class="chip is-active" style="display: none; background: #8a1538; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 6px;" data-i18n="amirOfficialPhotoActive">✓ مفعلة</span>
+      </label>
+      <div style="display: flex; gap: 12px; align-items: center; background: #ffffff; padding: 10px; border-radius: 8px; border: 1px solid rgba(135, 25, 67, 0.15);">
+        <img src="/sos-qna-editor/gov-logos-static/%D8%B5%D9%88%D8%B1%20%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%85%D9%8A%D8%B1%20%D8%B1%D8%B3%D9%85%D9%8A%D8%A9.jpeg" loading="lazy" decoding="async" width="84" height="50" alt="صورة سمو الأمير الرسمية" style="width: 84px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; box-shadow: 0 1px 4px rgba(0,0,0,0.1);">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
+          <span style="font-weight: bold; font-size: 13px; color: #111;">الامير رسمية</span>
+          <span style="font-size: 11px; color: #666;">1600 × 913 px · جودة عالية</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-anabi" id="btnApplyAmirOfficialPhoto" style="width: 100%; margin-top: 10px; padding: 9px 14px; font-size: 13px; font-weight: bold; border-radius: 8px; justify-content: center; cursor: pointer;">
+        <span data-i18n="applyAmirOfficialPhoto">إدراج الصورة الرسمية لسمو الأمير</span>
+      </button>
+    </section>
+
+    <!-- v3.14.56: the picture controls in one frame, same style as «خيارات عرض الصورة» below -->
+    <section class="field image-section-frame" style="border: 2px solid var(--qna-maroon); border-radius: 12px; padding: 14px; margin-bottom: 14px; background: rgba(122, 31, 61, 0.03);">
+      <label class="field-label">
+        <span data-i18n="photo">الصورة</span>
+        <span class="field-hint" data-i18n="photoHint">اسحب، الصق، أو اضغط</span>
+      </label>
+      <div id="dropZone" class="dropzone">
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple hidden>
+        <div class="dropzone-inner">
+          <div class="dropzone-icon">📷</div>
+          <div class="dropzone-text"><span data-i18n="dropImage">ضع صورة واحدة أو أكثر</span><br><span data-i18n="dropImageHint">أو اضغط للاختيار · أو الصق من الحافظة</span></div>
+        </div>
+        <img id="thumb" class="dropzone-thumb" style="display:none">
+        <span id="thumbSizeBadge" class="image-size-badge" hidden></span>
+        <div id="imageUnavailableMsg" class="image-unavailable-msg" hidden data-i18n="imageUnavailable">الصورة غير متوفرة</div>
+      </div>
+      <div class="row">
+        <button id="btnRemoveImage" class="btn btn-ghost btn-sm image-delete-button" data-i18n="remove">✕ حذف الصور / ة</button>
+      </div>
+      <div id="multiImageQueue" class="multi-image-queue"></div>
+      <div id="logoControls" class="logo-controls" hidden>
+        <div class="logo-suggest" id="logoSuggest" hidden>
+          <span id="logoSuggestText"></span>
+          <button type="button" class="btn btn-primary btn-sm" id="btnUseSuggestedLogo" data-i18n="useSuggestedLogo">Use suggested logo</button>
+        </div>
+        <label class="field-label" for="logoSelect">
+          <span data-i18n="chooseLogo">Choose another logo</span>
+        </label>
+        <select id="logoSelect" class="logo-select">
+          <option value="" data-i18n="chooseLogoPlaceholder">Choose logo...</option>
+        </select>
+        <div class="field-hint logo-custom-hint" data-i18n="customLogoHint">For a custom logo, paste or drop it in the image box above.</div>
+      </div>
+      <div class="photo-height-row" data-template-control="image-scale" style="border-top: none; padding-top: 0; margin-top: 15px;">
+        <label class="field-label" for="picScale">
+          <span data-i18n="picSize">مساحة الصورة</span>
+          <span class="field-hint" id="picScaleVal">100%</span>
+        </label>
+        <input type="range" id="picScale" min="100" max="200" step="1" value="100">
+        <!-- Direction follows the INTERFACE, it is not fixed RTL. The range input's
+             minimum sits on the right in the Arabic (RTL) interface and on the left in
+             the English (LTR) one, so these presets have to flip with it: authored
+             100 → 200, they read 100 on the right in Arabic and 100 on the left in
+             English. Hardcoding direction: rtl printed them backwards under English. -->
+        <div class="row row-wrap" data-ui-dir style="justify-content: flex-start; gap: 8px;">
+          <button class="btn btn-ghost btn-sm" data-pic-scale="100">100%</button>
+          <button class="btn btn-ghost btn-sm" data-pic-scale="125">125%</button>
+          <button class="btn btn-ghost btn-sm" data-pic-scale="150">150%</button>
+          <button class="btn btn-ghost btn-sm" data-pic-scale="175">175%</button>
+          <button class="btn btn-ghost btn-sm" data-pic-scale="200">200%</button>
+        </div>
+      </div>
+      <!-- v3.14.56 «عرض الإطار الافتراضي» — amir-post only (.amir-frame-row, templates/amir-post/editor-panel.css) -->
+      <div class="photo-height-row amir-frame-row amir-frame-default-width-box" style="margin-top: 12px; padding: 10px 12px; background: #f2f2f2; border: 1px solid #e0e0e0; border-radius: 10px;">
+        <label class="field-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 4px;" title="Default frame width for a tall picture">
+          <input type="checkbox" id="amirFrameDefaultWidth">
+          <span>عرض الإطار الافتراضي</span>
+        </label>
+        <div class="field-hint">للصورة الطويلة: بعد تقليل «ارتفاع الإطار» يعيد الإطار إلى عرضه الافتراضي (تُقص الصورة من الأعلى والأسفل).</div>
+      </div>
+      <div class="photo-height-row amir-frame-row" data-template-control="frame-color" style="border-top: none; padding-top: 0; margin-top: 15px;">
+        <label class="field-label" for="frameColor">
+          <span data-i18n="frameColor">لون إطار الصورة</span>
+        </label>
+        <div class="row row-wrap" data-ui-dir style="justify-content: flex-start; gap: 8px; align-items: center;">
+          <input type="color" id="frameColor" value="#ffffff" style="width: 44px; height: 32px; padding: 0; border: 1px solid rgba(135,25,67,0.25); border-radius: 6px; background: none; cursor: pointer;">
+          <button class="btn btn-ghost btn-sm frame-swatch" data-frame-swatch="#ffffff" title="أبيض">أبيض</button>
+          <button class="btn btn-ghost btn-sm frame-swatch" data-frame-swatch="#8a1538" title="عنابي">عنابي</button>
+          <button class="btn btn-ghost btn-sm frame-swatch" data-frame-swatch="#b89e6f" title="ذهبي">ذهبي</button>
+          <button class="btn btn-ghost btn-sm frame-swatch" data-frame-swatch="#2f2f2f" title="رمادي داكن">رمادي</button>
+        </div>
+      </div>
+      <div class="photo-height-row" data-template-control="image-adjust" style="border-top: none; padding-top: 0; margin-top: 15px;">
+        <!-- Frame-height label + numeric control hidden from the panel: the control
+             is now the vertical overlay slider on the left of the post. Kept in the
+             DOM (display:none) so the existing editor.js wiring stays intact. -->
+        <label class="field-label" for="photoHeight" style="display: none;">
+          <span data-i18n="photoHeight">Photo height</span>
+          <span class="field-hint" id="photoHeightVal">655 px</span>
+        </label>
+        <div class="height-control" style="display: none;">
+          <input type="number" id="photoHeightPx" min="300" max="900" step="1" value="655" aria-label="Photo height in pixels">
+        </div>
+        <div class="height-scale" style="display: none;">
+          <span id="photoHeightMin">300</span>
+          <span id="photoHeightDefault">Default 655</span>
+          <span id="photoHeightMax">900</span>
+        </div>
+      </div>
+      <!-- Image display alternatives — v3.14.57: moved INSIDE the «الصورة» frame (Hasan: one box).
+           Kept as its own element with the same class: JS hides/shows .image-display-options-section
+           for infographics and phone calls. -->
+      <div class="field image-display-options-section" style="margin-top: 14px; margin-bottom: 0;">
+        <button class="btn btn-anabi btn-sm" id="btnImageFullSize" data-i18n="imageFullSize">إظهار الصورة كاملة</button>
+        <div id="lowHeightVerticalCenterRow" hidden style="margin-top: 10px;">
+          <button type="button" class="btn btn-sm low-height-center-btn" id="btnCenterLowHeightImage" data-i18n="centerImageVertically">Center image vertically</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ALL QNA logo settings live in this one box: colour, show/hide, and the
+         horizontal offset. The box itself is shown when ANY of them applies
+         (apply-qna-logo-settings-box-availability.js) because the offset is valid on
+         post-image where the colour picker is not; each row then keeps its own rule. -->
+    <section class="field logo-variant-section" id="qnaLogoSettingsSection" hidden>
+      <div class="logo-colour-row" data-template-control="logo-variant" style="flex: 0 0 100%; display: flex; align-items: center; justify-content: space-between;">
+      <span style="font-size: 13px; font-weight: bold; color: var(--qna-maroon); margin: 0;" data-i18n="logoVariant">QNA Logo color</span>
+      <div class="logo-variant-picker" role="group" aria-label="Logo color" style="display: flex; gap: 4px; background: #e4e4e9; padding: 3px; border-radius: 8px;">
+        <button type="button" class="chip is-active" data-logo-variant="anabi" data-i18n="logoAnabi" style="padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s;">Anabi</button>
+        <button type="button" class="chip" data-logo-variant="white" data-i18n="logoWhite" style="padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s;">White</button>
+        <button type="button" class="chip" data-logo-variant="gray" data-i18n="logoGray" hidden style="padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s;">Gray</button>
+      </div>
+
+      </div>
+
+      <!-- تحريك شعار قنا أفقياً — third row of the same box. Kept its own id so
+           apply-qna-logo-x-offset-availability.js still gates it independently:
+           it is valid on post-image, where the colour rows are not. -->
+      <div class="photo-height-row" id="qnaLogoXOffsetSection" style="flex: 0 0 100%; border-top: 1px solid rgba(135, 25, 67, 0.15); padding-top: 12px; margin-top: 14px;" hidden>
+      <label class="field-label" for="qnaLogoXOffset">
+        <span data-i18n="qnaLogoXOffset">تحريك شعار قنا أفقياً</span>
+        <span class="field-hint" id="qnaLogoXOffsetVal">0 px</span>
+      </label>
+      <input type="range" id="qnaLogoXOffset" min="-50" max="50" step="1" value="0">
+      </div>
+      <!-- إظهار / إخفاء شعار قنا — same availability rule as the colour picker. -->
+      <div class="logo-visibility-row" data-template-control="logo-variant" style="flex: 0 0 100%; display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(135, 25, 67, 0.15);">
+        <span style="font-size: 13px; font-weight: bold; color: var(--qna-maroon); margin: 0;" data-i18n="qnaLogoVisibility">Show / Hide QNA logo</span>
+        <div class="logo-visibility-picker" role="group" aria-label="QNA logo visibility" style="display: flex; gap: 4px; background: #e4e4e9; padding: 3px; border-radius: 8px;">
+          <button type="button" class="chip is-active" data-qna-logo-hide="0" data-i18n="qnaLogoShow" style="padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s;">Show</button>
+          <button type="button" class="chip" data-qna-logo-hide="1" data-i18n="qnaLogoHide" style="padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s;">Hide</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Logos Editor (last item in the image-settings panel) -->
+    <section class="field logo-editor-section" style="border: 2px solid var(--qna-maroon); border-radius: 12px; padding: 14px; margin-bottom: 14px; background: rgba(122, 31, 61, 0.03); display: flex; justify-content: center;">
+      <a href="/image-editor" target="_blank" rel="opener" class="btn" id="btnLogoEditor" style="display: inline-flex; align-items: center; gap: 8px; font-weight: bold; color: var(--qna-maroon); border: 1px solid var(--qna-maroon); border-radius: 8px; padding: 8px 18px; background: #fff;">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3 5c-.55 0-1 .45-1 1v12c0 .55.45 1 1 1h18c.55 0 1-.45 1-1V6c0-.55-.45-1-1-1H3zm1 2h16v6.86l-3.41-3.41c-.39-.39-1.02-.39-1.41 0L12 13.59l-2.59-2.59c-.39-.39-1.02-.39-1.41 0L4 14.83V7zm0 10v-1.17l4.59-4.59L12 14.83l3.59-3.59 4.41 4.41V17H4zm11-7c.83 0 1.5-.67 1.5-1.5S15.83 7 15 7s-1.5.67-1.5 1.5S14.17 10 15 10z"/>
+        </svg>
+        <span data-i18n="logoEditor">استوديو التصميم (Design Studio)</span>
+      </a>
+    </section>
+
+    <!-- Magic Wand QNA Button (placed directly below Logo Editor) -->
+    <section class="field magic-qna-section" style="margin-bottom: 12px; display: flex; justify-content: center;">
+      <button id="btnQnaMagicTrail" class="btn btn-magic-trail" title="QND 2026" style="width: 100%; justify-content: center; padding: 10px 18px; font-size: 14px; border-radius: 10px;" data-i18n="swimmingLogosEffect">✨ QND 2026</button>
+    </section>
+
+    <!-- Super QNA Arcade Games Section (placed directly below Swimming Logos) -->
+    <section class="field qna-game-section" id="qnaGameSection" style="margin-bottom: 22px; display: none; flex-direction: column; gap: 8px;">
+      <button id="btnQnaGameLaunch" class="btn btn-qna-game" title="Super QNA Adventure" style="width: 100%; justify-content: center; padding: 10px 18px; font-size: 13px; border-radius: 10px; background: linear-gradient(135deg, #7A1F3D 0%, #101c42 100%); color: #fff; border: 1px solid rgba(255,255,255,0.25); font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(122,31,61,0.25); transition: transform 0.15s ease, box-shadow 0.15s ease;" data-i18n="superQnaGame">🎮 Super QNA Adventure</button>
+      <button id="btnQnaBoxingLaunch" class="btn btn-qna-game" title="QNA Street Fighter Arena" style="width: 100%; justify-content: center; padding: 9px 16px; font-size: 13px; border-radius: 10px; background: linear-gradient(135deg, #101c42 0%, #7A1F3D 100%); color: #fff; border: 1px solid #C5A059; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(16,28,66,0.3); transition: transform 0.15s ease;" data-i18n="qnaBoxingGame">🥋 QNA Street Fighter (2P / Bot)</button>
+      <button id="btnQnaSoccerLaunch" class="btn btn-qna-game" title="QNA FIFA Champions League" style="width: 100%; justify-content: center; padding: 9px 16px; font-size: 13px; border-radius: 10px; background: linear-gradient(135deg, #064e3b 0%, #101c42 100%); color: #fff; border: 1px solid #C5A059; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(6,78,59,0.3); transition: transform 0.15s ease;" data-i18n="qnaSoccerGame">⚽ QNA FIFA Match (2P / Bot)</button>
+    </section>
+
+
+    <section id="postPhotoAdvicePanel" dir="rtl">
+      <button type="button" id="postPhotoAdviceButton" dir="ltr" aria-pressed="false" title="Turn AI Assistance on">AI Assistance</button>
+      <div class="post-photo-advice-settings" hidden>
+      <label><input type="checkbox" id="postPhotoAutoReferences" checked> تحديث المجلد المرجعي تلقائياً كل 15 دقيقة</label>
+      <label><input type="checkbox" id="postPhotoAdviceEnabled"> تفعيل اقتراح قالب الأمير ومعاليه والعائلة الحاكمة</label>
+      <button type="button" class="btn btn-ghost btn-sm" id="postPhotoReferenceChoose">اختيار مجلد الصور المرجعية</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="postPhotoReferenceClear">مسح المراجع</button>
+      <input type="file" id="postPhotoReferenceFolder" accept="image/jpeg,image/png,image/webp" webkitdirectory multiple hidden>
+      <p id="postPhotoAdviceStatus" role="status">اختر مجلد الصور المرجعية. لا تُرفع هذه الصور ولا تدخل في المنشور.</p>
+      <small>مطابقة نسخ الصورة نفسها، بما فيها تغيير المقاس والقص المعتدل؛ ليست تعرّفاً على الوجوه. حتى 120 صورة، 20 ميغابايت للصورة. المجلد المحدد يُحمّل ويُحدّث تلقائياً؛ يمكنك اختيار مجلد آخر يدوياً.</small>
+      </div>
+    </section>
+  </aside>
+
+  <!-- MIDDLE: Live Preview (second child, renders in middle) -->
+  <section class="panel panel-preview">
+    <div class="preview-toolbar">
+      <span class="preview-label" data-i18n="livePreview">المعاينة المباشرة · 1080 × 1350</span>
+      <div class="zoom-controls">
+        <button class="chip" data-zoom="50">50%</button>
+        <button class="chip" data-zoom="75">75%</button>
+        <button class="chip is-active" data-zoom="100">100%</button>
+        <button class="chip" data-zoom="125">125%</button>
+        <button class="chip" data-zoom="150">150%</button>
+      </div>
+    </div>
+    <div class="preview-stage" id="previewStage">
+      <div id="previewOuterContainer" class="preview-outer-container">
+        <!-- Horizontal Image position X slider (top overlay) -->
+        <div class="preview-slider-x-container">
+          <div class="slider-instruction instruction-x" data-i18n="imagePositionX">تحريك الصورة أفقياً</div>
+          <span class="slider-arrow arrow-left">◀</span>
+          <input type="range" id="imageX" min="0" max="100" step="1" value="50">
+          <span class="slider-arrow arrow-right">▶</span>
+          <span id="imageXVal" style="display: none;">Center</span>
+        </div>
+        
+        <!-- Vertical Image position Y slider (one side overlay) -->
+        <div class="preview-slider-y-container">
+          <div class="slider-instruction instruction-y" data-i18n="imagePosition">تحريك الصورة عمودياً</div>
+          <span class="slider-arrow arrow-top">▲</span>
+          <input type="range" id="imageY" min="-100" max="100" step="1" value="0">
+          <span class="slider-arrow arrow-bottom">▼</span>
+          <span id="imageYVal" style="display: none;">Top</span>
+        </div>
+
+        <!-- Vertical Frame-height slider (opposite side from the image Y slider) -->
+        <div class="preview-slider-height-container">
+          <div class="slider-instruction instruction-height" data-i18n="photoHeight">ارتفاع الإطار</div>
+          <span class="slider-arrow arrow-top">▲</span>
+          <input type="range" id="photoHeight" min="300" max="900" step="1" value="655">
+          <span class="slider-arrow arrow-bottom">▼</span>
+        </div>
+
+        <div id="croppedImagePreviewAlert" class="image-preview-alert image-preview-crop-alert" role="status" aria-live="polite" hidden data-i18n="alertCropped">Parts of the image are not visible</div>
+        <div id="lowHeightTextPreviewAlert" class="image-preview-alert image-preview-low-height-alert" role="status" aria-live="polite" hidden data-i18n="alertLowHeight">Image height is low · please review the settings</div>
+        <div id="lowHeightCenterPreviewAlert" class="image-preview-alert image-preview-center-alert" role="status" aria-live="polite" hidden data-i18n-html="alertCenterMode">
+          Vertical centering mode is on<br>
+          Please use this option as a last resort<br>
+          when people are in shot and the image cannot be cropped
+        </div>
+        <div id="autoImageFormatPreviewAlert" class="image-preview-alert image-preview-auto-format-alert" role="status" aria-live="polite" hidden></div>
+        <div id="logoProcessingPreviewAlert" class="image-preview-alert image-preview-logo-processing-alert" role="status" aria-live="polite" hidden data-i18n-html="alertLogoProcessing">Processing<br>the logo</div>
+
+        <div class="preview-frame-wrap" id="previewWrap">
+          <iframe id="previewFrame" src="/sos-qna-editor/preview/new-templates-51?section=general-intl"></iframe>
+          <div id="exportProgressOverlay" class="export-progress-overlay" data-ui-dir hidden>
+            <div class="export-progress-inner">
+              <div class="export-progress-title" data-i18n="progressProcessing">Processing and saving</div>
+              <div class="export-progress-post" id="exportProgressPost"></div>
+              <div class="export-progress-track">
+                <div class="export-progress-bar" id="exportProgressBar"></div>
+              </div>
+              <div class="export-progress-warning" id="exportProgressWarning" hidden></div>
+            </div>
+          </div>
+          <div id="uploadProgressOverlay" class="export-progress-overlay" data-ui-dir hidden>
+            <div class="export-progress-inner">
+              <div class="export-progress-title" data-i18n="progressUploading">Uploading the image</div>
+              <div class="export-progress-post" id="uploadProgressDetail"></div>
+              <div class="export-progress-track">
+                <div class="export-progress-bar" id="uploadProgressBar"></div>
+              </div>
+              <div class="export-progress-warning" id="uploadProgressWarning" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Beta Notice and Contact Admin Footer Row -->
+    <div class="canvas-footer-row" style="display: flex; gap: 10px; justify-content: center; margin-top: 15px; margin-bottom: 5px;">
+      <div class="footer-box beta-box" style="border: 1px solid #cfcfd6; background: #fff; border-radius: 8px; padding: 8px 16px; font-size: 13.5px; font-weight: 500; color: var(--qna-maroon); font-family: 'DINNextArabic-Bold', sans-serif;">
+        <span data-i18n="betaNotice">برنامج تحرير المنشورات (البوستات) مازال في المرحلة التجريبية</span>
+      </div>
+      <div class="footer-box contact-box" style="border: 1px solid #cfcfd6; background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 9.5px; font-weight: bold; color: #1a1a1f;">
+        Contact ADMIN: <a href="mailto:h.hussein@qna.org.qa" style="color: var(--qna-maroon); text-decoration: underline;">h.hussein@qna.org.qa</a>
+      </div>
+    </div>
+
+    <div id="status" class="status"></div>
+  </section>
+
+  <!-- LEFT SIDEBAR: Text Settings (third child, renders on left in RTL) -->
+  <aside class="panel panel-text-settings">
+
+    <!-- Content language: direction of the text printed on the post. Separate
+         from the interface language chips in the header - this one defaults from
+         the interface but can be flipped without changing it. -->
+    <section class="field content-language-field">
+      <label class="field-label">
+        <span data-i18n="contentLanguage">لغة النص (LTR)</span>
+        <span class="field-hint" data-i18n="contentLanguageHint">اتجاه نص المنشور (LTR)</span>
+      </label>
+      <div class="content-language-chips">
+        <button type="button" class="chip" data-content-lang-choice="en">English</button>
+        <button type="button" class="chip" data-content-lang-choice="ar">العربية</button>
+      </div>
+    </section>
+
+    <section class="field" data-template-control="t2-input" hidden>
+      <!-- v3.14.103 Doha Forum Amir: hide / show the T2 (shown only when the template meta has t2Toggle) -->
+      <label class="field-label" id="t2HideRow" hidden style="cursor:pointer;margin-bottom:10px;">
+        <input type="checkbox" id="t2Hide">
+        <span data-i18n="t2Hide">إخفاء التمهيدي</span>
+      </label>
+      <label class="field-label" for="t2Input" data-t2-detail>
+        <span data-i18n="t2Text">التمهيدي</span>
+      </label>
+      <input type="text" id="t2Input" dir="rtl" placeholder="التمهيدي" data-i18n-placeholder="t2Placeholder" data-t2-detail>
+      
+      <div class="photo-height-row" data-t2-detail style="margin-top: 15px; border-top: none; padding-top: 0;">
+        <label class="field-label" for="t2Size">
+          <span data-i18n="t2Size">مقاس التمهيدي</span>
+          <span class="field-hint" id="t2SizeVal">45 px</span>
+        </label>
+        <input type="range" id="t2Size" min="20" max="48" step="1" value="45">
+      </div>
+      <div class="photo-height-row" data-t2-detail style="margin-top: 10px; border-top: none; padding-top: 0;">
+        <label class="field-label" for="t2YOffset">
+          <span data-i18n="t2YOffset">محاذاة النص التمهيدي عمودياً</span>
+          <span class="field-hint" id="t2YOffsetVal">0 pt</span>
+        </label>
+        <input type="range" id="t2YOffset" min="-20" max="20" step="1" value="0">
+      </div>
+    </section>
+
+    <!-- اتصال الأمير only: its caller panel -->
+    <section class="field" id="callFieldsSection" hidden>
+      <label class="field-label" for="callT1Input">
+        <span id="callFieldsTitle" data-i18n="callerPanelTitle">Second party:</span>
+      </label>
+      <label class="field-label" for="callT1Input"><span id="callT1Label" data-i18n="callerT1">Title</span></label>
+      <textarea id="callT1Input" dir="rtl" rows="2" placeholder="His Excellency" data-i18n-placeholder="callerT1Placeholder"></textarea>
+      <label class="field-label" for="callT2Input"><span id="callT2Label" data-i18n="callerT2">Name</span></label>
+      <textarea id="callT2Input" dir="rtl" rows="2" placeholder="Full name" data-i18n-placeholder="callerT2Placeholder"></textarea>
+      <label class="field-label" for="callT3Input"><span id="callT3Label" data-i18n="callerT3">Official position</span></label>
+      <textarea id="callT3Input" dir="rtl" rows="2" placeholder="Official position and country" data-i18n-placeholder="callerT3Placeholder"></textarea>
+    </section>
+
+    <!-- اتصال معاليه only: its own caller panel -->
+    <section class="field" id="excellencyFieldsSection" hidden>
+      <label class="field-label" for="exT1Input">
+        <span id="excellencyFieldsTitle" data-i18n="callerPanelTitle">Second party:</span>
+      </label>
+      <label class="field-label" for="exT1Input"><span id="exT1Label" data-i18n="callerT1">Title</span></label>
+      <textarea id="exT1Input" dir="rtl" rows="2" placeholder="His Excellency" data-i18n-placeholder="callerT1Placeholder"></textarea>
+      <label class="field-label" for="exT2Input"><span id="exT2Label" data-i18n="callerT2">Name</span></label>
+      <textarea id="exT2Input" dir="rtl" rows="2" placeholder="Full name" data-i18n-placeholder="callerT2Placeholder"></textarea>
+      <label class="field-label" for="exT3Input"><span id="exT3Label" data-i18n="callerT3">Official position</span></label>
+      <textarea id="exT3Input" dir="rtl" rows="2" placeholder="Official position and country" data-i18n-placeholder="callerT3Placeholder"></textarea>
+    </section>
+
+    <!-- Generated templates build their own inputs from meta.fields — one per box the admin
+         marked in the design, labelled with the name they gave it. Hidden and EMPTY for every
+         built-in template, which keeps their fixed inputs below exactly as they are. -->
+    <section class="field" id="generatedFieldsSection" hidden></section>
+
+    <section class="field" id="headlineSection">
+      <label class="field-label" for="headlineInput">
+        <span data-i18n="headline">العنوان الرئيسي</span>
+        <span class="field-hint" id="hLen">0 حرف</span>
+      </label>
+      <textarea id="headlineInput" dir="rtl" rows="3" placeholder="اكتب العنوان الرئيسي هنا..." data-i18n-placeholder="headlinePlaceholder"></textarea>
+      
+      <div class="photo-height-row" style="margin-top: 15px; border-top: none; padding-top: 0;">
+        <label class="field-label" for="textSize">
+          <span data-i18n="textSize">مقاس الرئيسي</span>
+          <span class="field-hint" id="textSizeVal">13 pt</span>
+        </label>
+        <input type="range" id="textSize" min="10" max="15" step="0.25" value="13" list="textSizeTicks">
+        <datalist id="textSizeTicks">
+          <option value="10"></option>
+          <option value="10.25"></option>
+          <option value="10.50"></option>
+          <option value="10.75"></option>
+          <option value="11"></option>
+          <option value="11.25"></option>
+          <option value="11.50"></option>
+          <option value="11.75"></option>
+          <option value="12"></option>
+          <option value="12.25"></option>
+          <option value="12.50"></option>
+          <option value="12.75"></option>
+          <option value="13"></option>
+          <option value="13.25"></option>
+          <option value="13.50"></option>
+          <option value="13.75"></option>
+          <option value="14"></option>
+          <option value="14.25"></option>
+          <option value="14.50"></option>
+          <option value="14.75"></option>
+          <option value="15"></option>
+        </datalist>
+        <div class="row row-wrap">
+          <button class="btn btn-ghost btn-sm" data-text-size="13" data-i18n="defaultTextSize">المقاس الافتراضي 13</button>
+        </div>
+
+      <!-- المسافة بين الأسطر — directly below مقاس نص الاتصال, one row per call template -->
+      <div class="photo-height-row" id="amirCallLineHeightSection" style="border-top: none; padding-top: 0; margin-top: 12px;" hidden>
+        <label class="field-label" for="amirCallLineHeight">
+          <span data-i18n="lineSpacing">Line spacing</span>
+          <span class="field-hint" id="amirCallLineHeightVal">1.40</span>
+        </label>
+        <input type="range" id="amirCallLineHeight" min="1" max="2" step="0.05" value="1.4">
+      </div>
+
+      <!-- الإزاحة الأفقية لأسماء المتصل — directly below المسافة بين الأسطر (اتصال الأمير) -->
+      <div class="photo-height-row" id="amirCallXOffsetSection" style="border-top: none; padding-top: 0; margin-top: 12px;" hidden>
+        <label class="field-label" for="amirCallXOffset">
+          <span data-i18n="callerXOffset">تحريك اسم وصفة الطرف الثاني أفقيا</span>
+          <span class="field-hint" id="amirCallXOffsetVal">0 px</span>
+        </label>
+        <input type="range" id="amirCallXOffset" min="-30" max="30" step="1" value="0">
+      </div>
+
+      <div class="photo-height-row" id="excellencyLineHeightSection" style="border-top: none; padding-top: 0; margin-top: 12px;" hidden>
+        <label class="field-label" for="excellencyLineHeight">
+          <span data-i18n="lineSpacing">Line spacing</span>
+          <span class="field-hint" id="excellencyLineHeightVal">1.40</span>
+        </label>
+        <input type="range" id="excellencyLineHeight" min="1" max="2" step="0.05" value="1.4">
+      </div>
+
+      <!-- الإزاحة الأفقية لأسماء المتصل — directly below المسافة بين الأسطر (اتصال معاليه) -->
+      <div class="photo-height-row" id="excellencyXOffsetSection" style="border-top: none; padding-top: 0; margin-top: 12px;" hidden>
+        <label class="field-label" for="excellencyXOffset">
+          <span data-i18n="callerXOffset">تحريك اسم وصفة الطرف الثاني أفقيا</span>
+          <span class="field-hint" id="excellencyXOffsetVal">0 px</span>
+        </label>
+        <input type="range" id="excellencyXOffset" min="-30" max="30" step="1" value="0">
+      </div>
+      </div>
+
+      <div class="photo-height-row" data-template-control="headline-y-offset" style="margin-top: 12px; border-top: none; padding-top: 0;" hidden>
+        <label class="field-label" for="headlineYOffset">
+          <span data-i18n="headlineYOffset">تحريك النص الرئيسي عمودياً</span>
+          <span class="field-hint" id="headlineYOffsetVal">0 pt</span>
+        </label>
+        <input type="range" id="headlineYOffset" min="-50" max="200" step="1" value="0">
+      </div>
+
+      <div class="photo-height-row" data-template-control="text-gap" style="border-top: none; padding-top: 0; margin-top: 15px;" hidden>
+        <label class="field-label" for="textGap">
+          <span data-i18n="textGap">Text gap</span>
+          <span class="field-hint" id="textGapVal">50 px</span>
+        </label>
+        <input type="range" id="textGap" min="10" max="250" step="1" value="50">
+      </div>
+    </section>
+
+    <!-- Full Width Archive Section -->
+    <section class="field archive-section" style="margin-bottom: 20px;">
+      <a href="/archive?v=cloud_1" class="btn-open-archive-annabi" id="btnOpenArchivePage" target="_blank" rel="noopener">
+        <span class="btn-open-archive-icon">📁</span>
+        <span class="btn-open-archive-text" data-i18n="openArchivePageText">ارشيف المنشورات "البوستات" Desk</span>
+      </a>
+      <a href="/infographics-archive?v=cloud_1" class="btn-open-archive-annabi btn-open-archive-grey" id="btnOpenInfographicsArchivePage" target="_blank" rel="noopener" style="margin-top: 10px;">
+        <span class="btn-open-archive-icon">📊</span>
+        <span class="btn-open-archive-text" data-i18n="openInfographicsArchivePageText">ارشيف الانفوجرافيك Desk</span>
+      </a>
+      <a href="/video-archive" class="btn-open-archive-annabi btn-video-archive-light" id="btnOpenVideoArchivePage" target="_blank" rel="noopener" style="margin-top:10px"><span class="btn-open-archive-icon">🎬</span><span class="btn-open-archive-text">أرشيف الفيديو Desk</span></a>
+    </section>
+
+    <!-- Separator line between Archive and Date -->
+    <hr style="border: none; height: 1px; background: rgba(135, 25, 67, 0.15); margin: 20px 0;">
+
+    <section class="field" id="mainDateSection" style="border: 1px solid var(--qna-maroon); border-radius: 12px; padding: 16px; margin-bottom: 22px; background: rgba(135, 25, 67, 0.02);">
+      <label class="field-label" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-weight: bold; color: var(--qna-maroon); font-size: 13px;">
+        <span data-i18n="date">التاريخ</span>
+        <span class="field-hint" id="dateLive" style="font-weight: normal; font-size: 11.5px; color: var(--text-muted);"></span>
+      </label>
+      <div class="date-quick" style="margin-bottom: 12px;">
+        <button class="chip" data-offset="-2">−2</button>
+        <button class="chip" data-offset="-1">−1</button>
+        <button class="chip chip-today" data-offset="0" data-i18n="today">اليوم</button>
+        <button class="chip" data-offset="1">+1</button>
+        <button class="chip" data-offset="2">+2</button>
+      </div>
+      <input type="date" id="dateInput">
+    </section>
+
+  </aside>
+</main>
+
+<script src="/sos-qna-editor/public/__bundle/editor-features-1.js?v=00d201c9a1d1"></script>
+<script type="module" src="/sos-qna-editor/public/js/clamp-text-size.js?v=20260920_un_text_size_10_15"></script>
+<script data-inline-src="/sos-qna-editor/public/js/amir-post/get-main-text-size-min.js">window.QNA = window.QNA || {};
+
+// v3.13.25 (Hasan, 2 Nov 2026): the main text («مقاس الرئيسي») of
+// «الأمير ومعاليه والعائلة الحاكمة» (amir-post) may go down to 6 pt.
+// Every other template keeps its 10 pt minimum.
+window.QNA.getMainTextSizeMin = function getMainTextSizeMin(templateId) {
+  // v3.14.105 (Hasan, 2026-12-05): «make it accept 6 pt in LTR only, not Arabic» — Doha Forum templates carry
+  // meta.mainTextLtrMin (6); it applies while the post language is English / LTR. Arabic keeps 10 pt.
+  const meta = window.QNA.activeTemplateMeta;
+  const lang = typeof window.QNA.getContentLanguage === 'function' ? window.QNA.getContentLanguage() : 'ar';
+  if (meta && meta.name === String(templateId || '') && Number(meta.mainTextLtrMin) > 0 && lang !== 'ar') return Number(meta.mainTextLtrMin);
+  return String(templateId || '') === 'amir-post' ? 8 : 10; // v3.14.57: 8 pt (Hasan, 17 Nov; was 6 since v3.13.25)
+};
+
+//# sourceURL=/sos-qna-editor/public/js/amir-post/get-main-text-size-min.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/amir-post/sync-main-text-size-slider-min.js">window.QNA = window.QNA || {};
+
+// v3.13.25: keeps the «مقاس الرئيسي» slider's lowest stop equal to the active
+// template's minimum (6 pt on amir-post, 10 pt elsewhere), so the slider itself
+// can reach the value the clamp allows.
+window.QNA.syncMainTextSizeSliderMin = function syncMainTextSizeSliderMin(min) {
+  const input = document.getElementById('textSize');
+  if (!input) {
+    console.warn('[text-size] #textSize slider not found');
+    return;
+  }
+  const wanted = String(Number.isFinite(Number(min)) ? Number(min) : 10);
+  if (input.min !== wanted) input.min = wanted;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/amir-post/sync-main-text-size-slider-min.js
+</script>
+<script type="module" src="/sos-qna-editor/public/js/amir-post/clamp-main-text-size-for-template.js?v=20261102_amir_text_size_6"></script>
+<script src="/sos-qna-editor/public/__bundle/editor-features-2.js?v=2b7e7990c4fd"></script>
+<!-- v3.08.49 «في حوار/تصريح لـ قنا 51»: full-range vertical photo slider laid along the real frame.
+     The frame-rect pair are ES modules (the preview page imports the same rect function), bridged
+     onto window.QNA in the module block near the end of this file. -->
+<script src="/sos-qna-editor/public/__bundle/editor-features-3.js?v=c361498a1368"></script>
+<script type="module" src="/sos-qna-editor/public/js/un-group/process-un-logo-image.js?v=20260904_un_templates_1"></script>
+<script type="module" src="/sos-qna-editor/public/js/un-group/is-un-template-name.js?v=20260905_1"></script>
+<script type="module" src="/sos-qna-editor/public/js/new-post-template/is-un-news-blue-based.js?v=20261104_v31345"></script><!-- v3.13.45 -->
+<script type="module" src="/sos-qna-editor/public/js/new-post-template/is-new-post-template.js?v=20261104_v31348"></script><!-- v3.13.48 -->
+<script type="module" src="/sos-qna-editor/public/js/new-post-template/resolve-new-post-template-photo.js?v=20261207_v314124"></script><!-- v3.13.45 grey sample photo -->
+<script type="module" src="/sos-qna-editor/public/js/un-group/create-un-dotted-line-layer.js?v=20260905_1"></script>
+<script type="module" src="/sos-qna-editor/public/js/un-group/filter-un-text.js?v=20260908_un_filter_1"></script>
+<script type="module" src="/sos-qna-editor/public/js/un-group/resolve-un-auto-photo-height.js?v=20261104_v31348"></script>
+<script src="/sos-qna-editor/public/__bundle/editor-features-4.js?v=927a70f0430d"></script>
+<script>
+  // The listener attaches to the chat socket, which the chat widget opens a moment after load,
+  // so it is started here and waits for that socket rather than assuming it already exists.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.QNA && typeof window.QNA.installAmirAlertListener === 'function') {
+      window.QNA.installAmirAlertListener();
+    }
+    if (window.QNA && typeof window.QNA.installAmirWatchHealthListener === 'function') {
+      window.QNA.installAmirWatchHealthListener();
+    }
+    if (window.QNA && typeof window.QNA.installAmirXArchiveListener === 'function') {
+      window.QNA.installAmirXArchiveListener();
+    }
+    if (window.QNA && typeof window.QNA.showRecentAmirXAutoPost === 'function') window.QNA.showRecentAmirXAutoPost();
+    // Built now, but it loads nothing until it is opened.
+    if (window.QNA && typeof window.QNA.installAmirPostPreview === 'function') {
+      window.QNA.installAmirPostPreview();
+    }
+    if (window.QNA && typeof window.QNA.installInfographicNotificationListener === 'function') {
+      window.QNA.installInfographicNotificationListener();
+    }
+    // v3.13.03 — last 3 hours of missed notifications, once per browser (install-missed-notifications-catch-up.js).
+    if (window.QNA && typeof window.QNA.installMissedNotificationsCatchUp === 'function') {
+      window.QNA.installMissedNotificationsCatchUp();
+    }
+    if (window.QNA && typeof window.QNA.installServerUpdateListener === 'function') {
+      window.QNA.installServerUpdateListener();
+    }
+    if (window.QNA && typeof window.QNA.watchEditorConnection === 'function') {
+      window.QNA.watchEditorConnection();
+    }
+    // v3.10.47 — export format comes from the admin (default PNG, picker hidden).
+    if (window.QNA && typeof window.QNA.installExportFormatSettings === 'function') {
+      window.QNA.installExportFormatSettings();
+    }
+    // v3.10.48 — «اختيار» in the «الانفوجرافيك» menu while the Post section is active.
+    if (window.QNA && typeof window.QNA.installInfographicsSectionPlaceholder === 'function') {
+      window.QNA.installInfographicsSectionPlaceholder();
+    }
+  });
+</script>
+<script src="/sos-qna-editor/public/__bundle/editor-features-5.js?v=e30a2fe94da4"></script>
+<script src="/sos-qna-editor/public/editor.js?v=f68537e74ad4"></script>
+<!-- The generated-template modules are ES modules and editor.js is a classic script, so the one
+     function it needs is published onto window.QNA — the same bridge the call templates use.
+     A module script runs after editor.js, and every window.QNA assignment in this app is
+     `window.QNA = window.QNA || {}`, so neither can wipe the other. -->
+<script type="module">
+  import { collectGeneratedFieldsPayload } from '/sos-qna-editor/public/js/generated-template/collect-generated-fields-payload.js?v=20261206_v314117';
+  import { toWesternDigits } from '/sos-qna-editor/public/js/image-editor/to-western-digits.js';
+  import { getGeneratedFieldValues } from '/sos-qna-editor/public/js/generated-template/get-generated-field-values.js';
+  import { getPendingGeneratedFields } from '/sos-qna-editor/public/js/generated-template/get-pending-generated-fields.js';
+  import { fitImageYSliderToFrame } from '/sos-qna-editor/public/js/generated-template/fit-image-y-slider-to-frame.js?v=20260912_2';
+  import { showFittedFieldSizes } from '/sos-qna-editor/public/js/generated-template/show-fitted-field-sizes.js?v=20260912_1';
+  import { harvestGeneratedFieldDomValues } from '/sos-qna-editor/public/js/generated-template/harvest-generated-field-dom-values.js?v=20260919_1';
+  import { resetGeneratedFieldValues } from '/sos-qna-editor/public/js/generated-template/reset-generated-field-values.js?v=20260919_1';
+  import { syncGeneratedFieldsOnLanguageChange } from '/sos-qna-editor/public/js/generated-template/sync-generated-fields-on-language-change.js?v=20261016_amir_x_ltr_1';
+  window.QNA = window.QNA || {};
+  window.QNA.collectGeneratedFieldsPayload = collectGeneratedFieldsPayload;
+  // editor.js (a classic script) calls these at the end of setPhotoHeight and the preview page
+  // reports its drawn font sizes through the second one.
+  window.QNA.fitImageYSliderToFrame = fitImageYSliderToFrame;
+  window.QNA.showFittedFieldSizes = showFittedFieldSizes;
+  window.QNA.harvestGeneratedFieldDomValues = harvestGeneratedFieldDomValues;
+  window.QNA.resetGeneratedFieldValues = resetGeneratedFieldValues;
+  window.QNA.syncGeneratedFieldsOnLanguageChange = syncGeneratedFieldsOnLanguageChange;
+  // One implementation of the digit conversion, shared with Design Studio rather than copied:
+  // the module is imported here and published for the classic scripts that need it.
+  window.QNA.toWesternDigits = toWesternDigits;
+  if (typeof window.QNA.installWesternDigitsInput === 'function') window.QNA.installWesternDigitsInput();
+  // The archive metadata builders are classic scripts and cannot import. They ask for the
+  // values through this, which returns null for a built-in template so nothing is written into
+  // a normal post's metadata.
+  window.QNA.getGeneratedFieldValuesForArchive = () => {
+    const values = getGeneratedFieldValues();
+    return Object.keys(values).length ? { ...values } : null;
+  };
+  // Held for a post being reopened from the archive; the panel consumes it when it renders.
+  window.QNA.pendingGeneratedFields = getPendingGeneratedFields();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sos-qna-editor/sw.js').catch(() => {}));
+  }
+</script>
+
+<!-- Shown when an archived post uses a template the admin has disabled for this
+     editor's language/section: the post stays in the archive but cannot be reopened. -->
+<div id="templateDisabledModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content low-height-warning-content" role="dialog" aria-modal="true" aria-labelledby="templateDisabledTitle" data-ui-dir>
+    <div class="modal-header low-height-warning-header">
+      <span class="low-height-warning-icon" aria-hidden="true">🚫</span>
+      <h3 class="modal-title" id="templateDisabledTitle" data-i18n="templateDisabledTitle">غير مسموح بالتعديل</h3>
+    </div>
+    <div class="modal-body low-height-warning-body">
+      <p data-i18n="templateDisabledLine1">هذا المنشور يستخدم قالباً تم تعطيله لقسمك من قبل مدير النظام.</p>
+      <p><strong id="templateDisabledName"></strong></p>
+      <p data-i18n="templateDisabledLine2">لا يمكن فتح هذا المنشور للتعديل. يرجى التواصل مع مدير النظام إذا كنت بحاجة إليه.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btnCloseTemplateDisabled" class="btn btn-primary btn-block" data-i18n="ok">موافق</button>
+    </div>
+  </div>
+</div>
+
+<div id="lowHeightImageModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content low-height-warning-content" role="dialog" aria-modal="true" aria-label="Low image height warning" data-ui-dir>
+    <div class="modal-header low-height-warning-header">
+      <span class="low-height-warning-icon" aria-hidden="true">⚠️</span>
+    </div>
+    <div class="modal-body low-height-warning-body">
+      <p><span data-i18n="modalLowHeightLine1">الصورة قليلة الارتفاع .. تم قطع الصورة من الجانبين</span> <span aria-hidden="true">🖼️</span></p>
+      <p><span data-i18n="modalLowHeightLine2">يرجى مراجعة وتعديل إعدادات الصورة قبل التصدير</span> <span aria-hidden="true">✅</span></p>
+      <p data-i18n="modalLowHeightLine3">استخدم تحريك الصورة أفقيًا أو عموديًا .. أو تغيير ارتفاع الإطار</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btnCloseLowHeightWarning" class="btn btn-primary btn-block" data-i18n="ok">موافق</button>
+    </div>
+  </div>
+</div>
+
+<div id="lowHeightExportWarningModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content low-height-warning-content" role="dialog" aria-modal="true" aria-labelledby="lowHeightExportWarningTitle" data-ui-dir>
+    <div class="modal-header low-height-warning-header">
+      <span class="low-height-warning-icon" aria-hidden="true">⚠️</span>
+      <h3 class="modal-title" id="lowHeightExportWarningTitle" data-i18n="modalWarningTitle">تنبيه !</h3>
+    </div>
+    <div class="modal-body low-height-warning-body">
+      <p data-i18n="modalCroppedSides">الصورة مقطوعة من الجانبين ،،</p>
+    </div>
+    <div class="modal-footer low-height-export-actions">
+      <button type="button" id="btnReviewAndExportLowHeight" class="btn btn-primary btn-block"><span class="review-export-check" aria-hidden="true">✅</span> <span data-i18n="modalReviewedExport">تمت المراجعة / تصدير</span></button>
+      <button type="button" id="btnReturnToEditLowHeight" class="btn btn-secondary btn-block" data-i18n="modalReturnToEdit">عدم التصدير .. العودة إلى وضع التحرير</button>
+    </div>
+  </div>
+</div>
+
+<div id="fullImageLowHeightWarningModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content low-height-warning-content" role="dialog" aria-modal="true" aria-labelledby="fullImageLowHeightWarningTitle" data-ui-dir>
+    <div class="modal-header low-height-warning-header">
+      <span class="low-height-warning-icon" aria-hidden="true">⚠️</span>
+      <h3 class="modal-title" id="fullImageLowHeightWarningTitle" data-i18n="modalWarningTitle">تنبيه !</h3>
+    </div>
+    <div class="modal-body low-height-warning-body">
+      <p data-i18n="modalLowHeightShort">الصورة قليلة الارتفاع ..</p>
+      <p><span data-i18n="modalEmptySpaceBelow">تم ترك مساحة فارغة أسفل الصورة ..</span> <span aria-hidden="true">🖼️</span></p>
+      <p><span data-i18n="modalAdjustOrReplace">يرجى ضبط اعدادات الصورة بشكل مناسب ، أو استبدالها</span> <span aria-hidden="true">✅</span></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btnCloseFullImageLowHeightWarning" class="btn btn-primary btn-block" data-i18n="ok">موافق</button>
+    </div>
+  </div>
+</div>
+
+<div id="lowHeightEmptyGapExportBlockModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content low-height-blocking-content" role="alertdialog" aria-modal="true" aria-labelledby="lowHeightEmptyGapExportBlockTitle" data-ui-dir>
+    <div class="modal-header low-height-warning-header">
+      <span class="low-height-blocking-icon" aria-hidden="true">🚨</span>
+      <h3 class="modal-title low-height-blocking-title" id="lowHeightEmptyGapExportBlockTitle" data-i18n="modalWarningTitle">تنبيه !</h3>
+    </div>
+    <div class="modal-body low-height-warning-body">
+      <p data-i18n="modalBigGap">يوجد فراغ كبير بين أسفل الصورة والعنوان التمهيدي ..</p>
+      <p class="low-height-blocking-emphasis" data-i18n="modalCannotExport">لا يمكن حفظ أو تصدير المنشور !!</p>
+      <p data-i18n="modalAdjustOrReplaceShort">يرجى ضبط الصورة بشكل مناسب .. أو استبدالها</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btnCloseLowHeightEmptyGapExportBlock" class="btn btn-primary btn-block" data-i18n="ok">موافق</button>
+    </div>
+  </div>
+</div>
+
+<div id="upperSpaceExportReviewModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content low-height-warning-content" role="dialog" aria-modal="true" aria-labelledby="upperSpaceExportReviewTitle" data-ui-dir>
+    <div class="modal-header low-height-warning-header">
+      <span class="low-height-warning-icon" aria-hidden="true">⚠️</span>
+      <h3 class="modal-title" id="upperSpaceExportReviewTitle" data-i18n="modalWarningTitle">تنبيه !</h3>
+    </div>
+    <div class="modal-body low-height-warning-body">
+      <p data-i18n="modalCheckImageSettings">يرجى التأكد من إعدادات الصورة</p>
+    </div>
+    <div class="modal-footer low-height-export-actions">
+      <button type="button" id="btnReviewAndExportUpperSpace" class="btn btn-primary btn-block"><span class="review-export-check" aria-hidden="true">✅</span> <span data-i18n="modalReviewedExport">تمت المراجعة / تصدير</span></button>
+      <button type="button" id="btnReturnToEditUpperSpace" class="btn btn-secondary btn-block" data-i18n="modalReturnToEdit">عدم التصدير .. العودة إلى وضع التحرير</button>
+    </div>
+  </div>
+</div>
+
+<script data-inline-src="/sos-qna-editor/public/js/install-low-height-export-guard.js">window.QNA = window.QNA || {};
+
+window.QNA.installLowHeightExportGuard = function installLowHeightExportGuard() {
+  const modal = document.getElementById('lowHeightExportWarningModal');
+  const reviewButton = document.getElementById('btnReviewAndExportLowHeight');
+  const returnButton = document.getElementById('btnReturnToEditLowHeight');
+  if (!modal || !reviewButton || !returnButton) return;
+
+  const exportButtonIds = new Set([
+    'btnExportMethod1',
+    'btnExportMethod2',
+    'btnExportMethod3',
+    'btnExportMethod4',
+    'btnExportMethod5',
+    'btnExportMethod6',
+    'btnExportMethod7',
+    'btnExportMethod8',
+    'btnExportLocal',
+    'btnExport'
+  ]);
+  let pendingButton = null;
+  let reviewedButton = null;
+
+  function isSecondaryPostState(current) {
+    return current.secondary === true
+      || current.secondary === 'true'
+      || current.secondary === '1'
+      || current.logoMode === 'secondary'
+      || current.template === 'post-image';
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || !exportButtonIds.has(button.id)) return;
+    if (reviewedButton === button) {
+      reviewedButton = null;
+      return;
+    }
+
+    const current = window.state || {};
+    const rawHeight = Number(current.lowHeightRawFrameHeight) || 0;
+    const frameHeight = Number(current.photoHeight) || 0;
+    const verifiedDefaultImage = current.imageFormatVerified === true
+      && current.imageFormatKind === 'regular-image'
+      && !current.logoMode;
+    const hasSideCrop = String(current.template || '').startsWith('new-templates-51')
+      && !isSecondaryPostState(current)
+      && verifiedDefaultImage
+      && current.isLowHeightImage === true
+      && rawHeight > 0
+      && frameHeight > rawHeight + 1;
+    if (!hasSideCrop) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    pendingButton = button;
+    if (typeof window.applyLanguage === 'function') {
+      window.applyLanguage(window.uiLang || localStorage.getItem('qnaEditorLang') || 'ar');
+    }
+    modal.style.display = 'flex';
+  }, true);
+
+  reviewButton.addEventListener('click', () => {
+    modal.style.display = 'none';
+    if (!pendingButton) return;
+    reviewedButton = pendingButton;
+    const button = pendingButton;
+    pendingButton = null;
+    button.click();
+  });
+
+  returnButton.addEventListener('click', () => {
+    modal.style.display = 'none';
+    pendingButton = null;
+  });
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-low-height-export-guard.js
+</script>
+<script>window.QNA.installLowHeightExportGuard();</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-show-full-image-button.js">window.QNA = window.QNA || {};
+
+window.QNA.installShowFullImageButton = function installShowFullImageButton() {
+  const button = document.getElementById('btnImageFullSize');
+  const warning = document.getElementById('fullImageLowHeightWarningModal');
+  const closeButton = document.getElementById('btnCloseFullImageLowHeightWarning');
+  if (!button || !warning || !closeButton) return;
+
+  button.addEventListener('click', async () => {
+    const current = window.state || {};
+    const isUn = String(current.template || '').startsWith('un-');
+    const is51 = String(current.template || '').startsWith('new-templates-51');
+    const isPhoneCall = current.template === 'phone-call-post';
+    if (!is51 && !isPhoneCall && !isUn) return;
+
+    const unSample = isUn ? '/sos-qna-editor/templates/un-ameer-post/assets/UNimage.png' : '';
+    // v3.13.45 — «🆕 New Post Template» templates use their light-grey sample photo instead of the UN logo.
+    const imageUrl = current.imageUrl || ((window.QNA && typeof window.QNA.resolveNewPostTemplatePhoto === 'function')
+      ? window.QNA.resolveNewPostTemplatePhoto(current.template, unSample) : unSample);
+    if (!imageUrl) return;
+
+    if (isPhoneCall) {
+      window.setPicScale(100);
+      window.setImageX(50);
+      window.setImageY(50);
+      window.syncPreview();
+      window.logActivity('show_full_image_applied', { template: current.template });
+      return;
+    }
+
+    let width = Number(current.imageWidth) || 0;
+    let height = Number(current.imageHeight) || 0;
+    if (!width || !height) {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = imageUrl;
+      });
+      width = image.naturalWidth;
+      height = image.naturalHeight;
+      current.imageWidth = width;
+      current.imageHeight = height;
+    }
+
+    if (isUn) {
+      const aspectRatio = height / (width || 1);
+      current.imageAspectRatio = aspectRatio;
+      current.photoHeightManual = false;
+      if (window.QNA && typeof window.QNA.resolveUnAutoPhotoHeight === 'function') {
+        const targetHeight = window.QNA.resolveUnAutoPhotoHeight({
+          headlineText: (document.getElementById('headlineInput') ? document.getElementById('headlineInput').value : current.headline),
+          textSize: current.textSize,
+          imageWidth: width,
+          imageHeight: height,
+          imageAspectRatio: aspectRatio,
+          textGap: current.textGap,
+          isManual: false,
+          requestedHeight: current.photoHeight,
+          template: current.template
+        });
+        window.setPhotoHeight(targetHeight, { source: 'auto' });
+      } else if (aspectRatio <= 0.95) {
+        const targetHeight = Math.min(880, Math.max(300, Math.round(1010 * aspectRatio)));
+        window.setPhotoHeight(targetHeight, { source: 'show-full-image' });
+      }
+      window.setPicScale(100);
+      window.setImageX(50);
+      window.setImageY(0);
+      window.syncPreview();
+      window.logActivity('show_full_image_applied', {
+        imageWidth: width,
+        imageHeight: height,
+        aspectRatio,
+        template: current.template
+      });
+      return;
+    }
+
+    const layout = window.QNA.getLowHeightImageLayout(width, height, 1080);
+    if (!layout.rawFrameHeight) return;
+
+    current.isLowHeightImage = false;
+    current.pendingLowHeightWarning = false;
+    current.lowHeightWarningShownForUrl = current.imageUrl;
+    current.lowHeightRawFrameHeight = layout.rawFrameHeight;
+    current.photoBaseHeight = layout.rawFrameHeight;
+    const imageWarning = document.getElementById('lowHeightImageModal');
+    const exportWarning = document.getElementById('lowHeightExportWarningModal');
+    if (imageWarning) imageWarning.style.display = 'none';
+    if (exportWarning) exportWarning.style.display = 'none';
+
+    window.setPhotoHeight(layout.rawFrameHeight, { source: 'show-full-image' });
+    window.setPicScale(100);
+    window.setImageX(50);
+    window.setImageY(0);
+    window.updateLowHeightLayoutOption();
+    window.syncPreview();
+    window.logActivity('show_full_image_applied', {
+      imageWidth: width,
+      imageHeight: height,
+      frameHeight: layout.rawFrameHeight,
+      template: current.template
+    });
+
+    if (layout.rawFrameHeight <= 630) {
+      if (typeof window.applyLanguage === 'function') {
+        window.applyLanguage(window.uiLang || localStorage.getItem('qnaEditorLang') || 'ar');
+      }
+      warning.style.display = 'flex';
+    }
+  });
+
+  closeButton.addEventListener('click', () => {
+    warning.style.display = 'none';
+  });
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-show-full-image-button.js
+</script>
+<script>window.QNA.installShowFullImageButton();</script>
+<script>if (window.QNA && typeof window.QNA.installUnAmirOfficialPhotoSection === 'function') window.QNA.installUnAmirOfficialPhotoSection();</script>
+<script>if (window.QNA && typeof window.QNA.installOfficialPhotosSection === 'function') window.QNA.installOfficialPhotosSection();</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-low-height-empty-gap-export-blocker.js">window.QNA = window.QNA || {};
+
+window.QNA.installLowHeightEmptyGapExportBlocker = function installLowHeightEmptyGapExportBlocker() {
+  const modal = document.getElementById('lowHeightEmptyGapExportBlockModal');
+  const closeButton = document.getElementById('btnCloseLowHeightEmptyGapExportBlock');
+  if (!modal || !closeButton) return;
+
+  const outputButtonIds = new Set([
+    'btnExportMethod1',
+    'btnExportMethod2',
+    'btnExportMethod3',
+    'btnExportMethod4',
+    'btnExportMethod5',
+    'btnExportMethod6',
+    'btnExportMethod7',
+    'btnExportMethod8',
+    'btnExportLocal',
+    'btnExport',
+    'btnCopyImage'
+  ]);
+
+  function isSecondaryPostState(current) {
+    return current.secondary === true
+      || current.secondary === 'true'
+      || current.secondary === '1'
+      || current.logoMode === 'secondary'
+      || current.template === 'post-image';
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || !outputButtonIds.has(button.id)) return;
+
+    const current = window.state || {};
+    const imageWidth = Number(current.imageWidth) || 0;
+    const imageHeight = Number(current.imageHeight) || 0;
+    const calculatedHeight = imageWidth && imageHeight
+      ? Math.round(1080 * (imageHeight / imageWidth))
+      : 0;
+    const rawHeight = Number(current.lowHeightRawFrameHeight) || calculatedHeight;
+    const frameHeight = Number(current.photoHeight) || 0;
+    const imageY = Number(current.imageY) || 0;
+    const usesApprovedUpperFeather = rawHeight > 0
+      && rawHeight <= 630
+      && Math.abs(frameHeight - rawHeight) <= 1
+      && imageY > 0;
+    const verifiedDefaultImage = current.imageFormatVerified === true
+      && current.imageFormatKind === 'regular-image'
+      && !current.logoMode;
+    const hasBlockedEmptyGap = String(current.template || '').startsWith('new-templates-51')
+      && !isSecondaryPostState(current)
+      && Boolean(current.imageUrl)
+      && verifiedDefaultImage
+      && rawHeight > 0
+      && rawHeight <= 630
+      && frameHeight > 0
+      && frameHeight <= rawHeight + 1
+      && !usesApprovedUpperFeather;
+
+    if (!hasBlockedEmptyGap) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (typeof window.applyLanguage === 'function') {
+      window.applyLanguage(window.uiLang || localStorage.getItem('qnaEditorLang') || 'ar');
+    }
+    modal.style.display = 'flex';
+  }, true);
+
+  closeButton.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-low-height-empty-gap-export-blocker.js
+</script>
+<script>window.QNA.installLowHeightEmptyGapExportBlocker();</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-low-height-t2-alert-indicator.js">window.QNA = window.QNA || {};
+
+window.QNA.installLowHeightT2AlertIndicator = function installLowHeightT2AlertIndicator() {
+  const indicator = document.getElementById('lowHeightT2AlertIndicator');
+  if (!indicator) return;
+
+  indicator.hidden = true;
+  function isSecondaryPostState(current) {
+    return current.secondary === true
+      || current.secondary === 'true'
+      || current.secondary === '1'
+      || current.logoMode === 'secondary'
+      || current.template === 'post-image';
+  }
+
+  window.setInterval(() => {
+    const current = window.state || {};
+    const width = Number(current.imageWidth) || 0;
+    const height = Number(current.imageHeight) || 0;
+    const calculatedHeight = width && height ? Math.round(1080 * (height / width)) : 0;
+    const rawHeight = Number(current.lowHeightRawFrameHeight) || calculatedHeight;
+    const verifiedDefaultImage = current.imageFormatVerified === true
+      && current.imageFormatKind === 'regular-image'
+      && !current.logoMode;
+    indicator.hidden = !(String(current.template || '').startsWith('new-templates-51')
+      && !isSecondaryPostState(current)
+      && Boolean(current.imageUrl)
+      && verifiedDefaultImage
+      && rawHeight > 0
+      && rawHeight <= 630);
+  }, 250);
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-low-height-t2-alert-indicator.js
+</script>
+<script>window.QNA.installLowHeightT2AlertIndicator();</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-upper-space-export-review-guard.js">window.QNA = window.QNA || {};
+
+window.QNA.installUpperSpaceExportReviewGuard = function installUpperSpaceExportReviewGuard() {
+  const modal = document.getElementById('upperSpaceExportReviewModal');
+  const reviewButton = document.getElementById('btnReviewAndExportUpperSpace');
+  const returnButton = document.getElementById('btnReturnToEditUpperSpace');
+  if (!modal || !reviewButton || !returnButton) return;
+
+  const exportButtonIds = new Set([
+    'btnExportMethod1',
+    'btnExportMethod2',
+    'btnExportMethod3',
+    'btnExportMethod4',
+    'btnExportMethod5',
+    'btnExportMethod6',
+    'btnExportMethod7',
+    'btnExportMethod8',
+    'btnExportLocal',
+    'btnExport'
+  ]);
+  let pendingButton = null;
+  let reviewedButton = null;
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || !exportButtonIds.has(button.id)) return;
+    if (reviewedButton === button) {
+      reviewedButton = null;
+      return;
+    }
+
+    const current = window.state || {};
+    const width = Number(current.imageWidth) || 0;
+    const height = Number(current.imageHeight) || 0;
+    const calculatedHeight = width && height ? Math.round(1080 * (height / width)) : 0;
+    const rawHeight = Number(current.lowHeightRawFrameHeight) || calculatedHeight;
+    const frameHeight = Number(current.photoHeight) || 0;
+    const imageY = Number(current.imageY) || 0;
+    const verifiedDefaultImage = current.imageFormatVerified === true
+      && current.imageFormatKind === 'regular-image'
+      && !current.logoMode;
+    const hasReviewedUpperSpace = String(current.template || '').startsWith('new-templates-51')
+      && Boolean(current.imageUrl)
+      && verifiedDefaultImage
+      && rawHeight > 0
+      && rawHeight <= 630
+      && frameHeight > 0
+      && frameHeight <= rawHeight + 1
+      && imageY > 0;
+
+    if (!hasReviewedUpperSpace) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    pendingButton = button;
+    if (typeof window.applyLanguage === 'function') {
+      window.applyLanguage(window.uiLang || localStorage.getItem('qnaEditorLang') || 'ar');
+    }
+    modal.style.display = 'flex';
+  }, true);
+
+  reviewButton.addEventListener('click', () => {
+    modal.style.display = 'none';
+    if (!pendingButton) return;
+    reviewedButton = pendingButton;
+    const button = pendingButton;
+    pendingButton = null;
+    button.click();
+  });
+
+  returnButton.addEventListener('click', () => {
+    modal.style.display = 'none';
+    pendingButton = null;
+  });
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-upper-space-export-review-guard.js
+</script>
+<script>window.QNA.installUpperSpaceExportReviewGuard();</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-cropped-image-preview-alert.js">window.QNA = window.QNA || {};
+
+window.QNA.installCroppedImagePreviewAlert = function installCroppedImagePreviewAlert() {
+  const alert = document.getElementById('croppedImagePreviewAlert');
+  const previewFrame = document.getElementById('previewFrame');
+  if (!alert || !previewFrame) return;
+
+  let lastSignature = '';
+  let hideTimer = 0;
+
+  function hasVisibleNotificationWindow() {
+    return Array.from(document.querySelectorAll('.modal-overlay, #inactivityModal')).some(el => {
+      const style = window.getComputedStyle(el);
+      return !el.hidden && style.display !== 'none' && style.visibility !== 'hidden';
+    });
+  }
+
+  window.setInterval(() => {
+    const current = window.state || {};
+    if (hasVisibleNotificationWindow()) {
+      lastSignature = '';
+      window.clearTimeout(hideTimer);
+      alert.hidden = true;
+      return;
+    }
+    const verifiedDefaultImage = current.imageFormatVerified === true
+      && current.imageFormatKind === 'regular-image'
+      && !current.logoMode;
+    if (!current.imageUrl || !verifiedDefaultImage) {
+      lastSignature = '';
+      alert.hidden = true;
+      return;
+    }
+
+    const frameDocument = previewFrame.contentDocument;
+    const frameWindow = previewFrame.contentWindow;
+    const wrap = frameDocument && frameDocument.getElementById('photoWrap');
+    const photo = frameDocument && frameDocument.getElementById('userPhoto');
+    if (!frameDocument || !frameWindow || !wrap || !photo || !photo.naturalWidth || !photo.naturalHeight) return;
+
+    const frameWidth = wrap.clientWidth || 0;
+    const frameHeight = wrap.clientHeight || 0;
+    if (!frameWidth || !frameHeight) return;
+
+    const style = frameWindow.getComputedStyle(photo);
+    const fit = style.objectFit || 'cover';
+    const zoom = Math.max(0.01, (Number(current.picScale) || 100) / 100);
+    let baseScale = Math.max(frameWidth / photo.naturalWidth, frameHeight / photo.naturalHeight);
+    if (fit === 'contain') baseScale = Math.min(frameWidth / photo.naturalWidth, frameHeight / photo.naturalHeight);
+    if (fit === 'fill') baseScale = 0;
+    if (fit === 'none') baseScale = 1;
+    if (fit === 'scale-down') baseScale = Math.min(1, frameWidth / photo.naturalWidth, frameHeight / photo.naturalHeight);
+
+    const drawWidth = fit === 'fill' ? frameWidth * zoom : photo.naturalWidth * baseScale * zoom;
+    const drawHeight = fit === 'fill' ? frameHeight * zoom : photo.naturalHeight * baseScale * zoom;
+    const isCropped = drawWidth > frameWidth + 1 || drawHeight > frameHeight + 1;
+    const imageKey = `${String(current.imageUrl).length}:${String(current.imageUrl).slice(-48)}`;
+    const signature = [imageKey, current.template, frameWidth, frameHeight, photo.naturalWidth, photo.naturalHeight, zoom, current.imageX, current.imageY, fit].join('|');
+    if (signature === lastSignature) return;
+    lastSignature = signature;
+
+    window.clearTimeout(hideTimer);
+    if (!isCropped) {
+      alert.hidden = true;
+      return;
+    }
+
+    const upperSpace = Math.max(0, Number(current.imageY) || 0);
+    alert.style.top = `${Math.max(80, upperSpace + frameHeight / 2)}px`;
+    alert.hidden = false;
+    hideTimer = window.setTimeout(() => {
+      alert.hidden = true;
+    }, 7000);
+  }, 250);
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-cropped-image-preview-alert.js
+</script>
+<script>window.QNA.installCroppedImagePreviewAlert();</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-image-unavailable-banner.js">window.QNA = window.QNA || {};
+
+// Keeps the "الصورة غير متوفرة" (#imageUnavailableMsg) banner in sync with the photo
+// thumbnail (#thumb) with permanent listeners, replacing the old one-shot onerror/onload
+// handlers in load-archived-post.js that leaked: after a successful load the stale onerror
+// stayed attached, so any later `thumb.src = ''` (reset, remove, image switch) fired it and
+// the banner stuck visible in every state.
+// Rules:
+// - every successful thumbnail load hides the banner;
+// - a load error shows it ONLY while a real image URL is active (state.imageUrl set) —
+//   errors from clearing the src are ignored, so the explicit "purged archive image"
+//   banner set by load-archived-post.js is not overridden either.
+window.QNA.installImageUnavailableBanner = function installImageUnavailableBanner() {
+  const thumb = document.getElementById('thumb');
+  const msg = document.getElementById('imageUnavailableMsg');
+  if (!thumb || !msg) return;
+
+  thumb.addEventListener('load', () => {
+    msg.hidden = true;
+  });
+
+  thumb.addEventListener('error', () => {
+    const hasActiveImage = !!(window.state && window.state.imageUrl);
+    if (!hasActiveImage) return; // src was cleared programmatically — not a missing image
+    thumb.style.display = 'none';
+    msg.hidden = false;
+  });
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-image-unavailable-banner.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/format-image-file-size.js">// Formats a byte count for the image-size badges: "740 KB" below 1 MB,
+// otherwise "2.4 MB". Returns '' for unknown/zero so callers can hide the badge.
+window.QNA = window.QNA || {};
+window.QNA.formatImageFileSize = function formatImageFileSize(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  const MB = 1024 * 1024;
+  if (n < MB) return `${Math.max(1, Math.round(n / 1024))} KB`;
+  const mb = n / MB;
+  return `${mb >= 10 ? Math.round(mb) : mb.toFixed(1)} MB`;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/format-image-file-size.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/get-image-byte-size.js">// Resolves the byte size of an image URL for the size badges, with a cache so
+// each image is only measured once. Tries HEAD (Content-Length), then a 1-byte
+// range GET (Content-Range total). Returns 0 when the size cannot be
+// determined (e.g. cross-origin without CORS) — callers hide the badge then.
+window.QNA = window.QNA || {};
+window.QNA.getImageByteSize = async function getImageByteSize(url) {
+  if (!url || typeof url !== 'string' || url.startsWith('data:')) {
+    // data: URLs carry their size in place — decode length directly.
+    if (url && url.startsWith('data:')) {
+      const base64 = url.split(',')[1] || '';
+      return Math.floor(base64.length * 3 / 4);
+    }
+    return 0;
+  }
+  const cache = (window.QNA._imageByteSizeCache = window.QNA._imageByteSizeCache || new Map());
+  if (cache.has(url)) return cache.get(url);
+
+  let size = 0;
+  try {
+    const head = await fetch(url, { method: 'HEAD' });
+    if (head.ok) size = parseInt(head.headers.get('content-length') || '0', 10) || 0;
+  } catch (_) { /* fall through to range GET */ }
+
+  if (!size) {
+    try {
+      const res = await fetch(url, { headers: { Range: 'bytes=0-0' } });
+      const range = res.headers.get('content-range') || '';
+      const total = range.split('/')[1];
+      size = parseInt(total || '0', 10) || 0;
+      if (!size && res.ok && res.status === 200) {
+        // Server ignored the range header and sent the whole file.
+        size = (await res.blob()).size;
+      }
+    } catch (_) { /* size stays 0 */ }
+  }
+
+  cache.set(url, size);
+  return size;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/get-image-byte-size.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-image-size-badges.js">// Shows the file size of every image in the sidebar previews so editors can
+// see when a heavy photo will slow editing/exporting: a gray badge on the
+// single dropzone thumbnail (#thumb) and one on each multi-image queue item.
+// Self-contained: watches #thumb's src and the queue's re-renders with
+// MutationObservers, so editor.js needs no per-callsite wiring.
+window.QNA = window.QNA || {};
+window.QNA.installImageSizeBadges = function installImageSizeBadges() {
+  const thumb = document.getElementById('thumb');
+  const badge = document.getElementById('thumbSizeBadge');
+  const queue = document.getElementById('multiImageQueue');
+  if (!thumb || !badge) return;
+
+  async function applyBadge(el, url) {
+    if (!url) { el.hidden = true; el.textContent = ''; return; }
+    el.dataset.sizeUrl = url;
+    const bytes = await window.QNA.getImageByteSize(url);
+    // The image may have changed while we were measuring — never show a
+    // stale size on a newer image.
+    if (el.dataset.sizeUrl !== url) return;
+    const label = window.QNA.formatImageFileSize(bytes);
+    el.textContent = label;
+    el.hidden = !label;
+  }
+
+  function updateThumbBadge() {
+    const visible = thumb.style.display !== 'none' && thumb.getAttribute('src');
+    applyBadge(badge, visible ? thumb.getAttribute('src') : '');
+  }
+
+  function updateQueueBadges() {
+    if (!queue) return;
+    queue.querySelectorAll('.multi-image-wrapper').forEach(wrapper => {
+      const img = wrapper.querySelector('.multi-image-item img');
+      if (!img || !img.getAttribute('src')) return;
+      let itemBadge = wrapper.querySelector('.image-size-badge');
+      if (!itemBadge) {
+        itemBadge = document.createElement('span');
+        itemBadge.className = 'image-size-badge image-size-badge-queue';
+        itemBadge.hidden = true;
+        wrapper.appendChild(itemBadge);
+      }
+      applyBadge(itemBadge, img.getAttribute('src'));
+    });
+  }
+
+  new MutationObserver(updateThumbBadge)
+    .observe(thumb, { attributes: true, attributeFilter: ['src', 'style'] });
+  if (queue) {
+    new MutationObserver(updateQueueBadges).observe(queue, { childList: true });
+  }
+  updateThumbBadge();
+  updateQueueBadges();
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => window.QNA.installImageSizeBadges());
+} else {
+  window.QNA.installImageSizeBadges();
+}
+
+//# sourceURL=/sos-qna-editor/public/js/install-image-size-badges.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/get-large-image-warning.js">// Returns the large-image warning text when an image's byte size crosses the
+// threshold, '' otherwise. Shown in the upload and export processing overlays
+// so editors know a slow step is the image's size, not a stuck app.
+// Threshold: 4 MB — the exported post is always 1080×1350, so photos far above
+// this add processing cost without adding quality.
+window.QNA = window.QNA || {};
+window.QNA.getLargeImageWarning = function getLargeImageWarning(bytes) {
+  const LARGE_IMAGE_BYTES = 4 * 1024 * 1024;
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n < LARGE_IMAGE_BYTES) return '';
+  return 'حجم الصورة كبير .. يرجى الانتظار';
+};
+
+//# sourceURL=/sos-qna-editor/public/js/get-large-image-warning.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/update-upload-progress-overlay.js">window.QNA = window.QNA || {};
+
+// Green processing overlay shown over the post preview while an image uploads,
+// same look as the export overlay. Call with
+// { visible: true, name, sizeBytes, current, total } per file (current/total
+// for multi-image uploads) and { visible: false } when the upload finishes or
+// fails. The detail line shows the file size (KB/MB) so editors connect heavy
+// photos with slow uploads/exports. Works for all templates — the overlay
+// lives in the editor page, not in the template iframe.
+window.QNA.updateUploadProgressOverlay = function updateUploadProgressOverlay(options = {}) {
+  const overlay = document.getElementById('uploadProgressOverlay');
+  if (!overlay) return;
+
+  if (!options.visible) {
+    overlay.hidden = true;
+    const doneBar = document.getElementById('uploadProgressBar');
+    if (doneBar) doneBar.style.width = '0%';
+    return;
+  }
+
+  const total = Math.max(1, parseInt(options.total, 10) || 1);
+  const current = Math.min(total, Math.max(1, parseInt(options.current, 10) || 1));
+
+  const detail = document.getElementById('uploadProgressDetail');
+  if (detail) {
+    const sizeLabel = typeof window.QNA.formatImageFileSize === 'function'
+      ? window.QNA.formatImageFileSize(options.sizeBytes)
+      : '';
+    const parts = [];
+    if (sizeLabel) parts.push(sizeLabel);
+    if (total > 1) parts.push(`${current} من ${total}`);
+    detail.textContent = parts.join(' · ');
+  }
+
+  const bar = document.getElementById('uploadProgressBar');
+  if (bar) {
+    bar.style.width = `${Math.round((current / total) * 100)}%`;
+  }
+
+  const warning = document.getElementById('uploadProgressWarning');
+  if (warning) {
+    const text = typeof window.QNA.getLargeImageWarning === 'function'
+      ? window.QNA.getLargeImageWarning(options.sizeBytes)
+      : '';
+    warning.textContent = text;
+    warning.hidden = !text;
+  }
+
+  overlay.hidden = false;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/update-upload-progress-overlay.js
+</script>
+<script>window.QNA.installImageUnavailableBanner();</script>
+<script data-inline-src="/sos-qna-editor/public/js/install-low-height-gap-preview-alert.js">window.QNA = window.QNA || {};
+
+window.QNA.installLowHeightGapPreviewAlert = function installLowHeightGapPreviewAlert() {
+  const alert = document.getElementById('lowHeightTextPreviewAlert');
+  if (!alert) return;
+
+  let lastSignature = '';
+  let hideTimer = 0;
+
+  function hasVisibleNotificationWindow() {
+    return Array.from(document.querySelectorAll('.modal-overlay, #inactivityModal')).some(el => {
+      const style = window.getComputedStyle(el);
+      return !el.hidden && style.display !== 'none' && style.visibility !== 'hidden';
+    });
+  }
+
+  function isSecondaryPostState(current) {
+    return current.secondary === true
+      || current.secondary === 'true'
+      || current.secondary === '1'
+      || current.logoMode === 'secondary'
+      || current.template === 'post-image';
+  }
+
+  window.setInterval(() => {
+    const current = window.state || {};
+    if (hasVisibleNotificationWindow()) {
+      lastSignature = '';
+      window.clearTimeout(hideTimer);
+      alert.hidden = true;
+      return;
+    }
+    const width = Number(current.imageWidth) || 0;
+    const height = Number(current.imageHeight) || 0;
+    const rawHeight = Number(current.lowHeightRawFrameHeight) || (width && height ? Math.round(1080 * (height / width)) : 0);
+    const frameHeight = Math.max(0, Number(current.photoHeight) || 0);
+    const upperSpace = Math.max(0, Number(current.imageY) || 0);
+    const gapBeforeT2 = 692 - (upperSpace + frameHeight);
+    const verifiedDefaultImage = current.imageFormatVerified === true
+      && current.imageFormatKind === 'regular-image'
+      && !current.logoMode;
+    const shouldShow = String(current.template || '').startsWith('new-templates-51')
+      && !isSecondaryPostState(current)
+      && Boolean(current.imageUrl)
+      && verifiedDefaultImage
+      && current.t2Hide !== true
+      && rawHeight > 0
+      && rawHeight <= 630
+      && gapBeforeT2 > 1;
+    const imageKey = `${String(current.imageUrl || '').length}:${String(current.imageUrl || '').slice(-48)}`;
+    const signature = [imageKey, current.template, rawHeight, frameHeight, upperSpace, gapBeforeT2, current.t2Hide].join('|');
+    if (signature === lastSignature) return;
+    lastSignature = signature;
+
+    window.clearTimeout(hideTimer);
+    if (!shouldShow) {
+      alert.hidden = true;
+      return;
+    }
+
+    alert.style.top = `${Math.max(170, upperSpace + frameHeight / 2 + 90)}px`;
+    alert.hidden = false;
+    hideTimer = window.setTimeout(() => {
+      alert.hidden = true;
+    }, 7000);
+  }, 250);
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-low-height-gap-preview-alert.js
+</script>
+<script>window.QNA.installLowHeightGapPreviewAlert();</script>
+
+<!-- Admin ↔ editor chat (ported from beta; user switcher + gray theme excluded) -->
+<script src="/sos-qna-editor/socket.io/socket.io.js?v=20260717_stable_chat_1"></script>
+<script src="/sos-qna-editor/public/__bundle/editor-features-6.js?v=998521092355"></script>
+<script>window.QNA.installChatWidget();</script>
+<script src="/sos-qna-editor/public/__bundle/editor-features-7.js?v=92629d629666"></script>
+<script>if (window.QNA && typeof window.QNA.installNewUserRegistrationListeners === 'function') window.QNA.installNewUserRegistrationListeners();</script>
+<script data-inline-src="/sos-qna-editor/public/js/boot/ensure-game-scripts-loaded.js">window.QNA = window.QNA || {};
+
+// Lazily loads the deferred /public/js/game/* scripts in exact declaration order
+// ONLY when an account has explicit gameAccess === true from the Admin panel,
+// wires the launcher once all scripts load, and resolves false if any script fails
+// or returns a disabled-account stub.
+window.QNA.ensureGameScriptsLoaded = function ensureGameScriptsLoaded() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return Promise.resolve(false);
+  window.QNA = window.QNA || {};
+  if (window.QNA._gameScriptsReady === true) return Promise.resolve(true);
+  if (window.QNA._gameScriptsLoadPromise) return window.QNA._gameScriptsLoadPromise;
+  const urls = Array.isArray(window.QNA.deferredGameScriptUrls) ? window.QNA.deferredGameScriptUrls.slice() : [];
+  if (!urls.length) {
+    if (typeof window.QNA.installGameLauncher === 'function') {
+      window.QNA.installGameLauncher();
+      window.QNA._gameScriptsReady = true;
+      return Promise.resolve(true);
+    }
+    return Promise.resolve(false);
+  }
+
+  const headOrBody = document.body || document.head || document.documentElement;
+  if (!headOrBody) {
+    console.warn('[QNA] ensureGameScriptsLoaded: document container missing');
+    return Promise.resolve(false);
+  }
+
+  window.QNA._gameScriptsLoadPromise = new Promise((resolve) => {
+    let remaining = urls.length;
+    let hadError = false;
+    const injected = [];
+
+    const finish = () => {
+      const launcherFn = window.QNA && window.QNA.installGameLauncher;
+      if (hadError || typeof launcherFn !== 'function') {
+        for (let j = 0; j < injected.length; j += 1) {
+          if (injected[j] && injected[j].parentNode) {
+            injected[j].parentNode.removeChild(injected[j]);
+          }
+        }
+        window.QNA._gameScriptsLoadPromise = null;
+        window.QNA._gameScriptsReady = false;
+        resolve(false);
+        return;
+      }
+      launcherFn();
+      window.QNA._gameScriptsReady = true;
+      resolve(true);
+    };
+
+    for (let i = 0; i < urls.length; i += 1) {
+      const s = document.createElement('script');
+      s.src = urls[i];
+      s.async = false;
+      injected.push(s);
+      s.onload = () => {
+        remaining -= 1;
+        if (remaining <= 0) finish();
+      };
+      s.onerror = () => {
+        hadError = true;
+        remaining -= 1;
+        if (remaining <= 0) finish();
+      };
+      headOrBody.appendChild(s);
+    }
+  });
+  return window.QNA._gameScriptsLoadPromise;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/boot/ensure-game-scripts-loaded.js
+</script>
+<script>window.QNA=window.QNA||{};window.QNA.deferredGameScriptUrls=["/sos-qna-editor/public/js/game/play-game-synth-sound.js?v=20260913_game_1","/sos-qna-editor/public/js/game/get-game-high-score.js?v=20260913_game_1","/sos-qna-editor/public/js/game/save-game-high-score.js?v=20260913_game_1","/sos-qna-editor/public/js/game/init-game-canvas-context.js?v=20260913_game_1","/sos-qna-editor/public/js/game/handle-game-keyboard-controls.js?v=20260913_game_1","/sos-qna-editor/public/js/game/draw-proportional-logo.js?v=20260913_game_2","/sos-qna-editor/public/js/game/render-vector-doha-landscape.js?v=20260913_game_2","/sos-qna-editor/public/js/game/render-game-tilemap.js?v=20260913_game_2","/sos-qna-editor/public/js/game/render-game-entities.js?v=20260913_game_2","/sos-qna-editor/public/js/game/update-game-player-physics.js?v=20260913_game_1","/sos-qna-editor/public/js/game/check-game-collisions.js?v=20260913_game_1","/sos-qna-editor/public/js/game/play-3d-intro-animation.js?v=20260913_game_1","/sos-qna-editor/public/js/game/create-game-overlay-modal.js?v=20260913_game_1","/sos-qna-editor/public/js/game/close-game-overlay-modal.js?v=20260913_game_1","/sos-qna-editor/public/js/game/open-game-overlay-modal.js?v=20260913_game_1","/sos-qna-editor/public/js/game/multiplayer/init-game-socket-client.js?v=20260913_game_1","/sos-qna-editor/public/js/game/multiplayer/render-game-lobby-modal.js?v=20260913_game_1","/sos-qna-editor/public/js/game/boxing/create-boxing-modal.js?v=20260913_game_1","/sos-qna-editor/public/js/game/boxing/init-boxing-engine.js?v=20260913_game_1","/sos-qna-editor/public/js/game/boxing/handle-boxing-controls.js?v=20260913_game_1","/sos-qna-editor/public/js/game/boxing/update-boxing-physics.js?v=20260913_game_1","/sos-qna-editor/public/js/game/boxing/render-boxing-scene.js?v=20260913_game_1","/sos-qna-editor/public/js/game/boxing/update-boxing-ai.js?v=20260913_game_1","/sos-qna-editor/public/js/game/boxing/open-boxing-game.js?v=20260913_game_1","/sos-qna-editor/public/js/game/soccer/create-soccer-modal.js?v=20260913_game_1","/sos-qna-editor/public/js/game/soccer/init-soccer-engine.js?v=20260913_game_1","/sos-qna-editor/public/js/game/soccer/handle-soccer-controls.js?v=20260913_game_1","/sos-qna-editor/public/js/game/soccer/update-soccer-physics.js?v=20260913_game_1","/sos-qna-editor/public/js/game/soccer/render-soccer-scene.js?v=20260913_game_1","/sos-qna-editor/public/js/game/soccer/update-soccer-ai.js?v=20260913_game_1","/sos-qna-editor/public/js/game/soccer/open-soccer-game.js?v=20260913_game_1","/sos-qna-editor/public/js/game/install-game-launcher.js?v=20260913_game_1"];</script>
+<script data-inline-src="/sos-qna-editor/public/js/game/apply-game-access-visibility.js">window.QNA = window.QNA || {};
+
+// Single-function module: Controls visibility of the Super QNA game launcher button.
+// v3.10.29: games are off for every account until the admin enables them per account.
+window.QNA.applyGameAccessVisibility = function applyGameAccessVisibility(profile) {
+  const p = profile || window.QNA.editorProfile || {};
+  const gameSection = document.getElementById('qnaGameSection');
+  if (!gameSection) return;
+
+  // v3.10.29 — games are OFF for everyone (admin included) unless the admin explicitly granted them
+  // to this account in the Admin control panel. No default from role, name or e-mail.
+  const hasAccess = p.gameAccess === true;
+
+  document.body.classList.toggle('qna-game-granted', hasAccess);
+  gameSection.style.display = hasAccess ? 'flex' : 'none';
+  if (hasAccess && window.QNA && typeof window.QNA.ensureGameScriptsLoaded === 'function') {
+    window.QNA.ensureGameScriptsLoaded();
+  }
+};
+
+// Automatic listener on profile load
+document.addEventListener('qna:profile-loaded', function (e) {
+  if (window.QNA && typeof window.QNA.applyGameAccessVisibility === 'function') {
+    window.QNA.applyGameAccessVisibility(e.detail);
+  }
+});
+
+//# sourceURL=/sos-qna-editor/public/js/game/apply-game-access-visibility.js
+</script>
+<script src="/sos-qna-editor/public/__bundle/editor-features-8.js?v=fda5148c33e6"></script>
+<script>
+  // v3.10.50 — every «تنبيه عدم النشاط» button reloads the editor from the cloud.
+  if (window.QNA && typeof window.QNA.installInactivityForceRefresh === 'function') window.QNA.installInactivityForceRefresh();
+</script>
+<script src="/sos-qna-editor/public/__bundle/editor-features-9.js?v=22008a42bb66"></script>
+</body>
+</html>

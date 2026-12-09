@@ -1,0 +1,156 @@
+{
+ "layouts": [
+  {
+   "id": "body-p01",
+   "nameAr": "صورة و4 تصريحات بإطار منقط",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p01/thumb.png"
+  },
+  {
+   "id": "body-p02",
+   "nameAr": "صورة و4 تصريحات",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p02/thumb.png"
+  },
+  {
+   "id": "body-p03",
+   "nameAr": "صورة و4 تصريحات على خلفية رمادية",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p03/thumb.png"
+  },
+  {
+   "id": "body-p04",
+   "nameAr": "صورة و4 عناوين بفواصل",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p04/thumb.png"
+  },
+  {
+   "id": "body-p06",
+   "nameAr": "صورة وصندوق عنابي وعمودان",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p06/thumb.png"
+  },
+  {
+   "id": "body-p07",
+   "nameAr": "3 صور",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p07/thumb.png"
+  },
+  {
+   "id": "body-p08",
+   "nameAr": "صورتان مع تصريحين لكل منهما",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p08/thumb.png"
+  },
+  {
+   "id": "body-p09",
+   "nameAr": "5 أرقام",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p09/thumb.png"
+  },
+  {
+   "id": "body-p10",
+   "nameAr": "6 أرقام في مربعات",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p10/thumb.png"
+  },
+  {
+   "id": "body-p11",
+   "nameAr": "صندوق بارز وعمودان",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p11/thumb.png"
+  },
+  {
+   "id": "body-p12",
+   "nameAr": "6 عناوين بمعيّنات وشريط عنابي",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p12/thumb.png"
+  },
+  {
+   "id": "body-p13",
+   "nameAr": "3 عناوين بمعيّنات وشريط عنابي",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p13/thumb.png"
+  },
+  {
+   "id": "body-p14",
+   "nameAr": "عنوانان بفاصل وشريط عنابي",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p14/thumb.png"
+  },
+  {
+   "id": "body-p15",
+   "nameAr": "4 عناوين بمعيّنات",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p15/thumb.png"
+  },
+  {
+   "id": "body-p16",
+   "nameAr": "شريطان عنابي وبيج",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p16/thumb.png"
+  },
+  {
+   "id": "body-p17",
+   "nameAr": "صورة دائرية بين 4 تصريحات بإطار منقط",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p17/thumb.png"
+  },
+  {
+   "id": "body-p18",
+   "nameAr": "صورة دائرية بين 4 تصريحات على خلفية بيج",
+   "groups": [
+    "statements"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p18/thumb.png"
+  },
+  {
+   "id": "body-p19",
+   "nameAr": "3 عناوين بمعيّنات وعنوانان في إطارين",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p19/thumb.png"
+  },
+  {
+   "id": "body-p20",
+   "nameAr": "عنوانان بمعيّنين",
+   "groups": [
+    "general"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/body/body-p20/thumb.png"
+  }
+ ]
+}

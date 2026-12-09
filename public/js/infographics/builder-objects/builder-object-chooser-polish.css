@@ -1,0 +1,15 @@
+.infographic-object-chooser{font-family:inherit;padding:22px;border:1px solid rgba(138,21,56,.16);box-shadow:0 16px 64px #0003}
+.infographic-object-chooser__header{display:grid;gap:16px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid rgba(138,21,56,.18)}
+.infographic-object-chooser__header h3{margin:0;color:#8A1538;font:inherit;font-size:21px;font-weight:700;line-height:1.5}
+.infographic-object-chooser__toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.infographic-object-chooser__toolbar select,.infographic-object-chooser__toolbar button{box-sizing:border-box;min-height:44px;padding:10px 16px;border:1px solid #8A1538;border-radius:8px;background:#8A1538;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.infographic-object-chooser__toolbar select{min-width:190px;max-width:75%}
+.infographic-object-chooser__toolbar select option{background:#fff;color:#8A1538;font-weight:700}
+.infographic-object-chooser__toolbar button{min-width:90px}
+.infographic-object-chooser__toolbar button:hover{filter:brightness(.93)}
+.infographic-object-chooser__toolbar select:focus-visible,.infographic-object-chooser__toolbar button:focus-visible,.infographic-object-chooser__grid button:focus-visible{outline:3px solid #CEA289;outline-offset:3px}
+.infographic-object-chooser__grid{gap:12px}
+.infographic-object-chooser__grid button{padding:10px;border-color:rgba(138,21,56,.2);background:#fff;font-family:inherit;font-weight:700;transition:background .15s,border-color .15s}
+.infographic-object-chooser__grid button:hover{background:#faf3f5;border-color:#8A1538}
+.infographic-object-chooser__grid span{font-weight:700;color:#4D4D4F}
+@media(max-width:460px){.infographic-object-chooser{padding:16px}.infographic-object-chooser__toolbar{gap:8px}.infographic-object-chooser__toolbar select{min-width:0;flex:1}.infographic-object-chooser__toolbar button{min-width:76px;padding:10px}}

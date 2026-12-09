@@ -1,0 +1,38 @@
+/* v3.11.86 — Admin panel «🖼️ الصور الرسمية» (scoped to .official-photos-admin). */
+.official-photos-admin__note { font-size: 13px; color: #555; line-height: 1.7; margin-bottom: 14px; }
+.official-photos-admin__add { border: 1px dashed #8a1538; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; background: #fcf8f9; }
+.official-photos-admin__add-title { font-weight: 700; color: #8a1538; margin-bottom: 8px; font-size: 14px; }
+.official-photos-admin__add-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.official-photos-admin__add-row input[type=text] { flex: 1 1 220px; font: inherit; padding: 7px 10px; border: 1px solid #ccc; border-radius: 6px; min-width: 0; }
+.official-photos-admin__add-row input[type=file] { flex: 1 1 220px; min-width: 0; font-size: 13px; }
+.official-photos-admin__add-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: #444; }
+.official-photos-admin__add-preview img { width: 96px; height: 60px; object-fit: contain; background: #eee; border-radius: 6px; }
+.official-photos-admin__btn { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid #8a1538; background: #fff; color: #8a1538; cursor: pointer; }
+.official-photos-admin__btn:hover { background: #f6eef1; }
+.official-photos-admin__btn.is-primary { background: #8a1538; color: #fff; }
+.official-photos-admin__btn.is-primary:hover { background: #73102e; }
+.official-photos-admin__btn.is-danger { border-color: #b42318; color: #b42318; }
+.official-photos-admin__btn:disabled { opacity: .45; cursor: not-allowed; }
+.official-photos-admin__status { min-height: 20px; font-size: 13px; margin: 4px 0 10px; color: #555; }
+.official-photos-admin__status[data-kind="error"] { color: #b42318; font-weight: 600; }
+.official-photos-admin__status[data-kind="ok"] { color: #157f3b; font-weight: 600; }
+.official-photos-admin__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.official-photos-admin__card { border: 1px solid #e3e3e8; border-radius: 10px; padding: 10px; background: #fff; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.official-photos-admin__thumb { display: block; border-radius: 8px; overflow: hidden; background: #f0f0f2; aspect-ratio: 16 / 10; }
+.official-photos-admin__thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.official-photos-admin__name { font-weight: 700; font-size: 14px; color: #1a1a1f; overflow-wrap: anywhere; }
+.official-photos-admin__meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; color: #6b6b76; }
+.official-photos-admin__source { background: #f2f2f5; border-radius: 999px; padding: 1px 8px; }
+.official-photos-admin__source[data-source="upload"] { background: #f6eef1; color: #8a1538; }
+.official-photos-admin__fit { font-size: 12px; color: #157f3b; }
+.official-photos-admin__fit[data-bad="1"] { color: #b45309; }
+.official-photos-admin__warn { font-size: 12px; color: #b45309; }
+.official-photos-admin__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.official-photos-admin__rename { display: flex; flex-wrap: wrap; gap: 6px; }
+.official-photos-admin__rename input { flex: 1 1 140px; min-width: 0; font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid #ccc; border-radius: 6px; }
+.official-photos-admin__empty { color: #6b6b76; font-size: 13px; padding: 10px 0; }
+.official-photos-admin__hidden { margin-top: 14px; }
+.official-photos-admin__hidden-title { font-weight: 700; font-size: 13px; color: #555; margin-bottom: 6px; }
+.official-photos-admin__hidden-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #eee; font-size: 13px; }
+.official-photos-admin__hidden-row img { width: 64px; height: 40px; object-fit: contain; background: #f0f0f2; border-radius: 4px; opacity: .6; }
+.official-photos-admin__hidden-row span { flex: 1; min-width: 0; overflow-wrap: anywhere; color: #6b6b76; }

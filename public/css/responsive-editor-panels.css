@@ -1,0 +1,14 @@
+/* v3.10.49 — responsive fixes below the topbar (editor page, Post + Infographics). */
+@media (max-width: 900px) {
+  /* The sticky status line («جاهز.») sits over the preview footer: give it a solid background. */
+  .panel-preview > #status.status {
+    background: var(--panel, #ffffff);
+    border-top: 1px solid var(--line, #e5e5ea);
+    z-index: 5;
+  }
+  /* The preview's side sliders stick out a few px on small phones: clip them without making the
+     preview a scroll container (keeps position: sticky working). */
+  .panel-preview {
+    overflow-x: clip;
+  }
+}

@@ -1,0 +1,2 @@
+/* The cutout observer may add its button after panels render. Regular builder frames never offer it. */
+#generalInfographicsSection .qna-builder-regular-image + .pc-open-btn { display:none!important; }

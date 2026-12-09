@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="infographic-qse-closing-en"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-qse-closing-en</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «Qatar Stock Exchange» closing (اغلاق البورصة) — English Instagram 1080x1350, companion of infographic-qse-closing
+   (v3.13.16, Hasan 1 Nov 2026). Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/البورصة/
+   اغلاق البورصة/البورصة اليومية - انجليزي Folder/البورصة اليومية - انجليزي.idml). 1pt = 1px.
+   plate.png = the artwork's data-off export (البورصة اليومية - انجليزي2.png: logos, title, «General Index», «Value»
+   (kept as designed — Hasan 1 Nov 2026), «Trades», «Volume», «Traded Value», arrows, «Top Gainer / Top Loser», footer).
+   The English artwork is the Arabic one mirrored with the SAME type sizes (index / change / trading numbers / counts /
+   rows measured identical to the pixel on the two data-on exports), so the sizes are the Arabic template's and every
+   baseline was measured on Hasan's English data-on export (البورصة اليومية - انجليزي.png) the same way.
+   The artwork's loser values sit 5 px right of the gainer values and its loser names ~4 px right of the gainer names
+   (hand-placed) — both kept as drawn. Values arrive from the Arabic Instagram copy on export (official QSE English
+   company names, English date, Latin digits); the change row is painted by qse-closing-en/apply-qse-closing-en-change.js. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');font-weight:500}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-qse-closing-en/assets/plate.png?v=1796804420026') center/100% 100% no-repeat}
+.qe-bold{font-family:din;font-weight:700;line-height:1}
+.qe-med{font-family:dinm,din;font-weight:500;line-height:1}
+.qe-ltr{direction:ltr;unicode-bidi:isolate}
+.qe-name{left:628px;width:270px;height:64px;color:#000000;justify-content:flex-start;text-align:left;white-space:nowrap;direction:ltr}
+.qe-name.qe-loser{left:632px;width:266px}
+.qe-pct{left:904.5px;width:118px;height:64px;color:#ffffff;direction:ltr;unicode-bidi:isolate}
+.qe-pct.qe-loser{left:910px}
+.qe-count{top:858.5px;width:70px;height:80px}
+/* The date stays on ONE line (same rule as the Arabic copy, v3.12.99); the fit loop still shrinks a date that is too wide. */
+.layer[data-field=date],.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/qse-closing-en/init-qse-closing-en.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-stock-closing-gainer-rows.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-stock-closing-loser-rows.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/apply-stock-closing-rows.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/qse-closing-en/apply-qse-closing-en-change.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/install-baseline-watch.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/format-stock-closing-change-en.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/align-text-to-baseline.js">
+</head><body><main id="infographicCanvas">
+
+<!-- Date -->
+<div class="layer label qe-bold" data-field="date" data-baseline="363.3" data-size="31.3" style="left:140px;top:324px;width:800px;height:80px;color:#595959"></div>
+
+<!-- General Index (maroon box) -->
+<div class="layer label qe-bold" data-field="index" data-baseline="485.0" data-size="46.1" style="left:293px;top:429px;width:205px;height:110px;color:#ffffff"></div>
+
+<!-- Change: points (left) and percent (right) of «Value» — green on a rise, red on a fall -->
+<div class="layer label qe-bold qe-ltr" id="qeChangePts" data-baseline="561.8" data-size="28.4" style="left:61px;top:528.5px;width:140px;height:70px;color:#058843"></div>
+<div class="layer label qe-bold qe-ltr" id="qeChangePct" data-baseline="561.8" data-size="28.4" style="left:368.5px;top:528.5px;width:130px;height:70px;color:#058843"></div>
+
+<!-- Trades / Volume / Traded Value -->
+<div class="layer label qe-bold" data-field="trades" data-baseline="646.8" data-size="33.3" style="left:262px;top:606px;width:261px;height:80px;color:#ffffff"></div>
+<div class="layer label qe-bold" data-field="volume" data-baseline="728.3" data-size="33.3" style="left:262px;top:688.5px;width:261px;height:80px;color:#ffffff"></div>
+<div class="layer label qe-bold" data-field="value" data-baseline="809.8" data-size="33.3" style="left:262px;top:768.5px;width:261px;height:80px;color:#ffffff"></div>
+
+<!-- Companies up (green) / down (red) / unchanged (black) -->
+<div class="layer label qe-bold qe-count" data-field="gainers_count" data-baseline="903.1" data-size="38.7" style="left:135px;color:#058843"></div>
+<div class="layer label qe-bold qe-count" data-field="losers_count" data-baseline="903.1" data-size="38.7" style="left:273.5px;color:#D2232A"></div>
+<div class="layer label qe-bold qe-count" data-field="unchanged_count" data-baseline="903.1" data-size="38.7" style="left:411px;color:#000000"></div>
+
+<!-- Top Gainer (5 rows, biggest first) -->
+<div class="layer label qe-med qe-name" data-gainer-name-row="1" data-baseline="523.7" data-size="22.3" style="top:493.9px"></div>
+<div class="layer label qe-bold qe-pct" data-gainer-pct-row="1" data-baseline="522.3" data-size="25.2" style="top:493.9px"></div>
+<div class="layer label qe-med qe-name" data-gainer-name-row="2" data-baseline="587.4" data-size="22.3" style="top:557.6px"></div>
+<div class="layer label qe-bold qe-pct" data-gainer-pct-row="2" data-baseline="589.0" data-size="25.2" style="top:557.6px"></div>
+<div class="layer label qe-med qe-name" data-gainer-name-row="3" data-baseline="651.0" data-size="22.3" style="top:621.2px"></div>
+<div class="layer label qe-bold qe-pct" data-gainer-pct-row="3" data-baseline="652.6" data-size="25.2" style="top:621.2px"></div>
+<div class="layer label qe-med qe-name" data-gainer-name-row="4" data-baseline="713.7" data-size="22.3" style="top:684.9px"></div>
+<div class="layer label qe-bold qe-pct" data-gainer-pct-row="4" data-baseline="715.8" data-size="25.2" style="top:684.9px"></div>
+<div class="layer label qe-med qe-name" data-gainer-name-row="5" data-baseline="778.3" data-size="22.3" style="top:748.5px"></div>
+<div class="layer label qe-bold qe-pct" data-gainer-pct-row="5" data-baseline="779.9" data-size="25.2" style="top:748.5px"></div>
+<!-- Top Loser (5 rows, biggest fall first) -->
+<div class="layer label qe-med qe-name qe-loser" data-loser-name-row="1" data-baseline="917.4" data-size="22.3" style="top:886.6px"></div>
+<div class="layer label qe-bold qe-pct qe-loser" data-loser-pct-row="1" data-baseline="915.5" data-size="25.2" style="top:886.6px"></div>
+<div class="layer label qe-med qe-name qe-loser" data-loser-name-row="2" data-baseline="980.0" data-size="22.3" style="top:950.2px"></div>
+<div class="layer label qe-bold qe-pct qe-loser" data-loser-pct-row="2" data-baseline="981.1" data-size="25.2" style="top:950.2px"></div>
+<div class="layer label qe-med qe-name qe-loser" data-loser-name-row="3" data-baseline="1042.6" data-size="22.3" style="top:1013.8px"></div>
+<div class="layer label qe-bold qe-pct qe-loser" data-loser-pct-row="3" data-baseline="1044.7" data-size="25.2" style="top:1013.8px"></div>
+<div class="layer label qe-med qe-name qe-loser" data-loser-name-row="4" data-baseline="1107.3" data-size="22.3" style="top:1077.5px"></div>
+<div class="layer label qe-bold qe-pct qe-loser" data-loser-pct-row="4" data-baseline="1108.4" data-size="25.2" style="top:1077.5px"></div>
+<div class="layer label qe-med qe-name qe-loser" data-loser-name-row="5" data-baseline="1170.9" data-size="22.3" style="top:1141.1px"></div>
+<div class="layer label qe-bold qe-pct qe-loser" data-loser-pct-row="5" data-baseline="1173.0" data-size="25.2" style="top:1141.1px"></div>
+
+<!-- Values as they arrive; the visible rows and change are sorted / written from here (init-qse-closing-en.js) -->
+<div id="qseClosingData" style="display:none" aria-hidden="true">
+  <span data-field="change_points"></span><span data-field="change_percent"></span>
+  <span data-field="gainer_name_0"></span><span data-field="gainer_pct_0"></span>
+  <span data-field="gainer_name_1"></span><span data-field="gainer_pct_1"></span>
+  <span data-field="gainer_name_2"></span><span data-field="gainer_pct_2"></span>
+  <span data-field="gainer_name_3"></span><span data-field="gainer_pct_3"></span>
+  <span data-field="gainer_name_4"></span><span data-field="gainer_pct_4"></span>
+  <span data-field="loser_name_0"></span><span data-field="loser_pct_0"></span>
+  <span data-field="loser_name_1"></span><span data-field="loser_pct_1"></span>
+  <span data-field="loser_name_2"></span><span data-field="loser_pct_2"></span>
+  <span data-field="loser_name_3"></span><span data-field="loser_pct_3"></span>
+  <span data-field="loser_name_4"></span><span data-field="loser_pct_4"></span>
+</div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/qse-closing-en/init-qse-closing-en.js?v=20261101_1"></script>
+</body></html>

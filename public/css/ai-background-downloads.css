@@ -1,0 +1,12 @@
+/* v3.11.23 — «🪄 الخلفيات المولّدة — تنزيل» (left panel) */
+.qna-gen-bg-dl { margin: 12px 0; padding: 10px; border: 1px solid #e6d2d8; border-radius: 12px; background: #fbf4f6; }
+.qna-gen-bg-dl__title { font-weight: 700; color: #8A1538; margin-bottom: 8px; }
+.qna-gen-bg-dl__grid { display: grid; gap: 8px; }
+.qna-gen-bg-dl__item { display: grid; grid-template-columns: 56px 1fr auto; gap: 8px; align-items: center; background: #fff; border-radius: 10px; padding: 6px; }
+.qna-gen-bg-dl__item img { width: 56px; height: 70px; object-fit: cover; border-radius: 6px; background: #f2f2f4; }
+.qna-gen-bg-dl__meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; }
+.qna-gen-bg-dl__text { color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qna-gen-bg-dl__tag { align-self: flex-start; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #eee; color: #555; }
+.qna-gen-bg-dl__tag.is-saved { background: #e7f4ea; color: #1f7a3a; }
+.qna-gen-bg-dl__btn { border: 1px solid #8A1538; background: #fff; color: #8A1538; border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; white-space: nowrap; }
+.qna-gen-bg-dl__btn:hover { background: #8A1538; color: #fff; }

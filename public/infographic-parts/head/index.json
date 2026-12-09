@@ -1,0 +1,76 @@
+{
+ "layouts": [
+  {
+   "id": "head-p01",
+   "nameAr": "شريط بيج قصير",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p01/thumb.png"
+  },
+  {
+   "id": "head-p02",
+   "nameAr": "عنوانان فرعيان في مربعين",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p02/thumb.png"
+  },
+  {
+   "id": "head-p04",
+   "nameAr": "سطر بزخرفة جانبية",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p04/thumb.png"
+  },
+  {
+   "id": "head-p05",
+   "nameAr": "شريط عنابي عريض",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p05/thumb.png"
+  },
+  {
+   "id": "head-p06",
+   "nameAr": "سطر فوق العنوان وسطر تحته",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p06/thumb.png"
+  },
+  {
+   "id": "head-p07",
+   "nameAr": "شريط بيج عريض بنقطتين",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p07/thumb.png"
+  },
+  {
+   "id": "head-p09",
+   "nameAr": "عنوان كبير وشريط بيج",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p09/thumb.png"
+  },
+  {
+   "id": "head-p10",
+   "nameAr": "شريطان عنابي وبيج",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p10/thumb.png"
+  },
+  {
+   "id": "head-p11",
+   "nameAr": "سطر قصير وشريط عنابي",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/head/head-p11/thumb.png"
+  }
+ ]
+}

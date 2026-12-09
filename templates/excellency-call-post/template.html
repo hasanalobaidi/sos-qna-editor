@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QNA Excellency Phone Call Template — اتصال معاليه</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+  /* t3 uses DIN Next LT W23 Medium. The file is NOT yet in /fonts — drop
+     DIN_NEXT__ARABIC_medium.ttf (or .otf) there and it takes effect immediately.
+     Until then the src list falls through to Regular, so nothing breaks. */
+  @font-face {
+    font-family: 'DINNextArabic-Medium';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf') format('truetype'),
+         url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_medium.ttf') format('truetype'),
+         url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .canvas-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+  }
+
+  /* Editable image window — measured from the exported background: 69,204 · 366x435.
+     The white card and its shadow are baked in, so this is the inner window only. */
+  .photo-wrap {
+    position: absolute;
+    left: var(--photo-left, 69px);
+    top: var(--photo-top, 204px);
+    width: var(--photo-width, 366px);
+    height: var(--photo-height, 435px);
+    border-radius: 0px 32px 0px 32px;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  /* TRUE COVER at 100%: the image always fills the 366x435 window with no white gaps.
+     object-fit: cover scales it so BOTH axes reach the frame and crops whichever one
+     overflows — a wide photo loses its sides, a tall photo loses top and bottom.
+     The previous rule (height: 100%; width: auto) only fitted by height, so a narrow
+     portrait left white bars down both sides.
+     object-position pans along whichever axis is actually cropped; the other axis has
+     nothing to move, so its slider is disabled in the editor. */
+  .photo-wrap img.user-photo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-pos-x, 50%) var(--image-pos-y, 50%);
+    transform: scale(var(--image-scale, 1));
+    transform-origin: var(--image-pos-x, 50%) var(--image-pos-y, 50%);
+    display: block;
+    user-select: none;
+    z-index: 1;
+  }
+
+  /* إظهار الصورة كاملة — whole picture inside the fixed window, nothing cropped */
+  /* إظهار الصورة كاملة — whole picture inside the window, nothing cropped */
+  .photo-wrap.fit-contain img.user-photo {
+    object-fit: contain;
+  }
+
+  .photo-wrap.no-image {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-family: 'DINNextArabic-Regular', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 26px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    text-align: center;
+  }
+
+  /* Caller lines under the portrait — PSD group 'المتصل الاخر', ALL centred on x = 249
+     (9 + 480/2). The boxes are deliberately wider than the text needs: with
+     white-space: nowrap a line wider than its box overflows toward the RTL end instead of
+     staying centred, which pinned the three lines to a common RIGHT edge and made the bold
+     t2 look shifted left. A generous box keeps every line centred on the same axis.
+     Colours differ from اتصال الأمير: this background is light, so t1/t2 are QNA anabi
+     #8a1538 and t3 is black rather than white/cream. */
+  .caller-line {
+    position: absolute;
+    left: 9px;
+    width: 480px;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    z-index: 3;
+    transform: translateX(var(--caller-x-offset, 0px));
+  }
+
+  /* ONE LINE ALWAYS — a wrapped title would collide with the line below it */
+  .t1 {
+    white-space: nowrap;
+    top: 689px;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: 32.55px;
+    line-height: 1.2;
+    color: #8a1538;
+  }
+
+  /* ONE LINE ALWAYS — see .t1 */
+  .t2 {
+    white-space: nowrap;
+    top: 732px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-weight: normal;
+    font-size: 32.55px;
+    line-height: 1.2;
+    color: #8a1538;
+  }
+
+  /* DIN Next LT W23 Medium. `white-space: pre` honours line breaks the editor types with
+     ENTER (up to two lines) but never auto-wraps, so the layout only ever changes on purpose. */
+  .t3 {
+    top: 791.5px;
+    font-family: 'DINNextArabic-Medium', sans-serif;
+    font-weight: normal;
+    font-size: 22.68px;
+    line-height: 1.2;
+    color: #000000;
+    white-space: pre;
+    overflow: visible;
+  }
+
+  /* v3.14.52 — the caller lines must look like the baked name block of معاليه on the other side.
+     Measured against background.png / background-en.png (same words typed on both sides):
+     1) NAME (t2): in the PSD the name is DIN Next Bold 32.55 at 91% horizontal scale (Arabic AND
+        English plates). The live line was at 100%, so it came out 9% wider and heavier.
+     2) INK: Photoshop blends text edges with gamma (~1.45), so its dark-on-light type is thinner
+        than the browser's for the very same font and size (t1 stroke 2.5px baked vs 3.0px live).
+        #exCallerPhotoshopInk applies that edge curve to the three live lines. It only reshapes the
+        anti-aliased edge pixels — glyphs, sizes, colours and positions are untouched.
+     Do not remove one without the other, and never use it on اتصال الأمير (light type on a dark
+     plate behaves the other way round). Details: docs/CALL-CALLER-WEIGHT-MATCH.md */
+  .caller-line {
+    filter: url(#exCallerPhotoshopInk);
+  }
+  .t2 {
+    transform: translateX(var(--caller-x-offset, 0px)) scaleX(0.91);
+  }
+
+  /* Main text — PSD 'FileNameBox', vertically centred in the white card (41,903 → 1040,1183).
+     The flex box ONLY centres and must contain exactly one child: direct children of a flex
+     container each become their own flex item, which would break the paragraph into one
+     column per highlighted run. */
+  .headline-box {
+    position: absolute;
+    left: 70px;
+    top: 937px;
+    width: 940px;
+    height: 220px;
+    /* PROTECTION AREA — the text may never touch or cross the card behind it.
+       The card is 41,903 → 1040,1183; this box is already inset 29px left/right, and the
+       padding keeps 16px clear top and bottom. overflow:hidden is the hard backstop, but
+       it should never trigger: fit-headline-to-box.js shrinks the type until it fits. */
+    box-sizing: border-box;
+    padding: 16px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+
+  .headline {
+    width: 100%;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: var(--headline-font-size, 34.21px);
+    /* المسافة بين الأسطر — editor-adjustable. 1.3 is the PSD auto-leading value and the
+       shared default across BOTH call templates. */
+    line-height: var(--headline-line-height, 1.4);
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  /* Anabi runs stay inline so they remain part of the same paragraph flow.
+     #8a1538 is THE QNA anabi and the only maroon allowed anywhere in this project.
+     The PSD measured #791234 on t1/t2/date, but that was overridden by editorial
+     decision on 2026-07-19 — never reintroduce a second maroon. */
+  .headline .hl {
+    color: #8a1538;
+    display: inline;
+  }
+
+  .date {
+    position: absolute;
+    left: 800px;
+    /* PSD ink top is 1268 (layer already raised 2px in the updated PSD);
+       1262 aligns it, then 3px up as requested = 1259 */
+    top: 1259px;
+    width: 260px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-size: 20.98px;
+    line-height: 1.2;
+    color: #8a1538;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+    z-index: 3;
+  }
+
+  /* English / LTR Layout Overrides */
+  html[dir="ltr"] .photo-wrap,
+  body.content-ltr .photo-wrap {
+    left: 645px !important;
+  }
+  html[dir="ltr"] .caller-line,
+  body.content-ltr .caller-line {
+    left: 591px !important;
+  }
+  html[dir="ltr"] .t1,
+  body.content-ltr .t1 {
+    white-space: pre !important;
+    top: 698.68px !important;
+    font-size: 22.92px;
+  }
+  html[dir="ltr"] .t2,
+  body.content-ltr .t2 {
+    white-space: pre !important;
+    top: var(--ex-call-en-t2-top, 737.68px) !important;
+    font-size: 22.92px;
+  }
+  html[dir="ltr"] .t3,
+  body.content-ltr .t3 {
+    white-space: pre !important;
+    top: var(--ex-call-en-t3-top, 775.68px) !important;
+    font-size: 20.83px;
+  }
+  html[dir="ltr"] .date,
+  body.content-ltr .date {
+    left: 27px !important;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg" src="/sos-qna-editor/templates/excellency-call-post/background.png" alt="">
+
+    <div class="photo-wrap no-image" id="photoWrap">
+      <img class="user-photo" id="userPhoto" src="" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="📷 Click to update the photo">📷 اضغط لتحديث الصورة</div>
+    </div>
+
+    <!-- Caller lines start EMPTY on purpose: the inputs show grey placeholder hints, exactly
+         like نص الاتصال, so an editor cannot publish the sample name by forgetting to change it. -->
+    <!-- v3.14.52 — edge curve for the caller lines (see the .caller-line comment in the styles).
+         It lives INSIDE #canvas so every export path that clones the canvas takes it along. -->
+    <svg id="exCallerInkDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;">
+      <defs>
+        <filter id="exCallerPhotoshopInk" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncA id="exCallerInkCurve" type="gamma" amplitude="1" exponent="1.5" offset="0"></feFuncA>
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+    <div class="caller-line t1" id="t1"></div>
+    <div class="caller-line t2" id="t2"></div>
+    <div class="caller-line t3" id="t3"></div>
+
+    <div class="headline-box"><div class="headline" id="headline"></div></div>
+    <div class="date" id="date">السبت 11 يوليو 2026</div>
+  </div>
+
+  <!-- This template's own scripts — strictly one function per file, shared with nothing -->
+  <script>window.QNA = {};</script>
+  <script src="/sos-qna-editor/public/js/is-ltr-content.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/get-content-direction-vars.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-content-direction-to-document.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-background-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-image-placeholder-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/set-template-content-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/join-excellency-waw-to-anabi-run.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/format-excellency-highlighted-text.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/load-excellency-anabi-terms.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/apply-excellency-anabi-terms.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-image.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-image-fit.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-headline.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/format-excellency-caller-title-two-lines.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/wrap-wide-excellency-caller-title.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/keep-excellency-caller-title-full-size.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/align-excellency-caller-baselines.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/fit-caller-lines.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/refit-excellency-caller-lines-after-fonts.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/wrap-caller-line-at-limit.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/update-caller-positions.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-t1.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-t2.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-t3.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-date.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/fit-headline-to-box.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-line-height.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-caller-x-offset.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-headline-size.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-photo-frame.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-photo-height.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-image-position.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-image-x-position.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-render-mode.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/set-all.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/ready.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/bootstrap-excellency-anabi-terms.js"></script>
+  <script src="/sos-qna-editor/templates/excellency-call-post/js/apply-query-params.js"></script>
+  <script src="/sos-qna-editor/public/js/install-date-text-fitter.js?v=20260719_content_lang_1"></script>
+  <script>window.QNA.installDateTextFitter();</script>
+</body>
+</html>

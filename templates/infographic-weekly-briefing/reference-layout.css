@@ -1,0 +1,42 @@
+/* Measured against the 1080 x 1350 pt InDesign PDF. Portrait circle is intentional. */
+.canvas { background: #fff; }
+.canvas-texture { opacity: 1; mix-blend-mode: normal; }
+.header-logos { top: 39px; left: 348.58px; right: auto; width: 383px; height: 86px; gap: 0; }
+.header-logo-qna { position: absolute; right: 0; top: 0; width: 96px; height: 86px; }
+.header-divider { position: absolute; left: 274.5px; top: 0; height: 86px; opacity: 1; }
+.header-logo-mofa { position: absolute; left: 0; top: 5px; width: 263.06px; height: 76.24px; }
+.speaker-category { top: 187px; font-family: 'DINNextArabic-Bold'; font-size: 32px; line-height: 42px; color: #595959; }
+.headline-wrap { top: 237px; }
+.headline-text { font-family: 'DINNextArabic-Bold'; font-size: 44.47px; line-height: 57.2px; }
+.middle-section { top: 361px; left: 0; right: 0; height: 329px; }
+.speaker-column { top: 0; right: 151px; width: 278px; }
+.speaker-dome { width: 216px; height: 216px; border-radius: 50%; box-shadow: none; flex: none; }
+.speaker-dome img { object-position: center; }
+.speaker-info { margin-top: 0; }
+.speaker-title { font-family: 'DINNextArabic-Bold'; font-size: 21.78px; line-height: 30px; color: #595959; }
+.speaker-name { font-family: 'DINNextArabic-Bold'; font-size: 22px; line-height: 30px; margin: 0; }
+.speaker-role { font-family: 'DINNextArabic-Bold'; font-size: 21.78px; line-height: 26.14px; color: #595959; }
+/* v3.10.65: «النص البارز» default 20 px higher (Hasan) — was top: 127px. */
+.quote-column { top: 107px; left: 142.5px; right: auto; width: 437.7px; min-height: 0; display: block; }
+.quote-text-wrap { font-family: 'DINNextArabic-Heavy'; font-size: 30.5px; line-height: 48.8px; white-space: normal; }
+#quoteText { white-space: pre-line; }
+.quote-text-wrap .quote-mark { font-size: 30.5px; vertical-align: 0; }
+.cards-section { top: 720.44px; left: 53.18px; right: auto; width: 973.63px; height: 532.56px; }
+.cards-section::before, .cards-section::after { content: ''; position: absolute; left: 0; width: 100%; background: rgba(255,255,255,.85); border-radius: 13px; }
+.cards-section::before { top: 0; height: 165px; }
+.cards-section::after { top: 354.51px; height: 178.05px; }
+.card-block { width: 440px; z-index: 1; }
+.card-1, .card-3 { right: 33px; }
+.card-2, .card-4 { left: 33px; }
+.card-1, .card-2 { top: 29px; }
+.card-3, .card-4 { top: 206.25px; }
+.card-5 { top: 376.51px; left: 266.815px; right: auto; width: 440px; }
+.card-dots { gap: 0; margin-bottom: 8px; direction: ltr; }
+.dot-maroon, .dot-gold { width: 14px; height: 14px; }
+.dot-gold { margin-left: -7px; }
+.card-box, .card-5 .card-box { background: none; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; }
+.card-text { font-family: 'DINNextArabic-Regular'; font-size: 25px; line-height: 29px; }
+.card-3 .card-text, .card-4 .card-text { width: 390px; }
+.card-5 .card-text { width: 425px; }
+.footer-container { bottom: 36px; height: 24px; }
+.footer-img { width: 550px; height: 24px; max-width: none; object-fit: contain; }

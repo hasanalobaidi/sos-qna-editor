@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-mojaz-daily"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-mojaz-daily</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «موجز الأخبار» — الثوابت / Nov 2026 / يومي (X & Instagram 1080×1350, Arabic only, manual input).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/موجز الأخبار/x and insta size/مجوز الأخبار x size.idml)
+   and live @QatarNewsAgency November 2026 X examples. Uses the mandatory approved Nov 2026 footer
+   (/sos-qna-editor/public/qna-brand/footer-nov-2026-white.png, 549×24 preserved aspect ratio 366×16 over the sea). */
+@font-face{font-family:dinhvy;src:url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf')}
+@font-face{font-family:dinbld;src:url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')}
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+@font-face{font-family:dinreg;src:url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf')}
+#infographicCanvas{width:1080px;height:1350px;background:url('/sos-qna-editor/templates/infographic-mojaz-daily/assets/background.png?v=1796804420014') center/100% 100% no-repeat;position:relative;overflow:hidden}
+.mojaz-qna-logo{position:absolute;left:923px;top:76px;width:108px;height:97px;object-fit:contain;pointer-events:none}
+.mojaz-footer{position:absolute;left:686px;top:1308px;width:366px;height:16px;display:block;pointer-events:none}
+.mojaz-headline{font-family:dinhvy,din,sans-serif;font-weight:900;line-height:1;left:180px;top:62px;width:720px;height:80px;color:#8A1538;white-space:nowrap}
+.mojaz-headline .qna-baseline-run{white-space:nowrap}
+.mojaz-date-line{position:absolute;top:172.2px;width:102.05px;height:4px;background:#8A1538;pointer-events:none}
+.mojaz-date-line.left-line{left:275.71px}
+.mojaz-date-line.right-line{left:702.33px}
+.layer[data-field=date]{font-family:dinmd,din,sans-serif;line-height:1;left:386px;top:146px;width:308px;height:60px;color:#595959;white-space:nowrap}
+.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+#mojazCardsRoot{position:absolute;inset:0;pointer-events:none}
+.mojaz-card{position:absolute;box-sizing:border-box;background:rgba(199,156,105,0.14);border-radius:28.28px 0 28.28px 0}
+.mojaz-card.is-draggable{cursor:grab;pointer-events:auto;touch-action:none}
+.mojaz-card.is-draggable:active{cursor:grabbing}
+.mojaz-card.is-selected-card{outline:2px dashed rgba(138,21,56,0.55);outline-offset:2px}
+.mojaz-card.has-gold-border{border:1px solid #c79c69}
+.mojaz-city-tab{position:absolute;right:0;top:-37.5px;min-width:150.5px;max-width:392px;height:36.5px;padding:0 20px;box-sizing:border-box;background:#ffffff;border:1px solid #c79c69;border-radius:28.28px 0 28.28px 0;display:flex;align-items:center;justify-content:center}
+.mojaz-city-tab-text{font-family:dinbld,din,sans-serif;font-weight:700;font-size:24px;line-height:1;color:#8A1538;white-space:nowrap;text-align:center;transform:translateY(-3.5px)}
+.mojaz-card-body{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:366px;font-family:dinreg,din,sans-serif;font-weight:400;font-size:21.14px;line-height:25.95px;color:#111111;direction:rtl}
+.mojaz-card-body.is-preview,.mojaz-city-tab.is-preview{opacity:0.78}
+.mojaz-card-body-inner{width:366px;direction:rtl}
+.mojaz-card-line{width:366px;line-height:25.95px;direction:rtl;white-space:normal}
+.mojaz-card-line.is-justified{text-align:justify;text-align-last:justify}
+.mojaz-card-line.is-last{text-align:right;text-align-last:right}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/init-mojaz-daily-page.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/normalize-mojaz-body-text.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/wrap-mojaz-body-lines.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/justify-mojaz-line-with-kashidas.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/build-mojaz-justified-lines.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/get-mojaz-safe-bounds.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/get-mojaz-preview-text.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/get-default-mojaz-items.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/parse-mojaz-items.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/measure-mojaz-card-height.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/assign-mojaz-group-cells.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/place-mojaz-cells-equal-gaps.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/assign-mojaz-compact-cells.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/compute-mojaz-group-layout.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/shrink-mojaz-preview-items.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/compute-mojaz-auto-layout.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/order-mojaz-items-by-visual-grid.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/snap-mojaz-box-position.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/install-mojaz-canvas-drag.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/fit-mojaz-card-elements.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/install-baseline-watch.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/mojaz-daily/render-mojaz-daily-cards.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/align-text-to-baseline.js">
+</head><body><main id="infographicCanvas">
+
+<img class="mojaz-qna-logo" src="/sos-qna-editor/public/qna-brand/qna-logo-anabi.png" alt="">
+
+<div class="layer label mojaz-headline" data-field="headline" data-field-managed="1" data-baseline="111.5" data-size="50.03"></div>
+
+<div class="mojaz-date-line left-line"></div>
+<div class="mojaz-date-line right-line"></div>
+<div class="layer label" data-field="date" data-field-managed="1" data-baseline="182.5" data-size="31"></div>
+
+<div id="mojazCardsRoot"></div>
+
+<img class="mojaz-footer" src="/sos-qna-editor/public/qna-brand/footer-nov-2026-white.png" alt="">
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20261127_mojaz_10"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/mojaz-daily/init-mojaz-daily-page.js?v=20261128_mojaz_16"></script>
+</body></html>

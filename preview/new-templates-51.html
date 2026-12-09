@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script>
+<meta charset="UTF-8">
+<title>QNA New Templates 51</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #d9d9d9;
+  }
+  .canvas-bg {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1350px;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+  .canvas-bg-sec {
+    display: none;
+  }
+  .canvas.secondary-page .canvas-bg-main {
+    display: none;
+  }
+  .canvas.secondary-page .canvas-bg-sec {
+    display: block;
+  }
+  .photo-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: var(--photo-height, 655px);
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 70px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 70px), transparent 100%);
+  }
+  .photo-wrap.no-image {
+    height: 810px;
+    outline: 2px dashed rgba(122, 31, 61, 0.28);
+    outline-offset: -2px;
+    cursor: pointer;
+  }
+  .photo-wrap.no-image .user-photo {
+    height: auto;
+    object-fit: contain;
+    object-position: 50% 0;
+  }
+  .canvas.is-rendering .photo-wrap.no-image {
+    background: transparent;
+    outline: 0;
+    cursor: default;
+  }
+  .user-photo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-x, 50%) var(--image-y, 0%);
+    display: block;
+    user-select: none;
+  }
+  .photo-wrap.logo-mode {
+    top: 87.75px !important;
+    height: 577.5px !important;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+  }
+  .photo-wrap.logo-mode .user-photo {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+  .canvas:not(.section-gray) .photo-wrap.logo-mode .user-photo {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    object-fit: fill !important;
+    object-position: center top !important;
+    transform: none !important;
+  }
+  .canvas.section-gray .photo-wrap.logo-mode {
+    top: 140px !important;
+    height: 595px !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%) !important;
+  }
+  .canvas.section-gray .photo-wrap.logo-mode::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(95, 95, 95, 0.10);
+    pointer-events: none;
+  }
+  .canvas.section-gray .photo-wrap.logo-mode .user-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+  .canvas.section-gray.logo-white .qna-logo,
+  .canvas.section-gray.logo-gray .qna-logo {
+    --qna-logo-left: 890px;
+    --qna-logo-top: 38px;
+    --qna-logo-width: 110px;
+    --qna-logo-height: 99px;
+  }
+  .placeholder {
+    color: #111111;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: 48px;
+    padding: 24px 48px;
+    background: rgba(221, 255, 228, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(143, 216, 157, 0.72);
+    border-radius: 80px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .headline {
+    position: absolute;
+    left: 72.944px;
+    top: var(--headline-top, 758.709px);
+    width: 935.501px;
+    height: var(--headline-height, 369.291px);
+    z-index: 10;
+    box-sizing: border-box;
+    padding: 16px 38px 18px;
+    border-radius: 25px;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0, transparent 9%, transparent 91%, rgba(0, 0, 0, 0.25) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0, transparent 18%, transparent 78%, rgba(0, 0, 0, 0.18) 100%),
+      var(--filenamebox-color, #84273d);
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-weight: 300;
+    font-size: var(--headline-font-size, 52px);
+    line-height: 1.6;
+    color: #ffffff;
+    text-shadow: 0 5px 5px rgba(0, 0, 0, 0.75);
+    direction: var(--content-dir, rtl);
+    display: flex;
+    align-items: center;
+  }
+  .headline-text {
+    display: block;
+    width: 100%;
+    transform: translateY(calc(-11px + var(--headline-y-offset, 0px)));
+  }
+  .headline-text.is-preview {
+    opacity: 0.78;
+  }
+  .canvas.is-rendering .headline-text.is-preview {
+    visibility: hidden;
+  }
+  .headline-line {
+    display: block;
+    width: 100%;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: justify;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+  }
+  .headline-line.is-ltr,
+  .canvas.content-ltr .headline-line {
+    text-align: left !important;
+    text-align-last: left !important;
+    text-justify: auto !important;
+    word-spacing: normal !important;
+  }
+  .headline-line.is-last {
+    text-align: var(--content-align-edge, right);
+    text-align-last: var(--content-align-edge, right);
+  }
+  .headline-line.is-ltr.is-last,
+  .canvas.content-ltr .headline-line.is-last {
+    text-align: left !important;
+    text-align-last: left !important;
+  }
+  .section-tag {
+    position: absolute;
+    left: 0;
+    top: 25.716px;
+    width: 227.783px;
+    height: 74.057px;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+  }
+  .qna-logo {
+    position: absolute;
+    /* The QNA mark sits in the top corner opposite the reading direction: top
+       right for Arabic, top left for English. --qna-logo-left still carries the
+       Arabic position (and the gray-section overrides below still set it), so
+       the Arabic layout is untouched; --qna-logo-inline-start is what moves. */
+    left: var(--qna-logo-inline-start, var(--qna-logo-left, 890.101px));
+    top: var(--qna-logo-top, 55.822px);
+    width: var(--qna-logo-width, 107.4px);
+    height: var(--qna-logo-height, 96.214px);
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    transform: translateX(var(--qna-logo-x-offset, 0px));
+  }
+  .qna-logo-white {
+    display: none;
+  }
+  .qna-logo-gray {
+    display: none;
+  }
+  .canvas.logo-white .qna-logo-anabi {
+    display: none;
+  }
+  .canvas.logo-white .qna-logo-white {
+    display: block;
+  }
+  /* Gray QNA logo (رمادي): white logo recolored to 80% black — gray section only */
+  .canvas.logo-gray .qna-logo-anabi,
+  .canvas.logo-gray .qna-logo-white {
+    display: none;
+  }
+  .canvas.logo-gray .qna-logo-gray {
+    display: block;
+  }
+  .canvas[data-qna-logo-hidden="1"] .qna-logo {
+    display: none !important;
+  }
+  .t2-background {
+    position: absolute;
+    /* The badge hugs the reading edge of the post. In Arabic that is the right
+       side; in English the anchors swap so it hugs the left, mirroring the
+       headline block below it. Both values default to the Arabic layout. */
+    right: var(--t2-anchor-right, 117.857px);
+    left: var(--t2-anchor-left, auto);
+    top: var(--t2-top, 692px);
+    width: fit-content;
+    min-width: 100px;
+    max-width: 860px;
+    height: 66.709px;
+    z-index: 10;
+    box-sizing: border-box;
+    padding: 0 30px;
+    border-radius: 29px 29px 0 0;
+    background: var(--t2-background-color, #f4eeee);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .t2-text {
+    display: inline-block;
+    transform: translateY(calc(var(--t2-y-offset, 0px) + 5px));
+    color: var(--t2-text-color, #7a1f3d);
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: var(--t2-font-size, 45px);
+    font-weight: normal;
+    line-height: 1;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+  }
+  .date-box {
+    position: absolute;
+    /* Arabic: bottom left, at 111px. English: mirrored to the bottom right, at
+       the same 783px inset from the opposite edge (1080 - 111 - 186). */
+    left: var(--date-box-left, 111px);
+    top: var(--date-top, 1126.332px);
+    width: 186px;
+    height: 31.668px;
+    z-index: 10;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px 5px 15px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    overflow: hidden;
+    background: var(--datebox-color, #621527);
+    color: #ffffff;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+  }
+  /* Secondary Page Layout (even pages) */
+  .canvas.secondary-page .headline,
+  .canvas.secondary-page .t2-background {
+    display: none !important;
+  }
+  .canvas.secondary-page .date-box {
+    /* Not mirrored in English, on purpose. This pill is already on the right and
+       the secondary footer occupies the left side, so mirroring it would drop it
+       on top of the footer. The !important also shields it from the main page's
+       --date-box-left override. */
+    left: 829.653px !important;
+    top: 1264px !important;
+    border-top-left-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+    border-bottom-left-radius: 14px !important;
+    border-bottom-right-radius: 14px !important;
+  }
+  .canvas.secondary-page #whiteBackground {
+    display: none !important;
+  }
+  .canvas.section-gray #whiteBackground {
+    display: none !important;
+  }
+  .canvas.secondary-page .photo-wrap {
+    top: var(--secondary-photo-top, 371.25px) !important;
+    height: var(--secondary-photo-height, 607.5px) !important;
+    background: transparent !important;
+  }
+  .canvas.secondary-page .user-photo {
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: 50% 50% !important;
+    transform: none !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+  }
+</style>
+<link rel="stylesheet" href="/sos-qna-editor/templates/new-templates-51/secondary-footer-protection.css?v=31235">
+<link rel="stylesheet" href="/sos-qna-editor/templates/new-templates-51/secondary-date-windows.css?v=31236">
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg canvas-bg-main" src="/sos-qna-editor/templates/new-templates-51/assets/51_main_bg.png?v=20261101_footer_19" alt="">
+    <img class="canvas-bg canvas-bg-sec" src="/sos-qna-editor/templates/new-templates-51/assets/51_sec_bg.png?v=20261101_footer_19" alt="">
+    <div class="white-background" id="whiteBackground" style="display: none; position: absolute; left: 0; top: 0; width: 1080px; height: 766px; background: url('/sos-qna-editor/templates/new-templates-51/assets/whitebackground.png?v=20260713_restore_whitebackground_1') top left / 100% 100% no-repeat; z-index: 1; pointer-events: none;"></div>
+    <div class="photo-wrap no-image" id="photoWrap">
+      <img class="user-photo" id="userPhoto" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="Place one or more images">ضع صورة واحدة أو أكثر</div>
+    </div>
+    <img class="qna-logo qna-logo-anabi" src="/sos-qna-editor/templates/new-templates-51/assets/qna-logo-anabi.png?v=1796804420095" alt="">
+    <img class="qna-logo qna-logo-white" src="/sos-qna-editor/templates/new-templates-51/assets/qna-logo-white.png?v=1796804420096" alt="">
+    <img class="qna-logo qna-logo-gray" src="/sos-qna-editor/templates/new-templates-51/assets/qna-logo-gray.png?v=20260715_gray_qna_logo_1" alt="">
+    <div class="t2-background" id="t2Background"><span class="t2-text"></span></div>
+    <div class="headline" id="headline"><span class="headline-text" id="headlineText"></span></div>
+    <div class="date-box" id="dateBox"></div>
+  </div>
+
+  <script>window.QNA = {};</script>
+  <script data-inline-src="/sos-qna-editor/public/js/is-ltr-content.js">// Single predicate used by every content-direction branch in the editor and in
+// the templates. Anything that needs to know "is the post text English?" asks
+// this function, so the definition of LTR lives in exactly one place.
+function isLtrContent(contentLang) {
+  const lang = String(contentLang || '').toLowerCase();
+  return ['en', 'fr', 'de', 'es', 'ru'].includes(lang);
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.isLtrContent = isLtrContent;
+  window.isLtrContent = isLtrContent;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/is-ltr-content.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/get-content-direction-vars.js">// Maps a content language to the two CSS custom properties every template uses
+// for text direction. Templates never test the language themselves - they only
+// consume --content-dir and --content-align-edge, so adding a third language
+// later means changing this map and nothing else.
+//
+// alignEdge is the "start" edge of the text: right for RTL, left for LTR. It is
+// used wherever a template aligns text to the reading edge (51 T2 badge, the
+// last line of a justified headline, the phone-call date).
+function getContentDirectionVars(contentLang) {
+  const ltr = window.QNA && window.QNA.isLtrContent
+    ? window.QNA.isLtrContent(contentLang)
+    : String(contentLang || '').toLowerCase() === 'en';
+
+  return ltr
+    ? { dir: 'ltr', alignEdge: 'left', oppositeEdge: 'right' }
+    : { dir: 'rtl', alignEdge: 'right', oppositeEdge: 'left' };
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.getContentDirectionVars = getContentDirectionVars;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/get-content-direction-vars.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-content-direction-to-document.js">// Applies a content language to a template document by setting the two CSS
+// custom properties that every template's stylesheet reads.
+//
+// This is the single point where direction reaches the rendered post. Templates
+// contain no language logic of their own - they declare
+// direction: var(--content-dir, rtl) and text-align: var(--content-align-edge,
+// right), and the rtl/right fallbacks mean a template that never calls this
+// function renders exactly as it did before English support existed.
+function applyContentDirectionToDocument(contentLang) {
+  const vars = window.QNA.getContentDirectionVars(contentLang);
+  const root = document.documentElement;
+
+  root.style.setProperty('--content-dir', vars.dir);
+  root.style.setProperty('--content-align-edge', vars.alignEdge);
+  root.setAttribute('dir', vars.dir);
+  root.setAttribute('lang', vars.dir === 'ltr' ? 'en' : 'ar');
+  document.body && document.body.classList.toggle('content-ltr', vars.dir === 'ltr');
+
+  window.QNA.contentLang = vars.dir === 'ltr' ? 'en' : 'ar';
+  return vars;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyContentDirectionToDocument = applyContentDirectionToDocument;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-content-direction-to-document.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js">// Mirrors the QNA mark to the opposite top corner for English posts, on any
+// template that delivers the logo as its own element rather than baked into the
+// background image.
+//
+// The mark is mirrored by *inset*, never by copying a coordinate: an element
+// whose left edge is at 890.101px has its right edge 82.499px from the canvas
+// edge, and that inset is what has to be preserved on the other side. Copying
+// the 890.101px would drop the logo into the middle of the post.
+//
+// The inset is measured rather than tabled because templates size and place
+// their mark differently (and the 51 gray section overrides both at runtime).
+// The measurement is taken with the mirror cleared, so it always reads the
+// underlying Arabic layout instead of a previously mirrored value.
+//
+// Templates whose logo is part of background.png cannot be handled here at all
+// — there is no element to move. Those use an English background asset instead;
+// see apply-background-language.js.
+function applyMirroredQnaLogo(contentLang) {
+  const CANVAS_WIDTH = 1080;
+  const root = document.documentElement;
+
+  if (!window.QNA.isLtrContent(contentLang)) {
+    root.style.removeProperty('--qna-logo-inline-start');
+    return null;
+  }
+
+  const logo = document.querySelector('.qna-logo');
+  if (!logo) return null;
+
+  root.style.removeProperty('--qna-logo-inline-start');
+  const styles = getComputedStyle(logo);
+  const baseLeft = parseFloat(styles.left) || 0;
+  const width = parseFloat(styles.width) || 0;
+  const mirroredLeft = CANVAS_WIDTH - baseLeft - width;
+
+  root.style.setProperty('--qna-logo-inline-start', mirroredLeft + 'px');
+  return mirroredLeft;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyMirroredQnaLogo = applyMirroredQnaLogo;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-mirrored-qna-logo.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-background-language.js">// Swaps in an English background asset on templates whose QNA mark is baked
+// into the background image.
+//
+// Six templates (post, amir-post, amir-post-grey, amir-call-post,
+// excellency-call-post, phone-call-post) have no logo element at all — the mark
+// is painted into background.png. There is nothing for CSS to move, so English
+// needs its own artwork with the mark already on the left.
+//
+// The swap is probe-then-apply, never apply-then-hope: the English file is
+// loaded into a detached Image first and the visible background is only
+// repointed once that load succeeds. A template with no English asset yet keeps
+// its Arabic background and renders exactly as it does today, so this can ship
+// before any artwork exists and each file starts working the moment it is
+// dropped in. A failed probe is remembered so a missing asset is not re-fetched
+// on every language flip.
+//
+// Naming convention for the artwork: alongside `background.png`, add
+// `background-en.png` in the same folder (same size, same everything, mark
+// mirrored). The extension is taken from whatever the template already uses.
+const englishBackgroundProbes = {};
+
+function applyBackgroundLanguage(contentLang) {
+  const canvasBackgrounds = document.querySelectorAll('.canvas-bg');
+  if (!canvasBackgrounds.length) return;
+
+  canvasBackgrounds.forEach(img => {
+    // Remember the authored source once, so Arabic can always be restored
+    // exactly rather than reconstructed.
+    if (!img.dataset.bgDefault) img.dataset.bgDefault = img.getAttribute('src') || '';
+    const original = img.dataset.bgDefault;
+    if (!original) return;
+
+    if (!window.QNA.isLtrContent(contentLang)) {
+      if (img.getAttribute('src') !== original) img.setAttribute('src', original);
+      return;
+    }
+
+    const englishSource = original.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '-en$1$2');
+    if (englishBackgroundProbes[englishSource] === false) return;   // known missing
+    if (englishBackgroundProbes[englishSource] === true) {
+      img.setAttribute('src', englishSource);
+      return;
+    }
+
+    const probe = new Image();
+    probe.onload = () => {
+      englishBackgroundProbes[englishSource] = true;
+      if (window.QNA.isLtrContent(window.QNA.contentLang)) {
+        img.setAttribute('src', englishSource);
+      }
+    };
+    probe.onerror = () => {
+      // No English artwork for this template yet — keep the Arabic background.
+      englishBackgroundProbes[englishSource] = false;
+    };
+    probe.src = englishSource;
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyBackgroundLanguage = applyBackgroundLanguage;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-background-language.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/foreign-languages/get-foreign-subtitle-default.js">function getForeignSubtitleDefault(langCode) {
+  const code = String(langCode || '').toLowerCase();
+  const map = {
+    fr: 'Préliminaire',
+    de: 'Vorläufig',
+    es: 'Preliminar',
+    ru: 'Предварительно'
+  };
+  return map[code] || '';
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.getForeignSubtitleDefault = getForeignSubtitleDefault;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/foreign-languages/get-foreign-subtitle-default.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/foreign-languages/get-foreign-headline-preview-text.js">function getForeignHeadlinePreviewText(langCode) {
+  const code = String(langCode || '').toLowerCase();
+  const map = {
+    fr: 'Texte principal',
+    de: 'Haupttext',
+    es: 'Texto principal',
+    ru: 'Основной текст'
+  };
+  const word = map[code] || '';
+  return word ? Array(11).fill(word).join(' ') : '';
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.getForeignHeadlinePreviewText = getForeignHeadlinePreviewText;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/foreign-languages/get-foreign-headline-preview-text.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/foreign-languages/get-foreign-image-placeholder-prompt.js">function getForeignImagePlaceholderPrompt(langCode) {
+  const code = String(langCode || '').toLowerCase();
+  const map = {
+    fr: 'Placez une ou plusieurs images',
+    de: 'Fügen Sie ein oder mehrere Bilder ein',
+    es: 'Coloque una o más imágenes',
+    ru: 'Поместите одно или несколько изображений'
+  };
+  return map[code] || '';
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.getForeignImagePlaceholderPrompt = getForeignImagePlaceholderPrompt;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/foreign-languages/get-foreign-image-placeholder-prompt.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/apply-image-placeholder-language.js">// Translates the "drop an image here" prompt shown inside an empty photo frame.
+//
+// This prompt is never exported - it disappears the moment an image is added,
+// and is hidden during render - but it is the largest piece of text on an empty
+// canvas, so leaving it in Arabic made the whole preview look untranslated even
+// when everything around it had been done.
+//
+// The wording differs per template (a flag, one image, several images), so the
+// English text lives in the template's own markup as data-placeholder-en rather
+// than in a table here. This function only performs the swap. The authored
+// Arabic is captured into data-placeholder-ar on first run, so switching back
+// restores it exactly rather than reconstructing it.
+function applyImagePlaceholderLanguage(contentLang) {
+  const el = document.getElementById('placeholder');
+  if (!el) return;
+
+  if (!el.dataset.placeholderAr) el.dataset.placeholderAr = el.textContent.trim();
+
+  const lang = String(contentLang || '').toLowerCase();
+  if (window.QNA && typeof window.QNA.getForeignImagePlaceholderPrompt === 'function') {
+    const foreignPrompt = window.QNA.getForeignImagePlaceholderPrompt(lang);
+    if (foreignPrompt) {
+      el.textContent = foreignPrompt;
+      return;
+    }
+  }
+
+  const english = el.dataset.placeholderEn;
+  if (!english) return;
+
+  el.textContent = window.QNA.isLtrContent(lang)
+    ? english
+    : el.dataset.placeholderAr;
+}
+
+if (typeof window !== 'undefined') {
+  window.QNA = window.QNA || {};
+  window.QNA.applyImagePlaceholderLanguage = applyImagePlaceholderLanguage;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/apply-image-placeholder-language.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/set-template-content-language.js">// The setter every template exposes so the editor (and the server renderers)
+// can switch a post between English and Arabic through the same window.QNA.set*
+// interface used by every other field.
+//
+// Templates with extra direction-sensitive parts register a hook by defining
+// window.QNA.applyT2AnchorDirection (51) - this function calls whatever hooks
+// exist, so templates without them need no code at all.
+window.QNA = window.QNA || {};
+window.QNA.setContentLanguage = function setTemplateContentLanguage(lang) {
+  const validLangs = ['en', 'ar', 'fr', 'de', 'es', 'ru'];
+  const normalized = validLangs.includes(String(lang || '').toLowerCase()) ? String(lang || '').toLowerCase() : 'ar';
+
+  window.QNA.contentLang = normalized;
+
+  window.QNA.applyContentDirectionToDocument(normalized);
+
+  if (typeof window.QNA.applyT2AnchorDirection === 'function') {
+    window.QNA.applyT2AnchorDirection(normalized);
+  }
+  // Logo and background are how a template expresses direction outside of text:
+  // templates with a logo element mirror it, templates with the mark baked into
+  // background.png swap to English artwork instead.
+  window.QNA.applyMirroredQnaLogo(normalized);
+  window.QNA.applyBackgroundLanguage(normalized);
+  window.QNA.applyImagePlaceholderLanguage(normalized);
+  if (typeof window.QNA.applyMirroredDatePill === 'function') {
+    window.QNA.applyMirroredDatePill(normalized);
+  }
+  if (typeof window.QNA.applyPreviewPlaceholderLanguage === 'function') {
+    window.QNA.applyPreviewPlaceholderLanguage(normalized);
+  }
+
+  // Text already on the page was laid out for the previous direction, so any
+  // template that measures and re-wraps its own text must redo that work now.
+  if (typeof window.QNA.setHeadline === 'function' && window.QNA.currentHeadlineText !== undefined) {
+    window.QNA.setHeadline(window.QNA.currentHeadlineText);
+  }
+  if (typeof window.QNA.adjustT2FontSize === 'function') {
+    window.QNA.adjustT2FontSize();
+  }
+  if (typeof window.QNA.fitDateText === 'function') {
+    window.QNA.fitDateText();
+  }
+
+  return normalized;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/set-template-content-language.js
+</script>
+  <script data-inline-src="/sos-qna-editor/public/js/justify-line-with-word-spacing.js">// Latin counterpart to justifyLineWithKashidas.
+//
+// The Arabic justifier stretches a line by inserting tatweel (kashida)
+// characters between joinable letters. That is meaningless in Latin script - it
+// would print literal "ـ" marks through English words - so English lines are
+// stretched by widening the gaps between words instead.
+//
+// The kashida function returns a rewritten string; this one returns a
+// word-spacing value in pixels, because the text itself must not change. The
+// caller applies it as style.wordSpacing. Returning 0 means "leave the line
+// alone", which is the correct result for a single-word line or a line that is
+// already at or beyond the target width.
+//
+// Each line is rendered in its own nowrap div, so CSS text-align: justify
+// cannot do this for us - the browser only justifies lines it broke itself.
+function justifyLineWithWordSpacing(ctx, line, maxWidth) {
+  const text = String(line || '').trim();
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length <= 1) return 0;
+
+  const naturalWidth = ctx.measureText(text).width;
+  if (naturalWidth >= maxWidth) return 0;
+
+  const gaps = words.length - 1;
+  const extraPerGap = (maxWidth - naturalWidth) / gaps;
+
+  // A gap stretched past roughly one space-width per gap reads as broken
+  // spacing rather than justified text (the classic "rivers" problem on a
+  // short last-but-one line). Beyond that cap the line is left ragged, which
+  // looks far better than a line of isolated words.
+  const spaceWidth = ctx.measureText(' ').width || 0;
+  const maxExtraPerGap = spaceWidth * 3;
+
+  return Math.max(0, Math.min(extraPerGap, maxExtraPerGap));
+}
+
+if (typeof window !== 'undefined') {
+  window.justifyLineWithWordSpacing = justifyLineWithWordSpacing;
+  window.QNA = window.QNA || {};
+  window.QNA.justifyLineWithWordSpacing = justifyLineWithWordSpacing;
+}
+
+//# sourceURL=/sos-qna-editor/public/js/justify-line-with-word-spacing.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-t2-anchor-direction.js?v=1796804420103">// Swaps which edge the 51 subtitle (T2) badge is pinned to.
+//
+// The badge is width: fit-content, so it cannot simply be re-aligned - it has
+// to be re-anchored. In Arabic it hangs from right: 117.857px; in English the
+// right anchor is released and the same inset is applied on the left, which
+// mirrors the badge to sit above the start of the now left-aligned headline.
+//
+// The 117.857px inset is preserved rather than recomputed so the badge keeps
+// its designed offset from the headline box edge in both directions.
+window.QNA.applyT2AnchorDirection = function applyT2AnchorDirection(contentLang) {
+  const ltr = window.QNA.isLtrContent(contentLang);
+  const root = document.documentElement;
+
+  root.style.setProperty('--t2-anchor-right', ltr ? 'auto' : '117.857px');
+  root.style.setProperty('--t2-anchor-left', ltr ? '117.857px' : 'auto');
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-t2-anchor-direction.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/get-t2-default-text.js?v=1796804420103">// The 51 subtitle badge falls back to a default label when the editor has not
+// typed one. That default has to follow the content language - an English post
+// showing the Arabic word "التمهيدي" was the most visible leak of the old
+// Arabic-only assumption.
+//
+// A subtitle the user actually typed is never replaced; this only supplies the
+// placeholder.
+window.QNA.getT2DefaultText = function getT2DefaultText(contentLang) {
+  const lang = String(contentLang || (window.QNA.getContentLanguage
+    ? window.QNA.getContentLanguage()
+    : window.QNA.contentLang)).toLowerCase();
+
+  const map = {
+    fr: 'Préliminaire',
+    de: 'Vorläufig',
+    es: 'Preliminar',
+    ru: 'Предварительно',
+    en: 'Preliminary',
+    ar: 'التمهيدي'
+  };
+  if (map[lang]) return map[lang];
+
+  if (typeof window.QNA.getForeignSubtitleDefault === 'function') {
+    const foreignSubtitle = window.QNA.getForeignSubtitleDefault(lang);
+    if (foreignSubtitle) return foreignSubtitle;
+  }
+
+  return window.QNA.isLtrContent(lang) ? 'Preliminary' : 'التمهيدي';
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/get-t2-default-text.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-preview-placeholder-language.js?v=1796804420103">// The 51 subtitle badge, translated only when it still holds an untouched
+// default.
+//
+// The image prompt used to be handled here too, but every template has one, so
+// it moved to the shared public/js/apply-image-placeholder-language.js. What is
+// left is genuinely 51-specific: no other template has a subtitle badge.
+//
+// A subtitle the editor typed is their words and must survive a language
+// switch, so anything outside the known defaults is left exactly as it is.
+window.QNA.applyPreviewPlaceholderLanguage = function applyPreviewPlaceholderLanguage(contentLang) {
+  const subtitleDefaults = ['Preliminary', 'التمهيدي', 'Préliminaire', 'Vorläufig', 'Preliminar', 'Предварительно', ''];
+  const t2 = document.querySelector('.t2-text');
+  if (t2 && subtitleDefaults.includes(t2.textContent.trim())) {
+    t2.textContent = window.QNA.getT2DefaultText(contentLang);
+  }
+
+  // The headline filler is regenerated by setHeadline, which the shared content
+  // language setter re-runs immediately after this hook.
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-preview-placeholder-language.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-mirrored-date-pill.js?v=1796804420103">// Mirrors the 51 date pill to the bottom right for English posts.
+//
+// The QNA mark is handled by the shared applyMirroredQnaLogo, since several
+// templates carry a logo element. The date pill is 51-specific, so it lives
+// here.
+//
+// The secondary page is deliberately NOT mirrored: its pill is already on the
+// right and its footer occupies the left, so mirroring would drop the pill on
+// top of the footer. That is why only --date-box-left is ever set.
+window.QNA.applyMirroredDatePill = function applyMirroredDatePill(contentLang) {
+  const CANVAS_WIDTH = 1080;
+  const DATE_LEFT = 111;
+  const DATE_WIDTH = 186;
+  const root = document.documentElement;
+
+  if (!window.QNA.isLtrContent(contentLang)) {
+    root.style.removeProperty('--date-box-left');
+    return;
+  }
+
+  root.style.setProperty('--date-box-left',
+    (CANVAS_WIDTH - DATE_LEFT - DATE_WIDTH) + 'px');
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-mirrored-date-pill.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/watch-section-for-mirroring.js?v=1796804420104">// Section changes (colored <-> gray) rewrite the QNA mark's offset and size, so
+// a mirror calculated for one section is wrong for the other.
+//
+// Rather than adding a call into set-section.js - which would mean editing an
+// existing function to serve a new concern - this watches the canvas class list
+// and re-mirrors whenever it changes. set-section.js stays unaware that
+// mirroring exists.
+window.QNA.watchSectionForMirroring = function watchSectionForMirroring() {
+  const canvas = document.getElementById('canvas');
+  if (!canvas || typeof MutationObserver !== 'function') return;
+
+  const observer = new MutationObserver(() => {
+    if (window.QNA.isLtrContent(window.QNA.contentLang)) {
+      window.QNA.applyMirroredQnaLogo(window.QNA.contentLang);
+    }
+  });
+
+  observer.observe(canvas, { attributes: true, attributeFilter: ['class'] });
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/watch-section-for-mirroring.js
+</script>
+  <!-- fit-date-text.js is NOT loaded: it has never existed in this repository. The call in
+       set-date.js is guarded by a typeof check, so the template has always worked without it -
+       what it produced was a 404 on every render. If English dates are ever seen clipped in the
+       date pill, this is why: the fitting that comment describes has never actually run. -->
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/is-gray-section.js?v=1796804420103">window.QNA.isGraySection = function isGraySection(section) {
+  return String(section || '').trim() === 'gray';
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/is-gray-section.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/is-colored-51-section.js?v=1796804420103">window.QNA = window.QNA || {};
+
+window.QNA.isColored51Section = function isColored51Section(section) {
+  const sec = String(section || '').trim();
+  return sec === 'local'
+    || sec === 'general-intl'
+    || sec === 'economy'
+    || sec === 'culture'
+    || sec === 'sports'
+    || sec === 'tech'
+    || sec === 'misc';
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/is-colored-51-section.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-gray-secondary-background.js?v=1796804420102">window.QNA.applyGraySecondaryBackground = function applyGraySecondaryBackground(section, secondaryState) {
+  const canvas = document.getElementById('canvas');
+  const secBg = document.querySelector('.canvas-bg-sec');
+  if (!secBg) return;
+
+  if (!secBg.dataset.defaultSrc) {
+    secBg.dataset.defaultSrc = secBg.getAttribute('src') || '';
+  }
+
+  const isGray = window.QNA.isGraySection
+    ? window.QNA.isGraySection(section)
+    : String(section || '').trim() === 'gray';
+  const isSecondary = secondaryState === true
+    || secondaryState === 'true'
+    || secondaryState === '1'
+    || secondaryState === 'secondary'
+    || Boolean(canvas && canvas.classList.contains('secondary-page'));
+
+  const nextSrc = isGray && isSecondary
+    ? '/sos-qna-editor/templates/new-templates-51/assets/51_gray_secondary_bg.png?v=20260713_gray_secondary_1'
+    : secBg.dataset.defaultSrc;
+
+  if (nextSrc && secBg.getAttribute('src') !== nextSrc) {
+    secBg.setAttribute('src', nextSrc);
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-gray-secondary-background.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-gray-section-state.js?v=1796804420103">window.QNA.applyGraySectionState = function applyGraySectionState(section) {
+  const isGray = window.QNA.isGraySection ? window.QNA.isGraySection(section) : String(section || '').trim() === 'gray';
+  const canvas = document.getElementById('canvas');
+  const mainBg = document.querySelector('.canvas-bg-main');
+  const photoWrap = document.getElementById('photoWrap');
+
+  if (canvas) {
+    canvas.classList.toggle('section-gray', isGray);
+    // Default gray-section logo is white, but don't override an explicit رمادي choice.
+    if (isGray && !canvas.classList.contains('logo-gray')) {
+      canvas.classList.add('logo-white');
+    }
+  }
+
+  if (window.QNA.applyGraySecondaryBackground) {
+    window.QNA.applyGraySecondaryBackground(section);
+  }
+
+  if (!mainBg) return;
+
+  if (!mainBg.dataset.defaultSrc) {
+    mainBg.dataset.defaultSrc = mainBg.getAttribute('src') || '';
+  }
+
+  if (!isGray) {
+    if (mainBg.dataset.defaultSrc && mainBg.getAttribute('src') !== mainBg.dataset.defaultSrc) {
+      mainBg.setAttribute('src', mainBg.dataset.defaultSrc);
+    }
+    return;
+  }
+
+  const graySrc = '/sos-qna-editor/templates/new-templates-51/assets/51_gray_bg.png?v=20260713_colored_logo_bottom_1';
+  if (mainBg.getAttribute('src') === graySrc) return;
+
+  const probe = new Image();
+  probe.onload = () => {
+    mainBg.setAttribute('src', graySrc);
+  };
+  probe.onerror = () => {
+    if (mainBg.dataset.defaultSrc) {
+      mainBg.setAttribute('src', mainBg.dataset.defaultSrc);
+    }
+  };
+  probe.src = graySrc;
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-gray-section-state.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-section.js?v=1796804420104">window.QNA.setSection = function setSection(section) {
+  const sec = section || 'local';
+  document.body.dataset.section = sec;
+  
+  // Exact section colors: Dark Nile Blue (#101c42) for General/Politics (عام)
+  const colors = {
+    'local': { filename: '#8A1538', date: '#621527' },
+    'general-intl': { filename: '#1a2b66', date: '#1c2e66' },
+    'economy': { filename: '#246570', date: '#0a2a30' },
+    'culture': { filename: '#817851', date: '#544c28' },
+    'sports': { filename: '#43703d', date: '#3b852c' },
+    'tech': { filename: '#6c2f7c', date: '#4b1758' },
+    'misc': { filename: '#a55726', date: '#b56330' },
+    'gray': { filename: '#636363', date: '#3f3f3f', t2Background: '#ffffff', t2Text: '#111111' }
+  };
+  
+  const theme = colors[sec] || colors['local'];
+  
+  // Update headline box color variable
+  const headline = document.getElementById('headline');
+  if (headline) {
+    if (sec === 'economy') {
+      headline.style.background = 'radial-gradient(ellipse at center, #21616b 0%, #21616b 35%, #1b4f5c 100%)';
+    } else if (sec === 'general-intl') {
+      headline.style.background = 'radial-gradient(ellipse at center, #17235f 0%, #17235f 35%, #19224d 100%)';
+    } else if (sec === 'sports') {
+      headline.style.background = 'radial-gradient(ellipse at center, #487942 0%, #487942 35%, #43703d 100%)';
+    } else {
+      headline.style.background = '';
+      headline.style.setProperty('--filenamebox-color', theme.filename);
+    }
+  }
+  
+  // Update t2 text color variable
+  const t2Bg = document.getElementById('t2Background');
+  if (t2Bg) {
+    t2Bg.style.setProperty('--t2-background-color', theme.t2Background || '#f4eeee');
+    t2Bg.style.setProperty('--t2-text-color', theme.t2Text || theme.filename);
+  }
+  
+  // Update date box color variable
+  const dateBox = document.getElementById('dateBox');
+  if (dateBox) {
+    dateBox.style.setProperty('--datebox-color', theme.date);
+  }
+
+  if (window.QNA.applyGraySectionState) {
+    window.QNA.applyGraySectionState(sec);
+  }
+  const logoCanvas = document.getElementById('canvas');
+  if (logoCanvas && logoCanvas.dataset.qnaLogoHide !== undefined && typeof window.QNA.setQnaLogoHide === 'function') {
+    window.QNA.setQnaLogoHide(logoCanvas.dataset.qnaLogoHide === '1');
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-section.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/wrap-text-lines.js?v=1796804420104">function wrapTextLines(ctx, text, maxWidth) {
+  const lines = [];
+  String(text || '').split(/\n/).forEach(paragraph => {
+    const words = paragraph.trim().split(/\s+/).filter(Boolean);
+    let line = '';
+    words.forEach(word => {
+      const test = line ? `${line} ${word}` : word;
+      if (line && ctx.measureText(test).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = test;
+      }
+    });
+    if (line) lines.push(line);
+  });
+  return lines;
+}
+
+if (typeof window !== 'undefined') {
+  window.wrapTextLines = wrapTextLines;
+}
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/wrap-text-lines.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/justify-line-with-kashidas.js?v=1796804420103">function justifyLineWithKashidas(ctx, line, maxWidth) {
+  const words = line.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 1) {
+    return line;
+  }
+
+  const dualJoining = "بتحثجخسشصضطظعغفقكلمنهيئـ";
+  const rightConnecting = "اأإآبتحثجخدذرزسشصضطظعغفقكلمنهوىيئؤةـ";
+
+  const wordsData = words.map(word => {
+    const validIndices = [];
+    for (let i = 0; i < word.length - 1; i++) {
+      if (dualJoining.includes(word[i]) && rightConnecting.includes(word[i+1])) {
+        // Skip Lam-Alef ligatures
+        if (word[i] === 'ل' && (word[i+1] === 'ا' || word[i+1] === 'أ' || word[i+1] === 'إ' || word[i+1] === 'آ')) {
+          continue;
+        }
+        validIndices.push(i);
+      }
+    }
+    return {
+      original: word,
+      kashidas: Array(word.length - 1).fill(0),
+      validIndices: validIndices
+    };
+  });
+
+  const rebuildWord = (wData) => {
+    let result = '';
+    for (let i = 0; i < wData.original.length; i++) {
+      result += wData.original[i];
+      if (i < wData.kashidas.length && wData.kashidas[i] > 0) {
+        result += 'ـ'.repeat(wData.kashidas[i]);
+      }
+    }
+    return result;
+  };
+
+  const measureLine = (wDataList) => {
+    return ctx.measureText(wDataList.map(rebuildWord).join(' ')).width;
+  };
+
+  const slots = [];
+  wordsData.forEach((wData, wordIdx) => {
+    wData.validIndices.forEach(charIdx => {
+      slots.push({ wordIdx, charIdx });
+    });
+  });
+
+  if (slots.length === 0) {
+    return line;
+  }
+
+  let currentSlotIdx = 0;
+  let iterations = 0;
+  const maxIterations = 150;
+  const maxKashidasPerSlot = 4;
+  let lastAddedSlot = null;
+
+  while (iterations < maxIterations) {
+    const currentWidth = measureLine(wordsData);
+    if (currentWidth >= maxWidth) {
+      break;
+    }
+
+    let slotFound = false;
+    for (let k = 0; k < slots.length; k++) {
+      const slotIdx = (currentSlotIdx + k) % slots.length;
+      const slot = slots[slotIdx];
+      const wData = wordsData[slot.wordIdx];
+      if (wData.kashidas[slot.charIdx] < maxKashidasPerSlot) {
+        wData.kashidas[slot.charIdx]++;
+        lastAddedSlot = slot;
+        currentSlotIdx = (slotIdx + 1) % slots.length;
+        slotFound = true;
+        break;
+      }
+    }
+
+    if (!slotFound) break;
+    iterations++;
+  }
+
+  // Strictly never exceed maxWidth to prevent browser line wrapping
+  const finalWidth = measureLine(wordsData);
+  if (finalWidth > maxWidth && lastAddedSlot) {
+    const wData = wordsData[lastAddedSlot.wordIdx];
+    wData.kashidas[lastAddedSlot.charIdx]--;
+  }
+
+  return wordsData.map(rebuildWord).join(' ');
+}
+
+if (typeof window !== 'undefined') {
+  window.justifyLineWithKashidas = justifyLineWithKashidas;
+}
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/justify-line-with-kashidas.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-image.js?v=1796804420103">window.QNA.setImage = function setImage(dataUrlOrPath) {
+  const photo = document.getElementById('userPhoto');
+  const placeholder = document.getElementById('placeholder');
+  const wrap = document.getElementById('photoWrap');
+  if (!dataUrlOrPath) {
+    photo.onload = null;
+    // v3.13.42 — vector drawing (≈4 KB) instead of the 290 KB photo; preview only (Hasan, 3 Nov 2026). The .jpg stays as a fallback.
+    photo.src = '/sos-qna-editor/templates/new-templates-51/assets/default_placeholder.svg';
+    photo.style.display = '';
+    wrap.classList.add('no-image');
+    placeholder.style.display = '';
+    return;
+  }
+  photo.onload = function() {
+    const currentY = window.QNA.hasOwnProperty('currentImageY') ? window.QNA.currentImageY : (photo.style.getPropertyValue('--image-y') || '0%');
+    if (window.QNA.setImagePosition) {
+      window.QNA.setImagePosition(currentY);
+    }
+  };
+  photo.src = dataUrlOrPath;
+  photo.style.display = '';
+  wrap.classList.remove('no-image');
+  placeholder.style.display = 'none';
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-image.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-t2.js?v=1796804420104">window.QNA.setT2 = function setT2(text) {
+  const t2 = document.getElementById('t2Background');
+  const span = t2.querySelector('span') || document.createElement('span');
+  if (!span.parentNode) {
+    t2.innerHTML = '';
+    t2.appendChild(span);
+  }
+  span.className = 't2-text';
+  // The placeholder label follows the content language; a subtitle the editor
+  // actually typed is never replaced.
+  const defaultText = window.QNA.getT2DefaultText
+    ? window.QNA.getT2DefaultText()
+    : 'التمهيدي';
+  span.textContent = (text == null || String(text).trim() === '') ? defaultText : text;
+  t2.style.display = span.textContent.trim() ? 'block' : 'none';
+  
+  window.QNA.adjustT2FontSize();
+};
+
+window.QNA.adjustT2FontSize = function adjustT2FontSize() {
+  const el = document.getElementById('t2Background');
+  if (!el || el.style.display === 'none') return;
+  const span = el.querySelector('.t2-text');
+  if (!span) return;
+  
+  // Start with the base font size (default 45)
+  let fontSize = window.QNA.t2BaseFontSize || 45;
+  el.style.setProperty('--t2-font-size', fontSize + 'px');
+  
+  const maxWidth = 860;
+  const minFontSize = 14;
+  const padding = 60; // 30px left + 30px right padding
+  
+  let textWidth = span.getBoundingClientRect().width + padding;
+  
+  // Loop to reduce font size if total text width exceeds max width
+  while (textWidth > maxWidth && fontSize > minFontSize) {
+    fontSize -= 1;
+    el.style.setProperty('--t2-font-size', fontSize + 'px');
+    textWidth = span.getBoundingClientRect().width + padding;
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-t2.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-headline-box-layout.js?v=1796804420103">window.QNA.applyHeadlineBoxLayout = function applyHeadlineBoxLayout() {
+  const headline = document.getElementById('headline');
+  const dateBox = document.getElementById('dateBox');
+  const height = 369.291;
+  const headlineTop = 758.709;
+  headline.style.setProperty('--headline-top', headlineTop + 'px');
+  headline.style.setProperty('--headline-height', height + 'px');
+  document.getElementById('t2Background').style.setProperty('--t2-top', '692px');
+  dateBox.style.setProperty('--date-top', '1126.332px');
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-headline-box-layout.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/get-headline-preview-text.js?v=1796804420103">// Grey filler shown in the headline box before the editor types anything. It
+// exists to show the real line rhythm of the box, so it has to be in the same
+// script as the post being written - Arabic filler under an English layout
+// would demonstrate wrapping the editor will never actually get.
+window.QNA.getHeadlinePreviewText = function getHeadlinePreviewText() {
+  const lang = String(window.QNA.contentLang || '').toLowerCase();
+  const map = {
+    fr: 'Texte principal',
+    de: 'Haupttext',
+    es: 'Texto principal',
+    ru: 'Основной текст',
+    en: 'Main text',
+    ar: 'النص الرئيسي'
+  };
+
+  const word = map[lang] || (typeof window.QNA.getForeignHeadlinePreviewText === 'function' ? window.QNA.getForeignHeadlinePreviewText(lang) : '');
+  if (word) {
+    return word.includes(' ') && word.split(' ').length > 2 ? word : Array(11).fill(word).join(' ');
+  }
+
+  const ltr = window.QNA.isLtrContent && window.QNA.isLtrContent(lang);
+  return Array(11).fill(ltr ? 'Main text' : 'النص الرئيسي').join(' ');
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/get-headline-preview-text.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-headline.js?v=1796804420103">window.QNA.setHeadline = function setHeadline(text) {
+  const userText = String(text || '');
+  const hasUserText = userText.trim().length > 0;
+  window.QNA.currentHeadlineText = hasUserText ? userText : '';
+
+  // Font-aware wrapping: canvas measureText silently falls back to sans-serif
+  // when DINNextArabic-Regular has not loaded yet (cold cache / first visit),
+  // baking wrong line breaks that overflow the mainbox once the real font
+  // arrives. If the font is not ready, schedule ONE re-wrap after fonts load.
+  // Fonts cached (normal case) → check passes instantly, zero delay.
+  if (document.fonts && typeof document.fonts.check === 'function'
+      && !document.fonts.check('300 20px DINNextArabic-Regular')
+      && !window.QNA._headlineFontRewrapDone) {
+    if (!window.QNA._headlineFontRewrapScheduled) {
+      window.QNA._headlineFontRewrapScheduled = true;
+      document.fonts.ready.then(() => {
+        window.QNA._headlineFontRewrapDone = true; // retry at most once
+        setHeadline(window.QNA.currentHeadlineText);
+      }).catch(() => {});
+    }
+  }
+  
+  const headlineText = document.getElementById('headlineText');
+  headlineText.innerHTML = '';
+  headlineText.classList.toggle('is-preview', !hasUserText);
+  
+  const rawText = hasUserText
+    ? window.QNA.currentHeadlineText
+    : window.QNA.getHeadlinePreviewText();
+  
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  
+  // Get the base font size from the #headline element (slider-selected font size)
+  const baseFontSizeStr = getComputedStyle(document.getElementById('headline')).fontSize || '54px';
+  const baseFontSize = parseFloat(baseFontSizeStr) || 54;
+  
+  const wrapWidth = 859.501; // 935.501 - 76
+  const maxHeight = 336; // 370px height - 34px padding (16px top + 18px bottom)
+  const minFontSize = 24;
+  const step = 1;
+  
+  let fontSize = baseFontSize;
+  let lines = [];
+  let isLastLineOfPara = [];
+  
+  const paragraphs = rawText.split(/\n/);
+  
+  // Dynamically reduce font size if the text doesn't fit in the fixed height box
+  while (fontSize > minFontSize) {
+    ctx.font = `300 ${fontSize}px DINNextArabic-Regular, sans-serif`;
+    const lineHeight = fontSize * 1.6;
+    
+    lines = [];
+    isLastLineOfPara = [];
+    
+    paragraphs.forEach(paragraph => {
+      const pLines = window.wrapTextLines(ctx, paragraph.trim(), wrapWidth);
+      pLines.forEach((line, idx) => {
+        lines.push(line);
+        isLastLineOfPara.push(idx === pLines.length - 1);
+      });
+    });
+    
+    const totalHeight = lines.length * lineHeight;
+    if (totalHeight <= maxHeight) {
+      break;
+    }
+    fontSize -= step;
+  }
+  
+  if (fontSize < minFontSize) {
+    fontSize = minFontSize;
+    // Re-wrap one last time at minFontSize
+    ctx.font = `300 ${fontSize}px DINNextArabic-Regular, sans-serif`;
+    lines = [];
+    isLastLineOfPara = [];
+    paragraphs.forEach(paragraph => {
+      const pLines = window.wrapTextLines(ctx, paragraph.trim(), wrapWidth);
+      pLines.forEach((line, idx) => {
+        lines.push(line);
+        isLastLineOfPara.push(idx === pLines.length - 1);
+      });
+    });
+  }
+  
+  // Set the actual font size on the headlineText element so child elements use it
+  headlineText.style.fontSize = fontSize + 'px';
+  
+  // Set the context font for kashida justification to match the optimal font size
+  ctx.font = `300 ${fontSize}px DINNextArabic-Regular, sans-serif`;
+  
+  // Justification is script-specific. Arabic stretches a line by inserting
+  // kashida (tatweel) characters between joinable letters; that would print
+  // literal "ـ" marks through English words, so Latin lines are stretched by
+  // widening the gaps between words instead. The Arabic branch below is
+  // untouched, so Arabic output is identical to before English support existed.
+  const isLtr = window.QNA.isLtrContent && window.QNA.isLtrContent(window.QNA.contentLang);
+
+  lines.forEach((line, index) => {
+    const isLast = isLastLineOfPara[index];
+    let renderedLine = line;
+
+    if (!isLast && !isLtr && typeof window.justifyLineWithKashidas === 'function') {
+      renderedLine = window.justifyLineWithKashidas(ctx, line, wrapWidth);
+    }
+
+    const lineDiv = document.createElement('div');
+    lineDiv.className = 'headline-line';
+    if (isLtr) {
+      lineDiv.classList.add('is-ltr');
+    }
+    if (isLast) {
+      lineDiv.classList.add('is-last');
+    }
+    lineDiv.textContent = renderedLine;
+    headlineText.appendChild(lineDiv);
+  });
+  
+  window.QNA.applyHeadlineBoxLayout();
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-headline.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-date.js?v=1796804420103">window.QNA.setDate = function setDate(text) {
+  document.getElementById('dateBox').textContent = text || '';
+  // English dates are longer than Arabic ones and the pill has a fixed width,
+  // so the text is fitted after every change rather than left to be clipped.
+  if (typeof window.QNA.fitDateText === 'function') window.QNA.fitDateText();
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-date.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-headline-size.js?v=1796804420103">window.QNA.setHeadlineSize = function setHeadlineSize(pt) {
+  const headline = document.getElementById('headline');
+  const value = parseFloat(pt);
+  const safe = Math.max(11, Math.min(15, isNaN(value) ? 13 : value));
+  headline.style.setProperty('--headline-font-size', (54 * (safe / 13)) + 'px');
+  
+  if (typeof window.QNA.setHeadline === 'function' && window.QNA.currentHeadlineText !== undefined) {
+    window.QNA.setHeadline(window.QNA.currentHeadlineText);
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-headline-size.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/get-headline-platform-offset.js?v=1796804420103">window.QNA.getHeadlinePlatformOffset = function getHeadlinePlatformOffset() {
+  // Server renders (Method 3 Puppeteer / Method 7 Playwright / Copy Post /
+  // old Experimental export) run headless Chromium on Linux, whose Arabic
+  // baseline sits ~7px higher than desktop browsers. Same calibration as
+  // get-t2-platform-offset.js (2026-07-15, Method 3 vs browser pair).
+  const ua = String(navigator.userAgent || '').toLowerCase();
+  if (ua.includes('headlesschrome')) return 7;
+
+  const platform = String(
+    (navigator.userAgentData && navigator.userAgentData.platform) ||
+    navigator.platform ||
+    navigator.userAgent ||
+    ''
+  ).toLowerCase();
+  return platform.includes('win') ? 7 : 0;
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/get-headline-platform-offset.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-headline-y-offset.js?v=1796804420103">window.QNA.setHeadlineYOffset = function setHeadlineYOffset(offset) {
+  const raw = parseInt(offset, 10);
+  const safe = Number.isFinite(raw) ? raw : 0;
+  const platformOffset = typeof window.QNA.getHeadlinePlatformOffset === 'function'
+    ? window.QNA.getHeadlinePlatformOffset()
+    : 0;
+  document.documentElement.style.setProperty('--headline-y-offset', `${safe + platformOffset}px`);
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-headline-y-offset.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-photo-frame.js?v=1796804420103">window.QNA.setPhotoFrame = function setPhotoFrame(heightPx, scalePercent, gapPx) {
+  const wrap = document.getElementById('photoWrap');
+  const headline = document.getElementById('headline');
+  let height = parseInt(heightPx, 10);
+  if (isNaN(height) || height <= 0) return;
+  if (height > 1350) height = 1350;
+  wrap.style.setProperty('--photo-height', height + 'px');
+  const headlineTop = height;
+  headline.style.setProperty('--headline-top', headlineTop + 'px');
+  document.getElementById('t2Background').style.setProperty('--t2-top', (headlineTop - 66.709) + 'px');
+  window.QNA.applyHeadlineBoxLayout();
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-photo-frame.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-photo-height.js?v=1796804420103">window.QNA.setPhotoHeight = function setPhotoHeight(px) {
+  window.QNA.setPhotoFrame(px, 100, 50);
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-photo-height.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-image-position.js?v=1796804420103">window.QNA.setImagePosition = function setImagePosition(yPercent) {
+  const wrap = document.getElementById('photoWrap');
+  const photo = document.getElementById('userPhoto');
+  const canvas = document.getElementById('canvas');
+  const isSecondary = canvas && canvas.classList.contains('secondary-page');
+  
+  const value = Math.max(-100, Math.min(100, parseFloat(yPercent)));
+  const val = isNaN(value) ? 0 : value;
+  
+  // Store the last set value globally to prevent onload race conditions
+  window.QNA.currentImageY = val;
+  
+  const xPct = photo ? (photo.style.getPropertyValue('--image-x') || '50%') : '50%';
+  const scaleFactor = photo ? (photo.style.getPropertyValue('--pic-scale-factor') || '1') : '1';
+  
+  if (isSecondary) {
+    if (window.QNA.setSecondaryPage) window.QNA.setSecondaryPage(true);
+    return;
+  }
+  
+  // Main post layout:
+  if (val >= 0) {
+    if (wrap) {
+      // Shift the entire photo-wrap down by val pixels (up to 100px)
+      wrap.style.transform = `translateY(${val}px)`;
+      
+      // Apply 50px upper feather if shifted (val > 0)
+      if (val > 0) {
+        const maskStr = 'linear-gradient(to bottom, transparent 0px, #000 50px, #000 calc(100% - 70px), transparent 100%)';
+        wrap.style.maskImage = maskStr;
+        wrap.style.webkitMaskImage = maskStr;
+      } else {
+        const maskStr = 'linear-gradient(to bottom, #000 0px, #000 calc(100% - 70px), transparent 100%)';
+        wrap.style.maskImage = maskStr;
+        wrap.style.webkitMaskImage = maskStr;
+      }
+    }
+    if (photo) {
+      // Keep image aligned to the top inside the frame
+      photo.style.objectPosition = `${xPct} 0%`;
+      photo.style.transformOrigin = `${xPct} 0%`;
+      photo.style.transform = `scale(${scaleFactor})`;
+      photo.style.setProperty('--image-y', '0%');
+      photo.style.maskImage = '';
+      photo.style.webkitMaskImage = '';
+    }
+  } else {
+    // Negative val: shift the image itself UP inside the frame
+    if (wrap) {
+      wrap.style.transform = 'translateY(0px)';
+      
+      const maskStr = 'linear-gradient(to bottom, #000 0px, #000 calc(100% - 70px), transparent 100%)';
+      wrap.style.maskImage = maskStr;
+      wrap.style.webkitMaskImage = maskStr;
+    }
+    if (photo) {
+      const absVal = Math.abs(val);
+      photo.style.objectPosition = `${xPct} ${absVal}%`;
+      photo.style.transformOrigin = `${xPct} ${absVal}%`;
+      photo.style.transform = `scale(${scaleFactor})`;
+      photo.style.setProperty('--image-y', absVal + '%');
+      photo.style.maskImage = '';
+      photo.style.webkitMaskImage = '';
+    }
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-image-position.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-image-x-position.js?v=1796804420103">window.QNA.setImageXPosition = function setImageXPosition(xPercent) {
+  const wrap = document.getElementById('photoWrap');
+  const photo = document.getElementById('userPhoto');
+  const value = Math.max(0, Math.min(100, parseFloat(xPercent)));
+  const pct = (isNaN(value) ? 50 : value) + '%';
+  if (wrap) wrap.style.setProperty('--image-x', pct);
+  if (photo) {
+    photo.style.setProperty('--image-x', pct);
+    const yPct = photo.style.getPropertyValue('--image-y') || '0%';
+    photo.style.objectPosition = `${pct} ${yPct}`;
+    photo.style.transformOrigin = `${pct} ${yPct}`;
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-image-x-position.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-pic-scale.js?v=1796804420103">window.QNA.setPicScale = function setPicScale(scalePercent) {
+  const photo = document.getElementById('userPhoto');
+  if (photo) {
+    const val = parseFloat(scalePercent) || 100;
+    const scaleFactor = val / 100;
+    photo.style.setProperty('--pic-scale-factor', scaleFactor);
+    photo.style.transform = `scale(${scaleFactor})`;
+    
+    // Dynamically match transform-origin to object-position:
+    const xPct = photo.style.getPropertyValue('--image-x') || '50%';
+    const yPct = photo.style.getPropertyValue('--image-y') || '0%';
+    photo.style.transformOrigin = `${xPct} ${yPct}`;
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-pic-scale.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-t2-size.js?v=1796804420104">window.QNA.setT2Size = function setT2Size(pt) {
+  const el = document.getElementById('t2Background');
+  if (!el) return;
+  const value = parseFloat(pt);
+  const safe = Math.max(20, Math.min(48, isNaN(value) ? 45 : value));
+  
+  // Store the user-selected base font size
+  window.QNA.t2BaseFontSize = safe;
+  
+  // Adjust and apply the size
+  window.QNA.adjustT2FontSize();
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-t2-size.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-render-mode.js?v=1796804420103">window.QNA.setRenderMode = function setRenderMode(on) {
+  document.getElementById('canvas').classList.toggle('is-rendering', !!on);
+  document.getElementById('placeholder').style.display = on ? 'none' : '';
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-render-mode.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-logo-variant.js?v=1796804420103">window.QNA.setLogoVariant = function setLogoVariant(variant) {
+  const canvas = document.getElementById('canvas');
+  // 'gray' (رمادي, 80% black logo) is offered on the gray section only; 'white' is shared;
+  // anything else falls back to the default anabi image (no class).
+  canvas.classList.toggle('logo-gray', variant === 'gray');
+  canvas.classList.toggle('logo-white', variant === 'white');
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-logo-variant.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-qna-logo-x-offset.js?v=1796804420103">window.QNA = window.QNA || {};
+
+window.QNA.setQnaLogoXOffset = function setQnaLogoXOffset(offset) {
+  const val = parseFloat(offset) || 0;
+  const clamped = Math.max(-50, Math.min(50, val));
+  document.documentElement.style.setProperty('--qna-logo-x-offset', (-clamped) + 'px');
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-qna-logo-x-offset.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-qna-logo-hide.js?v=1796804420103">window.QNA = window.QNA || {};
+
+window.QNA.setQnaLogoHide = function setQnaLogoHide(hide) {
+  // The 51 templates (including القالب الرمادي) carry the QNA mark as their own
+  // <img class="qna-logo"> elements, so visibility is a plain style toggle here.
+  // Templates that paint the mark into background.png have no element to hide.
+  const logos = document.querySelectorAll('.qna-logo');
+  if (!logos.length) return;
+
+  // Main posts hide on all 51 sections (colored + القالب الرمادي). Secondary
+  // (image-only) pages hide ONLY on the 7 colored 51 sections; القالب الرمادي
+  // secondary pages always keep the QNA mark visible.
+  const hideRequested = (hide === true || hide === '1' || hide === 'true');
+  const canvas = document.getElementById('canvas');
+  if (canvas) {
+    canvas.dataset.qnaLogoHide = hideRequested ? '1' : '0';
+  }
+  const isSecondaryPage = Boolean(canvas && canvas.classList.contains('secondary-page'));
+  const rawSection = (document.body && document.body.dataset && 'section' in document.body.dataset)
+    ? document.body.dataset.section
+    : (canvas && canvas.classList.contains('section-gray') ? 'gray' : 'local');
+  const isColoredSection = typeof window.QNA.isColored51Section === 'function'
+    ? window.QNA.isColored51Section(rawSection)
+    : false;
+
+  const shouldHide = (!isSecondaryPage || isColoredSection) && hideRequested;
+  if (canvas) {
+    canvas.dataset.qnaLogoHidden = shouldHide ? '1' : '0';
+  }
+
+  for (const logo of logos) {
+    // Clearing the inline style (rather than forcing 'block') hands control back to
+    // the cascade, which re-selects the correct عنابي / أبيض / رمادي variant.
+    logo.style.display = shouldHide ? 'none' : '';
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-qna-logo-hide.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/get-colored-51-logo-white-background-height.js?v=1796804420103">function getColored51LogoWhiteBackgroundHeight() {
+  return 766;
+}
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/get-colored-51-logo-white-background-height.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-logo-mode.js?v=1796804420103">window.QNA.setLogoMode = function setLogoMode(active) {
+  const isLogoMode = (active === true || active === 'true' || active === '1');
+  const wrap = document.getElementById('photoWrap');
+  const whiteBg = document.getElementById('whiteBackground');
+  
+  if (wrap) {
+    wrap.classList.toggle('logo-mode', isLogoMode);
+  }
+  if (whiteBg) {
+    const isGray = window.QNA.isGraySection ? window.QNA.isGraySection(document.body.dataset.section || '') : false;
+    const canvas = document.getElementById('canvas');
+    const grayActive = canvas ? canvas.classList.contains('section-gray') : isGray;
+    whiteBg.style.display = (isLogoMode && !grayActive) ? 'block' : 'none';
+    if (isLogoMode && !grayActive) {
+      const whiteBgHeight = typeof getColored51LogoWhiteBackgroundHeight === 'function'
+        ? getColored51LogoWhiteBackgroundHeight()
+        : 766;
+      whiteBg.style.width = '1080px';
+      whiteBg.style.height = `${whiteBgHeight}px`;
+      whiteBg.style.background = 'url("/sos-qna-editor/templates/new-templates-51/assets/whitebackground.png?v=20260713_restore_whitebackground_1") top left / 100% 100% no-repeat';
+    }
+    if (isLogoMode && grayActive && canvas) {
+      canvas.classList.add('logo-white');
+    }
+  }
+  if (window.QNA.applyGraySectionState) {
+    window.QNA.applyGraySectionState(document.body.dataset.section || '');
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-logo-mode.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/get-t2-platform-offset.js?v=1796804420103">window.QNA.getT2PlatformOffset = function getT2PlatformOffset() {
+  // Server renders (Method 3 Puppeteer / Method 7 Playwright on Render) run
+  // headless Chromium on Linux, which places the T2 text ~7px higher than
+  // desktop browsers. Calibrated 2026-07-15 against a Method 8 (browser)
+  // export of the same post.
+  const ua = String(navigator.userAgent || '').toLowerCase();
+  if (ua.includes('headlesschrome')) return 7;
+
+  const platform = String(
+    (navigator.userAgentData && navigator.userAgentData.platform) ||
+    navigator.platform ||
+    navigator.userAgent ||
+    ''
+  ).toLowerCase();
+  return platform.includes('win') ? 5 : 0;
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/get-t2-platform-offset.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-t2-y-offset.js?v=1796804420104">window.QNA.setT2YOffset = function setT2YOffset(offset) {
+  const sliderOffset = parseInt(offset, 10) || 0;
+  const platformOffset = window.QNA.getT2PlatformOffset();
+  document.documentElement.style.setProperty('--t2-y-offset', `${sliderOffset + platformOffset}px`);
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-t2-y-offset.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-t2-hide.js?v=1796804420104">window.QNA.setT2Hide = function setT2Hide(hide) {
+  const el = document.getElementById('t2Background');
+  if (!el) return;
+  if (hide === true || hide === '1' || hide === 'true') {
+    el.style.display = 'none';
+  } else {
+    el.style.display = 'block';
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-t2-hide.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-secondary-footer-protection.js?v=1796804420103">window.QNA = window.QNA || {};
+window.QNA.applySecondaryFooterProtection = function applySecondaryFooterProtection() {
+  const canvas = document.getElementById('canvas'), wrap = document.getElementById('photoWrap');
+  if (!canvas || !wrap) { console.warn('[QNA] Secondary footer canvas/frame missing'); return; }
+  const top = parseFloat(wrap.style.getPropertyValue('--secondary-photo-top'));
+  const height = parseFloat(wrap.style.getPropertyValue('--secondary-photo-height'));
+  canvas.classList.toggle('secondary-footer-protected', canvas.classList.contains('secondary-page') && Number.isFinite(top) && Number.isFinite(height) && top + height > 1240);
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-secondary-footer-protection.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-secondary-page.js?v=1796804420103">window.QNA.setSecondaryPage = function setSecondaryPage(active) {
+  const isSecondary = (active === true || active === 'true' || active === '1' || active === 'secondary');
+  const canvas = document.getElementById('canvas');
+  const wrap = document.getElementById('photoWrap');
+  const photo = document.getElementById('userPhoto');
+  if (canvas) {
+    canvas.classList.toggle('secondary-page', isSecondary);
+  }
+  if (window.QNA.applyGraySecondaryBackground) {
+    window.QNA.applyGraySecondaryBackground(document.body.dataset.section || 'local', isSecondary);
+  }
+  if (isSecondary) {
+    const canvasW = 1080;
+    const canvasH = 1350;
+    const defaultHeight = 607.5;
+    let frameHeight = defaultHeight;
+    let frameTop = (canvasH - defaultHeight) / 2;
+    if (photo && photo.naturalWidth && photo.naturalHeight) {
+      const widthFitHeight = canvasW * (photo.naturalHeight / photo.naturalWidth);
+      if (widthFitHeight <= canvasH) {
+        frameHeight = widthFitHeight;
+        frameTop = (canvasH - frameHeight) / 2;
+      } else {
+        frameHeight = canvasH;
+        frameTop = 0;
+      }
+    }
+    if (wrap) {
+      const maskStr = 'linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%)';
+      wrap.style.setProperty('--secondary-photo-height', `${frameHeight}px`);
+      wrap.style.setProperty('--secondary-photo-top', `${frameTop}px`);
+      wrap.style.transform = '';
+      wrap.style.maskImage = maskStr;
+      wrap.style.webkitMaskImage = maskStr;
+    }
+    if (photo) {
+      photo.style.objectFit = 'contain';
+      photo.style.objectPosition = '50% 50%';
+      photo.style.transformOrigin = '50% 50%';
+      photo.style.transform = 'none';
+      photo.style.width = '100%';
+      photo.style.height = '100%';
+      photo.style.setProperty('--image-x', '50%');
+      photo.style.setProperty('--image-y', '50%');
+      photo.style.maskImage = '';
+      photo.style.webkitMaskImage = '';
+    }
+  } else if (photo) {
+    photo.style.objectFit = '';
+    photo.style.objectPosition = '';
+    photo.style.width = '';
+    photo.style.height = '';
+  }
+  if (typeof window.QNA.applySecondaryFooterProtection === 'function') window.QNA.applySecondaryFooterProtection();
+  if (canvas && canvas.dataset.qnaLogoHide !== undefined && typeof window.QNA.setQnaLogoHide === 'function') {
+    window.QNA.setQnaLogoHide(canvas.dataset.qnaLogoHide === '1');
+  }
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-secondary-page.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/set-all.js?v=1796804420103">window.QNA.setAll = function setAll(data) {
+  if ('section' in data) window.QNA.setSection(data.section);
+  if ('image' in data) window.QNA.setImage(data.image);
+  if ('t2' in data) window.QNA.setT2(data.t2);
+  if ('headline' in data) window.QNA.setHeadline(data.headline);
+  if ('date' in data) window.QNA.setDate(data.date);
+  if (data.secondary !== undefined) window.QNA.setSecondaryPage(data.secondary);
+  if ('photoHeight' in data || 'picScale' in data || 'textGap' in data) window.QNA.setPhotoFrame(data.photoHeight, data.picScale || 100, data.textGap || 50);
+  if (data.secondary === true || data.secondary === 'true' || data.secondary === '1' || data.secondary === 'secondary') {
+    window.QNA.setSecondaryPage(data.secondary);
+  } else {
+    if ('imageY' in data) window.QNA.setImagePosition(data.imageY);
+    if ('imageX' in data) window.QNA.setImageXPosition(data.imageX);
+    if ('picScale' in data) window.QNA.setPicScale(data.picScale);
+  }
+  if ('textSize' in data) window.QNA.setHeadlineSize(data.textSize);
+  if (data.headlineYOffset !== undefined && typeof window.QNA.setHeadlineYOffset === 'function') window.QNA.setHeadlineYOffset(data.headlineYOffset);
+  if ('t2Size' in data) window.QNA.setT2Size(data.t2Size);
+  if (data.t2YOffset !== undefined) window.QNA.setT2YOffset(data.t2YOffset);
+  if (data.t2Hide !== undefined) window.QNA.setT2Hide(data.t2Hide);
+  if (data.logoVariant !== undefined) window.QNA.setLogoVariant(data.logoVariant);
+  if (data.qnaLogoXOffset !== undefined && typeof window.QNA.setQnaLogoXOffset === 'function') window.QNA.setQnaLogoXOffset(data.qnaLogoXOffset);
+  if (data.qnaLogoHide !== undefined && typeof window.QNA.setQnaLogoHide === 'function') window.QNA.setQnaLogoHide(data.qnaLogoHide);
+  if ('logoMode' in data) window.QNA.setLogoMode(data.logoMode);
+  if ('renderMode' in data) window.QNA.setRenderMode(data.renderMode);
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/set-all.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/ready.js?v=1796804420103">window.QNA.ready = async function ready() {
+  for (const image of document.images) {
+    if (!image.src) continue;
+    try {
+      await image.decode();
+    } catch (_) {
+      // A missing optional image must not block the template preview.
+    }
+  }
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+};
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/ready.js
+</script>
+  <script data-inline-src="/sos-qna-editor/templates/new-templates-51/js/apply-query-params.js?v=1796804420103">(function applyQueryParams() {
+  const params = new URLSearchParams(location.search);
+  const data = {};
+  // Direction first: the 51 headline measures and wraps its own text, so it must
+  // know which script it is laying out before setAll supplies the text.
+  if (window.QNA && typeof window.QNA.setContentLanguage === 'function') {
+    window.QNA.setContentLanguage(params.get('contentLang') || 'ar');
+  }
+  for (const key of ['t2', 'headline', 'date', 'image', 'photoHeight', 'picScale', 'textGap', 'imageY', 'imageX', 'textSize', 'headlineYOffset', 't2Size', 'logoVariant', 'qnaLogoXOffset', 'qnaLogoHide', 'section', 'logoMode', 't2YOffset', 't2Hide', 'secondary']) {
+    if (params.has(key)) data[key] = params.get(key);
+  }
+  if (params.has('renderMode')) data.renderMode = params.get('renderMode') === '1';
+  window.QNA.setAll(data);
+})();
+
+//# sourceURL=/sos-qna-editor/templates/new-templates-51/js/apply-query-params.js
+</script>
+  <script>window.QNA.watchSectionForMirroring();</script>
+  <script data-inline-src="/sos-qna-editor/public/js/install-date-text-fitter.js">// Keeps the printed date inside its box on every template.
+//
+// The date boxes were sized for Arabic: 114px on the Amir templates, 166px on
+// post, 186px on the 51 pill. English dates are considerably longer -
+// "Wednesday 19 September 2026" against "الأربعاء 19 سبتمبر 2026" - so at the
+// authored font size they either spill outside the box (the templates using
+// white-space: nowrap without overflow: hidden) or are silently clipped (the 51
+// pill, which does hide overflow). Both are wrong; the font is stepped down
+// until the text fits instead.
+//
+// Width is measured with a Range over the element's own text rather than
+// scrollWidth, because scrollWidth only reports overflow on elements that clip
+// it - which most of these boxes do not.
+//
+// This installs an observer instead of calling into each template's setDate.
+// Every template gets the behaviour without a single existing setter being
+// edited, and the fit re-runs whenever the date changes for any reason: the
+// user picking a date, the language flipping, or the daily auto-refresh.
+window.QNA.installDateTextFitter = function installDateTextFitter() {
+  const box = document.getElementById('dateBox') || document.getElementById('date');
+  if (!box) return;
+
+  const baseFontSize = parseFloat(getComputedStyle(box).fontSize) || 20;
+  const MIN_FONT_SIZE = 11;
+
+  function textWidth() {
+    const range = document.createRange();
+    range.selectNodeContents(box);
+    return range.getBoundingClientRect().width;
+  }
+
+  function fit() {
+    if (!box.textContent.trim()) return;
+
+    const styles = getComputedStyle(box);
+    const inner = box.clientWidth
+      - parseFloat(styles.paddingLeft || 0)
+      - parseFloat(styles.paddingRight || 0);
+    if (!inner || inner <= 0) return;
+
+    let fontSize = baseFontSize;
+    box.style.fontSize = fontSize + 'px';
+
+    // Arabic dates already fit at the authored size, so this loop does not run
+    // for them and Arabic rendering is untouched.
+    while (textWidth() > inner && fontSize > MIN_FONT_SIZE) {
+      fontSize -= 0.5;
+      box.style.fontSize = fontSize + 'px';
+    }
+  }
+
+  window.QNA.fitDateText = fit;
+  fit();
+
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(fit).observe(box, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  }
+};
+
+//# sourceURL=/sos-qna-editor/public/js/install-date-text-fitter.js
+</script>
+  <script>window.QNA.installDateTextFitter();</script>
+<script data-inline-src="/sos-qna-editor/public/js/post-51-date/get-secondary-date-text-offset.js">window.QNA = window.QNA || {};
+window.QNA.getSecondaryDateTextOffset = function getSecondaryDateTextOffset(templateId, secondary, platformInfo) {
+  const isSecondary = secondary === true || secondary === 'true' || secondary === '1' || secondary === 'secondary';
+  if (!/^new-templates-51(?:-|$)/.test(String(templateId)) || !isSecondary) return 0;
+  const info = platformInfo || navigator;
+  const platform = String(info.userAgentData?.platform || info.platform || info.userAgent || '');
+  return /\b(?:Windows(?: NT)?|Win32|Win64|WinNT)\b/i.test(platform) ? 3 : 0;
+};
+
+//# sourceURL=/sos-qna-editor/public/js/post-51-date/get-secondary-date-text-offset.js
+</script>
+<script data-inline-src="/sos-qna-editor/public/js/post-51-date/apply-secondary-date-platform-offset.js">window.QNA = window.QNA || {};
+window.QNA.applySecondaryDatePlatformOffset = function applySecondaryDatePlatformOffset() {
+  const root = document.documentElement;
+  if (!root || typeof window.QNA.getSecondaryDateTextOffset !== 'function') { console.warn('[QNA] Secondary date platform helper/root missing'); return; }
+  root.style.setProperty('--qna-51-secondary-date-text-offset', window.QNA.getSecondaryDateTextOffset('new-templates-51', true) + 'px');
+};
+window.QNA.applySecondaryDatePlatformOffset();
+
+//# sourceURL=/sos-qna-editor/public/js/post-51-date/apply-secondary-date-platform-offset.js
+</script>
+</body>
+</html>

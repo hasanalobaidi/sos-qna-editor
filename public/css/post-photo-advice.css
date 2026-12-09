@@ -1,0 +1,12 @@
+#postPhotoAdvicePanel { margin-bottom:16px; }
+#postPhotoAdvicePanel[hidden] { display:none !important; }
+#postPhotoAdviceButton { width:100%; font:inherit; display:block; list-style:none; cursor:pointer; color:#fff; background:#8A1538; border:1px solid #8A1538; border-radius:8px; padding:10px 16px; text-align:center; font-weight:bold; }
+#postPhotoAdviceButton[aria-pressed="false"] { background:#666; border-color:#666; }
+#postPhotoAdvicePanel .post-photo-advice-settings[hidden] { display:none !important; }
+#postPhotoAdviceButton:focus-visible { outline:2px solid #8A1538; outline-offset:3px; }
+#postPhotoAdvicePanel .post-photo-advice-settings { border:1px solid #8A1538; border-radius:8px; padding:12px; margin-top:8px; }
+#postPhotoAdvicePanel label { display:block; margin:12px 0; }
+#postPhotoAdvicePanel small, #postPhotoAdviceStatus { font-size:12px; line-height:1.6; }
+#postPhotoAdviceToast { position:fixed; top:85px; right:20px; z-index:15000; width:min(420px,calc(100vw - 40px)); box-sizing:border-box; padding:18px; background:white; color:#222; border:2px solid #8A1538; border-radius:12px; box-shadow:0 6px 25px #0003; font-family:inherit; }
+#postPhotoAdviceToast p { margin:0 0 12px; line-height:1.6; }
+#postPhotoAdviceToast button { background:#8A1538; color:white; border:0; border-radius:6px; padding:7px 14px; margin-inline-end:8px; cursor:pointer; font:inherit; }

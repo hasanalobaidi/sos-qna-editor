@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-weather-evening"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-weather-evening</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «الطقس المسائي» — الثوابت / Nov 2026 / يومي, Instagram 1080x1350 (v3.12.18).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/الطقس/الطقس المسائي  - انفو Folder/
+   الطقس المسائي  - انفو.idml). 1pt = 1px. plate.png = the artwork's own data-off export (انفو2.png): night sky, logo,
+   title, moon, the six city names and boxes, the Doha card, the degree circles, the skyline, the footer.
+   The template draws only what changes every day: the date line («مساء» + the day it is posted — v3.12.26,
+   Hasan's new artwork; was «ليوم» + the next day in v3.12.20) and fourteen temperatures.
+   Inks are the artwork's swatches measured on the data-on export: PANTONE 1955 C #8E1838 (العظمى, top row of each
+   city box and the right Doha box), Paper white #FFFFFF (الصغرى, bottom row and the left Doha box), white date.
+   Fonts: DIN Next LT W23 Medium 52.72 pt for the numbers, Regular 35 pt for the date.
+   POSITION BY BASELINE (v3.12.14 method, data-baseline) so Mac, Windows and the export server agree; numbers are
+   centred on the ink centre of the artwork's sample numbers (two digits), boxes 110 px wide → a longer value
+   shrinks before it reaches the degree circle. Baselines calibrated against the data-on export (see CHANGELOG); v3.12.22: re-measured AFTER the real fonts
+   load (realign-weather-daily-after-fonts.js) — the v3.12.18 values were measured on the fallback font. */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-weather-evening/assets/plate.png?v=1796804420066') center/100% 100% no-repeat}
+.we-num{font-family:dinmd;font-weight:400;line-height:1;width:110px;height:80px;direction:ltr;unicode-bidi:isolate}
+.we-hi{color:#8E1838}
+.we-lo{color:#FFFFFF}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/weather-daily/init-weather-daily.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/install-baseline-watch.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/weather-daily/realign-weather-daily-after-fonts.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/align-text-to-baseline.js">
+</head><body><main id="infographicCanvas">
+
+<div class="layer label" data-field="date" data-prefix="مساء " data-baseline="321" data-size="35" style="font-family:din;font-weight:400;line-height:1;left:153.0px;top:276px;width:746px;height:60px;color:#FFFFFF"></div>
+
+<!-- الدوحة: right box = العظمى, left box = الصغرى (Hasan, 27 Oct 2026) -->
+<div class="layer label we-num we-hi" data-field="doha_high" data-baseline="769" data-size="52.72" style="left:808.0px;top:709px"></div>
+<div class="layer label we-num we-lo" data-field="doha_low" data-baseline="769" data-size="52.72" style="left:707.0px;top:709px"></div>
+
+<!-- الرويس -->
+<div class="layer label we-num we-hi" data-field="ruwais_high" data-baseline="491" data-size="52.72" style="left:499.0px;top:431px"></div>
+<div class="layer label we-num we-lo" data-field="ruwais_low" data-baseline="554" data-size="52.72" style="left:499.0px;top:494px"></div>
+<!-- الخور -->
+<div class="layer label we-num we-hi" data-field="khor_high" data-baseline="491" data-size="52.72" style="left:292.0px;top:431px"></div>
+<div class="layer label we-num we-lo" data-field="khor_low" data-baseline="554" data-size="52.72" style="left:292.0px;top:494px"></div>
+<!-- الوكرة -->
+<div class="layer label we-num we-hi" data-field="wakra_high" data-baseline="491" data-size="52.72" style="left:84.0px;top:431px"></div>
+<div class="layer label we-num we-lo" data-field="wakra_low" data-baseline="554" data-size="52.72" style="left:84.0px;top:494px"></div>
+<!-- مسيعيد -->
+<div class="layer label we-num we-hi" data-field="mesaieed_high" data-baseline="722" data-size="52.72" style="left:499.0px;top:662px"></div>
+<div class="layer label we-num we-lo" data-field="mesaieed_low" data-baseline="787" data-size="52.72" style="left:499.0px;top:727px"></div>
+<!-- دخان -->
+<div class="layer label we-num we-hi" data-field="dukhan_high" data-baseline="724" data-size="52.72" style="left:292.0px;top:664px"></div>
+<div class="layer label we-num we-lo" data-field="dukhan_low" data-baseline="787" data-size="52.72" style="left:292.0px;top:727px"></div>
+<!-- أبو سمرة -->
+<div class="layer label we-num we-hi" data-field="abusamra_high" data-baseline="722" data-size="52.72" style="left:84.0px;top:662px"></div>
+<div class="layer label we-num we-lo" data-field="abusamra_low" data-baseline="787" data-size="52.72" style="left:84.0px;top:727px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/weather-daily/init-weather-daily.js?v=20261027_2"></script>
+</body></html>

@@ -1,0 +1,70 @@
+/* DIN Next LT W23. The Arabic-named files ARE the W23 family - see docs/SPORT-LOGOS-CLUB-STORE.md.
+   Heavy is the headline and the points column; Medium is names and stat numbers. */
+@font-face { font-family: dinmedium; src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf'); font-display: block; }
+@font-face { font-family: dinheavy;  src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf'); font-display: block; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: url('/sos-qna-editor/templates/infographic-sport-standings/assets/background.png') center/cover no-repeat;
+  font-family: dinmedium, Arial, sans-serif;
+  direction: rtl;
+}
+
+/* Headline - the only editable line outside the table. Right edge measured from the PSD.
+   Club names render PLAIN: no kashida in this table (Hasan, 2026-09-20). */
+#headline {
+  position: absolute;
+  top: 255.2px;
+  right: 240.1px;   /* 1080 - 839.9 */
+  transform: translateY(-50%);
+  margin: 0;
+  font-family: dinheavy, Arial, sans-serif;
+  font-size: 51px;
+  line-height: 1;
+  color: #88123D;
+  white-space: nowrap;
+  /* Arabic glyphs sit low in a line box; measured against the sample render. */
+  margin-top: -11.5px;
+}
+
+/* Every row element is positioned by its CENTRE, so a value is vertically centred on its row
+   whatever its height. translate(-50%,-50%) does the centring; the geometry supplies the point. */
+.srow { position: absolute; left: 0; width: 0; height: 0; }
+
+.slogo { position: absolute; object-fit: contain; }
+
+.sname {
+  position: absolute;
+  transform: translateY(-50%);
+  font-size: 26px;   /* calibrated: ink height matches the sample on all 12 rows */
+  line-height: 1;
+  color: #84263E;
+  white-space: nowrap;
+  text-align: center;
+  overflow: visible;
+  margin-top: 1.5px;
+}
+
+.scell {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 31px;   /* calibrated against the sample */
+  line-height: 1;
+  color: #84263E;
+  margin-top: 2px;
+  direction: ltr;      /* numbers read left-to-right; formatGoalDiff already builds «4-» */
+  white-space: nowrap;
+}
+
+.spoints {
+  font-family: dinheavy, Arial, sans-serif;
+  font-size: 42px;   /* calibrated against the sample */
+  color: #FFFFFF;
+  margin-top: -3px;
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-currencies-daily-story"><head><meta charset="utf-8"><title>infographic-currencies-daily-story</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار أهم العملات مقابل الريال القطري» — Story 1080x1920 (Arabic), companion of infographic-currencies-daily.
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/أسعار أهم العملات مقابل الريال القطري/
+   أسعار أهم العملات Story/أسعار أهم العملات.idml, 31 Oct 2026). 1pt = 1px.
+   plate.png = the artwork's own data-off export (أسعار أهم العملات2.png). The template draws only the date and the
+   eighteen prices — the same fields as the Instagram copy, which hands them over on export (no own data fetch).
+   Same type as the Instagram copy: DIN Next LT W23 Bold, prices 28.65 pt Registration black, date 31.3 pt QNA Gray.
+   Columns are the Instagram's (sell centre x 489.1, buy x 216.4); rows from the IDML price frames (every 114.3 px),
+   baseline = frame top + 24.6 / date frame top + 26.2 (the offsets measured on the Instagram copy), positioned with
+   the v3.12.14 baseline method (data-baseline). */
+.cd-num{font-family:din;font-weight:700;line-height:1;width:200px;height:56px;color:#000000;direction:ltr;unicode-bidi:isolate}
+.cd-sell{left:389.1px}
+.cd-buy{left:116.4px}
+#infographicCanvas{width:1080px;height:1920px;background:url('/sos-qna-editor/templates/infographic-currencies-daily-story/assets/plate.png') center/100% 100% no-repeat}
+/* v3.12.99 — the date stays on ONE line (Hasan, 31 Oct 2026; same as «أسعار المعادن اليوم» v3.12.98): the editor's browser
+   export (تصدير / حفظ) copies the date line at its exact measured width and a copy drawn a hair wider wrapped the last word.
+   The fit loop still shrinks a date that is really too wide. */
+.layer[data-field=date],.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label" data-field="date" data-baseline="328.9" data-size="31.3" style="font-family:din;font-weight:700;line-height:1;left:251.2px;top:287px;width:577.7px;height:60px;color:#595959"></div>
+
+<!-- الدولار الأمريكي -->
+<div class="layer label cd-num cd-sell" data-field="sell_usd" data-baseline="603.1" data-size="28.65" style="top:563.1px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_usd" data-baseline="603.1" data-size="28.65" style="top:563.1px"></div>
+
+<!-- يورو الاتحاد الأوروبي -->
+<div class="layer label cd-num cd-sell" data-field="sell_eur" data-baseline="716.9" data-size="28.65" style="top:676.9px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_eur" data-baseline="716.9" data-size="28.65" style="top:676.9px"></div>
+
+<!-- الجنيه الإسترليني -->
+<div class="layer label cd-num cd-sell" data-field="sell_gbp" data-baseline="831.3" data-size="28.65" style="top:791.3px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_gbp" data-baseline="831.3" data-size="28.65" style="top:791.3px"></div>
+
+<!-- الريال السعودي -->
+<div class="layer label cd-num cd-sell" data-field="sell_sar" data-baseline="945.7" data-size="28.65" style="top:905.7px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_sar" data-baseline="945.7" data-size="28.65" style="top:905.7px"></div>
+
+<!-- الليرة التركية -->
+<div class="layer label cd-num cd-sell" data-field="sell_try" data-baseline="1060.1" data-size="28.65" style="top:1020.1px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_try" data-baseline="1060.1" data-size="28.65" style="top:1020.1px"></div>
+
+<!-- الجنيه المصري -->
+<div class="layer label cd-num cd-sell" data-field="sell_egp" data-baseline="1174.4" data-size="28.65" style="top:1134.4px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_egp" data-baseline="1174.4" data-size="28.65" style="top:1134.4px"></div>
+
+<!-- الروبية الهندية -->
+<div class="layer label cd-num cd-sell" data-field="sell_inr" data-baseline="1288.8" data-size="28.65" style="top:1248.8px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_inr" data-baseline="1288.8" data-size="28.65" style="top:1248.8px"></div>
+
+<!-- اليوان الصيني -->
+<div class="layer label cd-num cd-sell" data-field="sell_cny" data-baseline="1403.2" data-size="28.65" style="top:1363.2px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_cny" data-baseline="1403.2" data-size="28.65" style="top:1363.2px"></div>
+
+<!-- الين الياباني -->
+<div class="layer label cd-num cd-sell" data-field="sell_jpy" data-baseline="1517.6" data-size="28.65" style="top:1477.6px"></div>
+<div class="layer label cd-num cd-buy" data-field="buy_jpy" data-baseline="1517.6" data-size="28.65" style="top:1477.6px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/currencies-daily/init-currencies-daily.js?v=20261031_story"></script>
+</body></html>

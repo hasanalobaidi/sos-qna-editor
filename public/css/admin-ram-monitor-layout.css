@@ -1,0 +1,46 @@
+/* v3.11.38 — Hasan (19 Oct 2026, screenshot): the RAM monitor's lists («Memory passed the warning line»,
+   «Heavy requests») reused the storage card's multi-column grid, so each time / request / size pair was spread
+   over 4–5 columns and long /archive/sources/… paths ran over each other. Scoped to #ramMonitor only:
+   one row per entry — what (left) and the numbers (right) — long paths wrap. The storage card is unchanged. */
+#ramMonitor .storage-breakdown {
+  display: block;
+  margin-top: 14px;
+}
+
+#ramMonitor .storage-breakdown > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.15);
+}
+
+#ramMonitor .storage-breakdown > div:first-child {
+  border-bottom-color: rgba(127, 127, 127, 0.4);
+  color: var(--text, inherit);
+}
+
+#ramMonitor .storage-breakdown > div:last-child {
+  border-bottom: 0;
+}
+
+#ramMonitor .storage-breakdown > div > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#ramMonitor .storage-breakdown > div > span:last-child {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  #ramMonitor .storage-breakdown > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ramMonitor .storage-breakdown > div > span:last-child {
+    text-align: start;
+  }
+}

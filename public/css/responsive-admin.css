@@ -1,0 +1,48 @@
+/* v3.10.49 — Admin control panel on tablets and phones. Layout only. */
+@media (max-width: 900px) {
+  .admin-topbar {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 10px;
+    position: static;
+  }
+  .admin-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .admin-actions > select {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .admin-actions > a,
+  .admin-actions > button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  main {
+    padding: 12px;
+  }
+  main select,
+  main input[type="text"],
+  main input[type="email"],
+  main input[type="number"] {
+    max-width: 100%;
+    min-width: 0;
+  }
+  /* Wide tables scroll inside their own box instead of widening the whole page. */
+  .template-availability-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  main table {
+    max-width: none;
+  }
+  .amir-watch-panel,
+  .accounts-section,
+  .storage-monitor {
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,95 @@
+/* 3-part infographic builder (v3.10.69) — right-panel card, chooser window, and the
+   collapsed «القوالب الجاهزة» submenu. Every selector is prefixed infographic-builder / infographic-ready-made
+   so nothing here can touch the Post section. Brand maroon #8A1538. */
+
+.infographic-builder-card {
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1.5px solid #8A1538;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(138, 21, 56, 0.06);
+}
+.infographic-builder-card__head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(138, 21, 56, 0.15);
+}
+.infographic-builder-card__title { font-weight: bold; color: #8A1538; font-size: 14px; }
+.infographic-builder-card__badge {
+  font-size: 11px; background: #f5e8ed; color: #8A1538;
+  padding: 3px 8px; border-radius: 6px; font-weight: bold;
+}
+.infographic-builder-card__parts { display: flex; flex-direction: column; gap: 8px; }
+.infographic-builder-part-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 10px 12px; border-radius: 8px;
+  border: 1px solid #e2e2e8; background: #fcfcfd; color: #333333;
+  font: inherit; cursor: pointer; text-align: right;
+  transition: border-color .15s ease, background .15s ease;
+}
+.infographic-builder-part-btn:hover { border-color: #8A1538; background: #fbf4f6; }
+.infographic-builder-part-btn:focus-visible { outline: 2px solid #8A1538; outline-offset: 2px; }
+.infographic-builder-part-btn__icon { font-size: 18px; }
+.infographic-builder-part-btn__text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.infographic-builder-part-btn__text strong { font-size: 13.5px; color: #8A1538; }
+.infographic-builder-part-btn__text small { font-size: 11px; color: #888888; }
+.infographic-builder-part-btn__status { font-size: 11px; color: #888888; white-space: nowrap; }
+.infographic-builder-part-btn.is-chosen { border-color: #8A1538; }
+.infographic-builder-part-btn.is-chosen .infographic-builder-part-btn__status { color: #8A1538; font-weight: bold; }
+
+/* «القوالب الجاهزة ▸» — the old list box, folded */
+.infographic-ready-made__toggle { cursor: pointer; user-select: none; }
+.infographic-ready-made__toggle:focus-visible { outline: 2px solid #8A1538; outline-offset: 2px; border-radius: 6px; }
+/* The section badge is not needed here: the builder and this list only appear in «عام». */
+.infographic-ready-made__toggle > span:last-child:not(.infographic-ready-made__title) { display: none; }
+.infographic-ready-made__title { flex: 1; min-width: 0; }
+.infographic-ready-made__current {
+  flex: 1; min-width: 0; font-weight: normal; color: #777777; font-size: 12px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.infographic-ready-made__current::before { content: '— '; }
+.infographic-ready-made__caret { display: inline-block; margin-inline-start: auto; transition: transform .15s ease; font-size: 13px; }
+.infographic-ready-made.is-open .infographic-ready-made__caret { transform: rotate(-90deg); }
+.infographic-ready-made:not(.is-open) > .infographic-ready-made__toggle { margin-bottom: 0 !important; border-bottom: 0 !important; padding-bottom: 0 !important; }
+
+/* Chooser window */
+.infographic-builder-chooser {
+  position: fixed; inset: 0; z-index: 99980;
+  background: rgba(12, 14, 20, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; box-sizing: border-box;
+}
+.infographic-builder-chooser__box {
+  width: min(880px, 100%); max-height: 86vh; overflow: auto;
+  background: #ffffff; border-radius: 14px; padding: 18px 20px 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); box-sizing: border-box;
+}
+.infographic-builder-chooser__header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.infographic-builder-chooser__title { font-weight: bold; color: #8A1538; font-size: 16px; }
+.infographic-builder-chooser__close {
+  border: 0; background: #f5e8ed; color: #8A1538; width: 32px; height: 32px;
+  border-radius: 50%; font-size: 15px; cursor: pointer; flex: none;
+}
+.infographic-builder-chooser__hint { margin: 6px 0 16px; font-size: 12.5px; color: #777777; }
+.infographic-builder-chooser__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
+  color: #888888; font-size: 13px;
+}
+.infographic-builder-chooser__tile {
+  display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  border: 1px solid #e2e2e8; border-radius: 10px; background: #fcfcfd;
+  font: inherit; color: #333333; cursor: pointer; text-align: center;
+}
+.infographic-builder-chooser__tile img { width: 100%; height: auto; border-radius: 6px; background: #f2f2f4; }
+.infographic-builder-chooser__tile:hover, .infographic-builder-chooser__tile.is-active { border-color: #8A1538; background: #fbf4f6; }
+.infographic-builder-chooser__empty {
+  grid-column: 1 / -1; padding: 34px 10px; text-align: center;
+  border: 1.5px dashed #d5d5de; border-radius: 10px; color: #888888;
+}
+
+/* v3.10.82 — «القوالب الجاهزة» as one dropdown above «نمط التوزيع صورة الخلفية» */
+.infographic-ready-made--dropdown .infographic-ready-made__field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+.infographic-ready-made--dropdown .infographic-ready-made__label { font-weight: bold; font-size: 13px; color: #8A1538; }
+.infographic-ready-made--dropdown .infographic-ready-made__select { width: 100%; padding: 8px 10px; border: 1px solid #d0d0d8; border-radius: 8px; background: #fcfcfd; font: inherit; font-size: 13px; color: #333; cursor: pointer; }
+.infographic-ready-made--dropdown .infographic-ready-made__select:focus-visible { outline: 2px solid #8A1538; outline-offset: 1px; }

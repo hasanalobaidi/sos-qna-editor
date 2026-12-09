@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-metals-daily"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-metals-daily</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار المعادن اليوم» — الثوابت / Nov 2026 / يومي, Instagram 1080x1350.
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/أسعــار المعــــادن اليـــــوم/
+   أسعار المعادن يومي info.idml). 1pt = 1px, so every box keeps the artwork's frame coordinates.
+   plate.png = the artwork's own data-off export (info2.png): title, «في السوق القطرية», the three metal
+   bars and names, «نسبة التغير», the maroon change boxes with their «%», the buy / sell labels, footer.
+   The template draws only what changes every day: the date, six prices and three changes.
+   Inks are the artwork's swatches: PANTONE 1955 C (measured #88123D), QNA Gray #595959, Paper white.
+   Boxes are larger than the InDesign frames: the browser's DIN Bold has a taller line box and a digit
+   advance ~30 % wider than its ink, so InDesign-sized boxes made the generic fit loop shrink 48.49 → 42.49.
+   PROTECTION AREA (v3.12.14, Hasan 27 Oct: «numbers … hit the side borders»): every value box is narrower than
+   the shape it sits on, centred on the artwork frame, and anything wider shrinks to fit it:
+     • prices: 196 × 80 around x 901.5 (the artwork frame centre) inside the maroon price bar (x 783.9 – 1012.5)
+       = the designer's own margins: his sample ink spans x 804 – 998, i.e. ≥ 20 px clear on the left and ≥ 14 px
+       on the right, and no number ever gets closer. A 4-digit gold / platinum price («4010.35000») shrinks to
+       ~37.5 px (measured 26 Oct values: gaps 20 / 14), the sample's «66.23240» to ~47 px; all six prices share
+       the smallest size
+       (render-metals-daily-values.js), as the artwork sets them at one size.
+     • changes (v3.12.25, Hasan: «reduce the space between the number and the % sign»): the number starts right
+       after the plate's «%» (which ends at x 589) — box x 597 – 706, text from the left, so the ink begins ~10 px
+       after the «%» (the artwork had ~22); ≥ 8 px from the maroon box's right edge (x 714.2); «1.98-» keeps 40.94,
+       a longer one («12.86-») shrinks.
+   Tops calibrated on Hasan's Mac (built-in browser + modern-screenshot = Method 1) against the data-on
+   export info.png, ink measured as pixels that differ from the plate: date 0 px, prices 0 px, changes ±1 px;
+   ink widths / heights equal (prices 196 × 34, date 213 × 25, changes 90 × 28). 26 Oct 2026. */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+/* v3.12.27: every text carries data-baseline (measured against Hasan's data-on export) and is placed there on
+   every system by public/js/infographics/baseline/ — the Mac-calibrated tops were 5–11 px high on the server. */
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-metals-daily/assets/plate.png?v=1796804420008') center/100% 100% no-repeat}
+.md-bold{font-family:din;font-weight:700;line-height:1}
+.md-price{left:803.5px;width:196px;height:110px;color:#88123D}
+.md-change{left:597px;width:109px;height:90px;color:#FFFFFF;direction:ltr;unicode-bidi:isolate;justify-content:flex-start}
+/* v3.12.98 — the date stays on ONE line: the editor's browser export (تصدير / حفظ, modern-screenshot) copies the
+   date line at its exact measured width, and on Hasan's Mac Chrome the copy drew a hair wider, so «2026» wrapped
+   (31 Oct 2026). nowrap = never a second line; the fit loop still shrinks a date that is really too wide. */
+.layer[data-field=date],.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/init-metals-daily.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/render-metals-daily-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/read-metals-daily-url-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/make-metals-daily-set-all.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/install-baseline-watch.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/normalize-metals-daily-change.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/fit-metals-daily-node.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/align-text-to-baseline.js">
+</head><body><main id="infographicCanvas">
+
+<div class="layer label" data-field="date" data-baseline="305.4" data-size="24.95" style="font-family:dinmd;line-height:1;left:323.5px;top:274.9px;width:432.9px;height:70px;color:#595959"></div>
+
+<div class="layer label md-bold md-change" data-field="change1" data-baseline="435.7" data-field-managed="1" data-size="40.94" style="top:388.2px"></div>
+<div class="layer label md-bold md-price" data-field="buy1" data-baseline="522.9" data-field-managed="1" data-size="48.49" style="top:461.1px"></div>
+<div class="layer label md-bold md-price" data-field="sell1" data-baseline="606.2" data-field-managed="1" data-size="48.49" style="top:545.5px"></div>
+
+<div class="layer label md-bold md-change" data-field="change2" data-baseline="759.1" data-field-managed="1" data-size="40.94" style="top:710.6px"></div>
+<div class="layer label md-bold md-price" data-field="buy2" data-baseline="845.8" data-field-managed="1" data-size="48.49" style="top:784px"></div>
+<div class="layer label md-bold md-price" data-field="sell2" data-baseline="929.1" data-field-managed="1" data-size="48.49" style="top:868.4px"></div>
+
+<div class="layer label md-bold md-change" data-field="change0" data-baseline="1080.2" data-field-managed="1" data-size="40.94" style="top:1031.7px"></div>
+<div class="layer label md-bold md-price" data-field="buy0" data-baseline="1166.8" data-field-managed="1" data-size="48.49" style="top:1105.1px"></div>
+<div class="layer label md-bold md-price" data-field="sell0" data-baseline="1250.2" data-field-managed="1" data-size="48.49" style="top:1189.5px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/metals-daily/init-metals-daily.js?v=20261027_baseline_1"></script>
+</body></html>

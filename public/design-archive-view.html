@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرشيف التصاميم — Design Archive · QNA</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/editor.css">
+<style>
+  @font-face { font-family:'DINNextArabic-Bold'; src:url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype'); font-display:block; }
+  body { background:#1a1a1a; color:#e6e6e6; margin:0; font-family:'DINNextArabic-Bold', system-ui, sans-serif; }
+  .da-top { display:flex; align-items:center; justify-content:space-between; gap:16px;
+            padding:18px 26px; background:#242424; border-bottom:1px solid #333; }
+  .da-title { font-size:20px; font-weight:700; display:flex; align-items:center; gap:12px; }
+  /* White mark: this page is #1a1a1a, where the maroon logo reads as a dark smudge. */
+  .da-logo { height:30px; width:auto; display:block; }
+  .da-actions { display:flex; gap:10px; }
+  .da-btn { background:#8a1538; color:#fff; border:none; border-radius:8px; padding:9px 16px;
+            font:inherit; cursor:pointer; text-decoration:none; display:inline-block; }
+  .da-btn.ghost { background:transparent; border:1px solid #8a1538; color:#e6a8bc; }
+  .da-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+             gap:18px; padding:26px; }
+  .da-card { background:#242424; border:1px solid #363636; border-radius:12px; overflow:hidden;
+             display:flex; flex-direction:column; }
+  .da-thumb { background:#fff; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; }
+  .da-thumb img { max-width:100%; max-height:100%; object-fit:contain; }
+  .da-meta { padding:12px; font-size:12px; color:#b8b8b8; display:flex; flex-direction:column; gap:6px; }
+  .da-name { color:#fff; font-size:13px; word-break:break-all; }
+  .da-row { display:flex; gap:8px; padding:0 12px 12px; }
+  .da-row .da-btn { flex:1; text-align:center; font-size:12px; padding:8px 6px; }
+  .da-badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; }
+  .da-badge.ok { background:rgba(16,122,58,.25); color:#7fe0a5; }
+  .da-badge.no { background:rgba(138,21,56,.25); color:#f0a8bc; }
+  .da-empty { padding:60px 26px; text-align:center; color:#8a8a8a; }
+</style>
+<link rel="stylesheet" href="/sos-qna-editor/public/css/archive-nav.css?v=20261031_v31286_editor_row">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/archive-day-separator.css?v=20261114_v31438">
+</head>
+<body>
+  <div class="da-top">
+    <div class="da-title">
+      <img class="da-logo" src="/sos-qna-editor/public/qna-brand/qna-logo-white.png" alt="QNA">
+      <span>🗂️ أرشيف التصاميم — Design Archive</span>
+    </div>
+    <div class="da-actions">
+      <a class="da-btn ghost" href="/image-editor">↩︎ استوديو التصميم</a>
+      <button class="da-btn" id="btnRefresh">تحديث</button>
+      <div id="qnaEditorNav" class="qna-archive-nav qna-editor-nav" aria-label="المحررات" hidden></div>
+    </div>
+  </div>
+  <nav id="qnaArchiveNav" class="qna-archive-nav" aria-label="التنقل بين الأرشيفات"></nav>
+  <div id="grid" class="da-grid"></div>
+  <div id="empty" class="da-empty" hidden>لا توجد تصاميم محفوظة بعد — صدّر تصميماً من استوديو التصميم ليظهر هنا.</div>
+
+<script src="/sos-qna-editor/public/js/thumbs/get-archive-thumbnail-url.js?v=20261103_bw3"></script>
+<script src="/sos-qna-editor/public/js/is-english-edition-file.js?v=20261114_v31439"></script>
+<script src="/sos-qna-editor/public/js/archive-day-separator/resolve-archive-item-day-key.js?v=20261114_v31438"></script>
+<script src="/sos-qna-editor/public/js/archive-day-separator/format-archive-day-separator-label.js?v=20261114_v31438"></script>
+<script src="/sos-qna-editor/public/js/archive-day-separator/append-archive-day-separator-if-needed.js?v=20261114_v31438"></script>
+<script src="/sos-qna-editor/public/js/archive-time/resolve-archive-day-period.js?v=20261114_v31439"></script>
+<script src="/sos-qna-editor/public/js/archive-time/resolve-archive-item-lang.js?v=20261114_v31439"></script>
+<script src="/sos-qna-editor/public/js/archive-time/format-archive-time-with-period.js?v=20261114_v31439"></script>
+<script>
+// Kept as one inline page rather than a module set: it is a standalone gallery
+// with no shared state, and the Design Studio's ES modules are not loaded here.
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+
+function fmt(ms, file) {
+  if (typeof ms !== 'number' || !Number.isFinite(ms) || ms <= 0) return '';
+  try {
+    const datePart = new Intl.DateTimeFormat('ar-QA-u-nu-latn', { timeZone:'Asia/Qatar', day:'numeric', month:'long', year:'numeric', numberingSystem:'latn' }).format(new Date(ms));
+    const itemLang = (window.QNA && window.QNA.resolveArchiveItemLang) ? window.QNA.resolveArchiveItemLang(file) : 'ar';
+    const timePart = (window.QNA && window.QNA.formatArchiveTimeWithPeriod) ? window.QNA.formatArchiveTimeWithPeriod(ms, 'ar', { itemLang }) : '';
+    return timePart ? `${datePart} · ${timePart}` : datePart;
+  } catch (_) { return ''; }
+}
+
+async function load() {
+  grid.innerHTML = '';
+  const res = await fetch('/api/design-archive?t=' + Date.now(), { cache:'no-store' });
+  const data = await res.json().catch(() => ({ files: [] }));
+  const files = data.files || [];
+  empty.hidden = files.length > 0;
+
+  const daySepState = { lastDayKey: '' };
+  for (const f of files) {
+    const card = document.createElement('div');
+    card.className = 'da-card';
+    // An entry whose layer model is missing is still shown - the image is real
+    // work - but it is marked clearly as view-only rather than quietly failing
+    // when someone clicks Edit.
+    card.innerHTML = `
+      <div class="da-thumb"><img src="${(window.QNA && window.QNA.getArchiveThumbnailUrl) ? window.QNA.getArchiveThumbnailUrl(f.url, 480, f.mtime || f.createdAt) : f.url}" alt="" loading="lazy"></div>
+      <div class="da-meta">
+        <div class="da-name">${f.name}</div>
+        <div>${fmt(f.mtime, f)}</div>
+        <div>
+          <span class="da-badge ${f.editable ? 'ok' : 'no'}">${f.editable ? 'قابل للتعديل' : 'صورة فقط'}</span>
+          ${f.editable ? `<span style="margin-inline-start:8px;">${f.layerCount} عنصر</span>` : ''}
+        </div>
+      </div>
+      <div class="da-row">
+        ${f.editable ? `<button class="da-btn" data-edit="${encodeURIComponent(f.name)}">تعديل</button>` : ''}
+        <a class="da-btn ghost" href="${f.url}" download>تنزيل</a>
+        <button class="da-btn ghost" data-del="${encodeURIComponent(f.name)}">حذف</button>
+      </div>`;
+    if (window.QNA && window.QNA.appendArchiveDaySeparatorIfNeeded) {
+      window.QNA.appendArchiveDaySeparatorIfNeeded(grid, f, daySepState, { uiLang: 'ar' });
+    }
+    grid.appendChild(card);
+  }
+}
+
+grid.addEventListener('click', async (e) => {
+  const edit = e.target.closest('[data-edit]');
+  const del = e.target.closest('[data-del]');
+  if (edit) {
+    // The studio reads this on load and rebuilds the design.
+    window.location.href = '/image-editor?design=' + edit.dataset.edit;
+    return;
+  }
+  if (del) {
+    if (!confirm('حذف هذا التصميم نهائياً؟')) return;
+    await fetch('/api/design-archive/delete', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ name: decodeURIComponent(del.dataset.del) })
+    });
+    load();
+  }
+});
+
+document.getElementById('btnRefresh').addEventListener('click', load);
+load();
+</script>
+<script src="/sos-qna-editor/public/js/archive-nav/get-archive-nav-links.js?v=20261031_v31286_editor_row"></script><script src="/sos-qna-editor/public/js/archive-nav/get-current-archive-nav-id.js?v=20261030_v31284_archive_nav"></script><script src="/sos-qna-editor/public/js/archive-nav/is-archive-nav-admin-viewer.js?v=20261030_v31284_archive_nav"></script><script src="/sos-qna-editor/public/js/archive-nav/render-archive-nav.js?v=20261030_v31284_archive_nav"></script><script src="/sos-qna-editor/public/js/archive-nav/install-archive-nav.js?v=20261031_v31286_editor_row"></script>
+</body>
+</html>

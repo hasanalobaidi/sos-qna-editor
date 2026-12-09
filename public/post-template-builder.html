@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>Post Template Builder | QNA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    @font-face { font-family: 'DINNextArabic-Regular'; src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype'); font-weight: normal; font-display: block; }
+    @font-face { font-family: 'DINNextArabic-Medium';  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')  format('truetype'); font-weight: 500;    font-display: block; }
+    @font-face { font-family: 'DINNextArabic-Bold';    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')   format('truetype'); font-weight: bold;   font-display: block; }
+    @font-face { font-family: 'DINNextArabic-Heavy';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf')  format('opentype'); font-weight: 800;    font-display: block; }
+    @font-face { font-family: 'DINNextArabic-Black';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_BLACK.otf')  format('opentype'); font-weight: 900;    font-display: block; }
+  </style>
+  <link rel="stylesheet" href="/sos-qna-editor/public/css/post-template-builder.css?v=20261103_ptb3">
+</head>
+<body class="ptb-body">
+  <div class="ptb-app">
+    <header class="ptb-topbar">
+      <div class="ptb-brand">
+        <div class="ptb-brand-logo-wrap">
+          <img src="/sos-qna-editor/public/qna-brand/qna-logo-white.png" alt="QNA">
+        </div>
+        <div class="ptb-brand-titles">
+          <h1 dir="ltr">Post Template Builder</h1>
+          <p>تصميم قوالب 1080×1350 مع إطارات الصور والزوايا المنحنية/الحادة وخلفية البوست وشعار وفوتر قنا</p>
+        </div>
+      </div>
+
+      <div class="ptb-topbar-meta">
+        <label class="ptb-meta-field">
+          <span>اسم القالب (عربي)</span>
+          <input type="text" id="builderNameArInput" value="قالب منشور إخباري جديد" placeholder="مثال: قالب تصريح خاص">
+        </label>
+        <label class="ptb-meta-field">
+          <span>الاسم بالإنجليزية</span>
+          <input type="text" id="builderNameEnInput" dir="ltr" value="New QNA Post Template" placeholder="e.g. Special Statement Post">
+        </label>
+        <label class="ptb-meta-field">
+          <span>معرّف القالب (Slug)</span>
+          <input type="text" id="builderTemplateIdInput" dir="ltr" placeholder="auto-generated">
+        </label>
+        <label class="ptb-meta-field">
+          <span>القسم في نافذة القوالب</span>
+          <select id="builderCategorySelect"></select>
+        </label>
+      </div>
+
+      <div class="ptb-topbar-actions">
+        <button type="button" id="builderNewTemplateBtn" class="ptb-btn">＋ قالب جديد</button>
+        <button type="button" id="builderSaveDraftBtn" class="ptb-btn ptb-btn--primary">💾 حفظ كمسودة</button>
+        <button type="button" id="builderPublishBtn" class="ptb-btn ptb-btn--publish">🚀 حفظ ونشر في المحرر</button>
+        <a href="/sos-qna-editor/" class="ptb-btn">↩ محرر المنشورات</a>
+        <a href="/admin" class="ptb-btn">⚙️ الإدارة</a>
+      </div>
+    </header>
+
+    <div id="builderStatusBanner" class="ptb-status-banner" hidden></div>
+
+    <main class="ptb-workspace">
+      <!-- Left Sidebar: Starter Archetypes, Background Upload, QNA Logo & Footer, Add Objects, Protection Zones -->
+      <aside class="ptb-sidebar ptb-sidebar-left">
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">1. تخطيطات قوالب قنا الجاهزة</h2>
+            <span class="ptb-badge">8 نماذج</span>
+          </div>
+          <p class="ptb-card-subnote">اختر تخطيطاً مبدئياً مستوحى من قوالب المنشورات أو ابدأ بتخصيص العناصر:</p>
+          <div id="builderArchetypesList" class="ptb-archetypes-row"></div>
+        </section>
+
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">2. خلفية البوست ورفع صورة خلفية (1080×1350)</h2>
+            <span class="ptb-badge">Post Background</span>
+          </div>
+
+          <label id="builderBgUploadDropzone" class="ptb-bg-upload-dropzone" for="builderBgUploadInput">
+            <span class="ptb-bg-upload-icon">📤</span>
+            <span class="ptb-bg-upload-texts">
+              <strong>رفع صورة خلفية خاصة للبوست (1080×1350)</strong>
+              <small>اضغط لاختيار ملف PNG / JPG / WebP أو اسحب الصورة إلى هنا</small>
+            </span>
+            <input type="file" id="builderBgUploadInput" accept="image/png,image/jpeg,image/webp" hidden>
+          </label>
+
+          <div id="builderBgUploadPreviewBox" class="ptb-bg-upload-preview" hidden>
+            <img id="builderBgUploadThumb" src="" alt="معاينة الخلفية">
+            <div class="ptb-bg-upload-meta">
+              <strong id="builderBgUploadFilename">خلفية مخصصة</strong>
+              <span>مفعّلة كخلفية للقالب</span>
+            </div>
+            <button type="button" id="builderBgClearUploadBtn" class="ptb-btn ptb-btn-sm ptb-btn-danger-ghost">إزالة واستعادة الجاهزة</button>
+          </div>
+
+          <div class="ptb-form-grid-2" style="margin-top:10px;">
+            <label class="ptb-field">
+              <span>وضع الخلفية</span>
+              <select id="builderBgModeSelect">
+                <option value="preset">خلفية قنا جاهزة (Preset)</option>
+                <option value="upload">صورة خلفية مرفوعة (Uploaded)</option>
+                <option value="solid">لون ثابت (Solid Color)</option>
+                <option value="gradient">تدرج لوني (Gradient)</option>
+              </select>
+            </label>
+            <label class="ptb-field">
+              <span>ملاءمة صورة الخلفية</span>
+              <select id="builderBgFitModeSelect">
+                <option value="cover">ملء كامل (Cover 1080×1350)</option>
+                <option value="contain">احتواء كامل (Contain)</option>
+                <option value="stretch">تمديد كامل (Stretch)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="ptb-field">
+            <span>أو اختر من خلفيات قنا الجاهزة</span>
+            <select id="builderBgPresetSelect"></select>
+          </label>
+
+          <div class="ptb-form-grid-2">
+            <label class="ptb-field">
+              <span>لون الخلفية الأساسي</span>
+              <input type="color" id="builderBgColorInput" value="#8A1538">
+            </label>
+            <label class="ptb-field">
+              <span>اللون الثاني للتدرج</span>
+              <input type="color" id="builderBgGradientEndInput" value="#5A0C23">
+            </label>
+          </div>
+
+          <div class="ptb-mini-label">ألوان خلفية قنا السريعة:</div>
+          <div id="builderBgColorSwatchesRow" class="ptb-color-swatches"></div>
+        </section>
+
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">3. شعار قنا والفوتر الرسمي (اللون والموضع)</h2>
+            <span class="ptb-badge">عنابي / أبيض</span>
+          </div>
+          <div id="builderQnaBrandQuickContainer"></div>
+        </section>
+
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">4. إضافة عنصر جديد إلى القالب</h2>
+            <span class="ptb-badge">Add Objects</span>
+          </div>
+          <div class="ptb-object-palette">
+            <button type="button" class="ptb-palette-btn" data-add-kind="image-slot">
+              <span class="ptb-palette-icon">🖼️</span>
+              <span>إطار صورة (زوايا وحدود)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="subtitle">
+              <span class="ptb-palette-icon">🏷️</span>
+              <span>عنوان فرعي (Subtitle)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="headline">
+              <span class="ptb-palette-icon">📰</span>
+              <span>النص الرئيسي (Main Title)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="custom-text">
+              <span class="ptb-palette-icon">✍️</span>
+              <span>مربع نص (لقب/اسم/منصب)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="qna-logo">
+              <span class="ptb-palette-icon">🏛️</span>
+              <span>شعار قنا (بلونين ومواضع)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="qna-footer">
+              <span class="ptb-palette-icon">🔻</span>
+              <span>فوتر قنا (بألوان ومواضع)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="date">
+              <span class="ptb-palette-icon">📅</span>
+              <span>حقل التاريخ (Date)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="day">
+              <span class="ptb-palette-icon">🗓️</span>
+              <span>حقل اسم اليوم (Day)</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="shape">
+              <span class="ptb-palette-icon">▭</span>
+              <span>شريط / بطاقة لونية ثابتة</span>
+            </button>
+            <button type="button" class="ptb-palette-btn" data-add-kind="fixed-image">
+              <span class="ptb-palette-icon">💠</span>
+              <span>أيقونة / شارة ثابتة</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">5. مناطق الحماية والحدود التلقائية</h2>
+            <span class="ptb-badge">Protection</span>
+          </div>
+          <div class="ptb-field">
+            <label>
+              <span>منطقة حماية الفوتر السفلية (Footer Protection)</span>
+              <strong id="builderFooterProtectReadout" dir="ltr">150px</strong>
+            </label>
+            <input type="range" id="builderFooterProtectInput" min="0" max="360" step="5" value="150">
+          </div>
+          <div class="ptb-field">
+            <label>
+              <span>مسافة الحماية بين الصورة والنص (Image–Text Gap)</span>
+              <strong id="builderImageTextGapReadout" dir="ltr">35px</strong>
+            </label>
+            <input type="range" id="builderImageTextGapInput" min="0" max="160" step="5" value="35">
+          </div>
+          <label class="ptb-toggle-line">
+            <input type="checkbox" id="builderExpandSubtitleToggle" checked>
+            <span>تمدد النص الرئيسي للأعلى تلقائياً عند إخفاء العنوان الفرعي</span>
+          </label>
+        </section>
+      </aside>
+
+      <!-- Center Stage: Live 1080x1350 Canvas + Interactive Drag/Resize Overlay + Protection Visualization -->
+      <section class="ptb-stage-area">
+        <div class="ptb-stage-toolbar">
+          <label class="ptb-toolbar-check">
+            <input type="checkbox" id="builderShowProtectOverlayToggle" checked>
+            <span>إظهار خطوط ومناطق الحماية</span>
+          </label>
+          <label class="ptb-toolbar-check">
+            <input type="checkbox" id="builderShowHandlesOverlayToggle" checked>
+            <span>إظهار مقابض التحريك وتغيير الحجم (Drag &amp; Resize)</span>
+          </label>
+          <span class="ptb-canvas-dim-pill" dir="ltr">1080 × 1350 px</span>
+        </div>
+
+        <div class="ptb-stage-viewport">
+          <div class="ptb-stage-frame">
+            <canvas id="builderPreviewCanvas" width="1080" height="1350"></canvas>
+            <div id="builderOverlayStage" class="ptb-overlay-stage"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Selected Object Options, Layers, & Saved Templates -->
+      <aside class="ptb-inspector ptb-sidebar-right">
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">خصائص وخيارات العنصر المحدد</h2>
+            <span class="ptb-badge">Object Inspector</span>
+          </div>
+          <div id="builderInspectorContainer"></div>
+        </section>
+
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">طبقات وعناصر القالب (Layers)</h2>
+            <span class="ptb-badge">ترتيب وإظهار</span>
+          </div>
+          <div id="builderLayersList" class="ptb-layer-list"></div>
+        </section>
+
+        <section class="ptb-card">
+          <div class="ptb-card-header">
+            <h2 class="ptb-card-title">القوالب المبنية المحفوظة</h2>
+            <span class="ptb-badge">مسودات ومنشورة</span>
+          </div>
+          <div id="builderSavedTemplatesList" class="ptb-saved-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/sos-qna-editor/public/js/wrap-text-lines.js?v=20261103_ptb3"></script>
+  <script src="/sos-qna-editor/public/js/justify-line-with-kashidas.js?v=20261103_ptb3"></script>
+  <script src="/sos-qna-editor/public/js/justify-line-with-word-spacing.js?v=20261103_ptb3"></script>
+  <script type="module">
+    import { installPostTemplateBuilderApp } from '/sos-qna-editor/public/js/post-template-builder/install-post-template-builder-app.js?v=20261103_ptb3';
+    installPostTemplateBuilderApp();
+  </script>
+</body>
+</html>

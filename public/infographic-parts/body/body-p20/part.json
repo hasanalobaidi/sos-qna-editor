@@ -1,0 +1,81 @@
+{
+ "id": "body-p20",
+ "area": "body",
+ "nameAr": "عنوانان بمعيّنين",
+ "groups": [
+  "general"
+ ],
+ "band": [
+  447,
+  897
+ ],
+ "sourcePage": 21,
+ "decor": "/sos-qna-editor/public/infographic-parts/body/body-p20/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "body_text1",
+   "label": "النص 1",
+   "default": "عنوان عنوان عنوان عنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    562.91,
+    485.06,
+    407.62,
+    72.0
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.84,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      986.5,
+      481.5,
+      40.0,
+      40.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p20/shape-body_text1-1.png?v=d305f837",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "body_text2",
+   "label": "النص 2",
+   "default": "عنوان عنوان عنوان عنوان عنوان عنوان\nعنوان عنوان عنوان",
+   "box": [
+    52.33,
+    485.06,
+    407.62,
+    72.0
+   ],
+   "font": "medium",
+   "size": 23.787,
+   "lead": 38.1,
+   "color": "#404041",
+   "align": "center",
+   "firstBase": 17.84,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      473.5,
+      481.5,
+      40.0,
+      40.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p20/shape-body_text2-1.png?v=d13cb999",
+     "z": 2,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

@@ -1,0 +1,10 @@
+/* v3.11.76 — «🏛️ الشعارات / الوزارات / أخرى» dropdown (compact-builder-logo-box.js), same look as
+   «خطوط الإرشاد والشبكة» (compact-general-infographic-guides.css). Scoped to the «عام» logo box. */
+#infographicBuilderLogoBox:has(> .qna-builder-logos-dropdown) { padding: 0; gap: 0; overflow: hidden; }
+.qna-builder-logos-dropdown > summary { padding: 10px 12px; color: #8A1538; font-weight: 700; font-size: 13px; line-height: 1.5; cursor: pointer; background: #ffffff; user-select: none; }
+.qna-builder-logos-dropdown > summary:focus-visible { outline: 2px solid #8A1538; outline-offset: -3px; }
+.qna-builder-logos-dropdown[open] > summary { background: #8A1538; color: #ffffff; }
+.qna-builder-logos-content { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+#infographicBuilderLogoBox > #qnaLogoWidthWarning { margin: 8px 12px 12px !important; }
+/* the extra-logo rows sit inside the dropdown now — no frame / line of their own (was matched as a direct child) */
+.qna-builder-logos-content > #infographicBuilderExtraLogos { margin: 2px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; }

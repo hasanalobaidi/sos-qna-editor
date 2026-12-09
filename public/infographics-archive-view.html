@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="/sos-qna-editor/public/js/thumbs/get-archive-thumbnail-url.js?v=20261103_bw3"></script>
+<script src="/sos-qna-editor/public/js/sign-in-lock/install-sign-in-required-handler.js?v=20261023_v31202c"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ارشيف الانفوجرافيك Desk — QNA Infographics Archive Desk</title>
+  <link rel="icon" href="/sos-qna-editor/public/qna-logo.jpeg?v=20260704_qna_icon_1" type="image/jpeg">
+  <link rel="apple-touch-icon" href="/sos-qna-editor/public/qna-logo.jpeg?v=20260704_qna_icon_1">
+  <link rel="stylesheet" href="/sos-qna-editor/public/css/chat.css?v=20260908_chat_btn_stable">
+  <link rel="stylesheet" href="/sos-qna-editor/public/css/archive-day-separator.css?v=20261114_v31438">
+  <link rel="stylesheet" href="/sos-qna-editor/public/css/archive-day-stats.css?v=20261205_v314110b">
+  <link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/notifications/infographic-notifications.css?v=20260930_info_notify_1">
+  <style>
+    :root {
+      --qna-maroon: #7a1f3d;
+      --qna-maroon-dark: #5a1530;
+      --qna-maroon-light: #a1426a;
+      --bg: #0d0f12;
+      --card-bg: rgba(25, 28, 36, 0.65);
+      --card-border: rgba(122, 31, 61, 0.2);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    html[dir="ltr"] { direction: ltr; }
+    html[dir="rtl"] { direction: rtl; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top right, #240a13 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: 'DINNextArabic-Regular', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 40px 24px;
+      overflow-y: scroll;
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--qna-maroon); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--qna-maroon-light); }
+
+    .container { max-width: 1440px; margin: 0 auto; }
+
+    .header-brand { display: flex; align-items: center; gap: 14px; }
+    .header-logo { height: 34px; width: auto; display: block; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+
+    .refresh-timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #14532d;
+      border: 1px solid #166534;
+      border-radius: 8px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--qna-maroon);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--qna-maroon-light);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .archive-chat-widget-button {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      left: auto !important;
+      bottom: auto !important;
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13.5px;
+      font-weight: bold;
+      border-radius: 8px;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      border-color: rgba(122, 31, 61, 0.4);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #111;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-img-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.2s ease;
+    }
+    .card:hover .card-overlay { opacity: 1; }
+
+    .circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+      background: rgba(255, 255, 255, 0.9);
+      color: #111;
+    }
+    .circle-btn:hover {
+      transform: scale(1.1);
+      background: #ffffff;
+    }
+    .circle-btn-edit:hover { background: #38bdf8; color: white; }
+    .circle-btn-delete:hover { background: #ef4444; color: white; }
+    .circle-btn-restore:hover { background: #10b981; color: white; }
+
+    .card-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 42px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 8px;
+      margin-top: auto;
+    }
+
+    .card-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 8px;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.35;
+      direction: ltr;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .card-editor-name {
+      color: #f9fafb;
+      font-weight: 700;
+      direction: auto;
+      text-align: inherit;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-editor-email {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-fade-out { animation: cardFadeOut 0.35s ease forwards; }
+    @keyframes cardFadeOut { to { opacity: 0; transform: scale(0.9) translateY(20px); } }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(122, 31, 61, 0.95);
+      border: 1px solid var(--qna-maroon-light);
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-weight: bold;
+      z-index: 10000;
+      opacity: 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 80px 24px;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+    .empty-state-icon { font-size: 48px; margin-bottom: 16px; color: var(--qna-maroon); }
+
+    .archive-tabs-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+    }
+    .archive-tabs {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .archive-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .archive-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+    .archive-tab.active {
+      background: var(--qna-maroon);
+      border-color: var(--qna-maroon-light);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(122, 31, 61, 0.4);
+    }
+    .tab-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.35);
+      color: inherit;
+    }
+    .trash-notice-banner {
+      background: rgba(180, 83, 9, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    .trash-notice-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .trash-countdown-pill {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      background: rgba(153, 27, 27, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    .story-size-pill {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      background: rgba(138, 21, 56, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      text-transform: uppercase;
+    }
+    .story-size-tag {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(138, 21, 56, 0.12);
+      color: #8A1538;
+      border: 1px solid rgba(138, 21, 56, 0.28);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-inline-start: 4px;
+    }
+  </style>
+  <link rel="stylesheet" href="/sos-qna-editor/public/css/responsive-archive-pages.css?v=20261002_v31049">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/archive-nav.css?v=20261031_v31286_editor_row">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-brand">
+        <img class="header-logo" src="/sos-qna-editor/public/qna-brand/qna-logo-white.png" alt="QNA">
+        <h1 id="pageTitle">ارشيف الانفوجرافيك Desk</h1>
+      </div>
+      <div class="header-actions">
+        <div id="archiveRefreshTimer" class="refresh-timer-badge" aria-live="polite"></div>
+        <button id="btnRefresh" class="btn btn-secondary">تحديث</button>
+        <a href="/sos-qna-editor/" class="btn btn-primary" id="btnBack">الرجوع لمحرر البوستات</a>
+        <div id="qnaEditorNav" class="qna-archive-nav qna-editor-nav" aria-label="المحررات" hidden></div>
+      </div>
+    </header>
+    <nav id="qnaArchiveNav" class="qna-archive-nav" aria-label="التنقل بين الأرشيفات"></nav>
+
+    <div class="archive-tabs-container">
+      <div class="archive-tabs">
+        <button id="tabActive" class="archive-tab active" type="button">
+          <span id="tabActiveText">الإنفوجرافيك النشط</span>
+          <span id="tabActiveBadge" class="tab-badge">0</span>
+        </button>
+        <button id="tabTrash" class="archive-tab" type="button">
+          <span id="tabTrashText">الإنفوجرافيك المحذوف</span>
+          <span id="tabTrashBadge" class="tab-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="trashNoticeBanner" class="trash-notice-banner" style="display: none;">
+      <span class="trash-notice-icon">⚠️</span>
+      <span id="trashNoticeText">تنبيه: سيتم حذف أي إنفوجرافيك في هذا القسم نهائياً وتلقائياً بعد مرور 6 ساعات من وقت حذفه.</span>
+    </div>
+
+    <div id="archiveGrid" class="grid"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/sos-qna-editor/public/js/infographics/create-infographics-archive.js?v=20261206_v314116"></script>
+  <script src="/sos-qna-editor/public/js/archive-time/resolve-archive-day-period.js?v=20261114_v31439"></script>
+  <script src="/sos-qna-editor/public/js/archive-time/resolve-archive-item-lang.js?v=20261114_v31439"></script>
+  <script src="/sos-qna-editor/public/js/archive-time/format-archive-time-with-period.js?v=20261114_v31439"></script>
+  <script src="/sos-qna-editor/public/js/format-archive-card-time.js?v=20261114_v31439"></script>
+  <script src="/sos-qna-editor/public/js/archive/format-auto-refresh-timer.js?v=20260912_1"></script>
+  <script src="/sos-qna-editor/public/js/archive/install-archive-auto-refresh.js?v=20261103_bw5"></script>
+  <script src="/sos-qna-editor/public/js/infographics/escape-html.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/format-trash-remaining-time.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/fetch-infographics-trash.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/restore-infographic-client.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/permanent-delete-infographic-client.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/is-story-infographic-item.js?v=20260928_story_1"></script>
+  <script src="/sos-qna-editor/public/js/is-english-edition-file.js?v=20260930_en_edition_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/render-infographics-story-badge.js?v=20260930_en_edition_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/render-infographics-story-meta-tag.js?v=20260928_story_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/render-infographics-trash-card.js?v=20261103_bw4"></script>
+  <script src="/sos-qna-editor/public/js/infographics/render-infographic-approval-badge.js?v=20261001_fonts_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-approval/render-infographic-admin-approval-badge.js?v=20261023_v31192"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-approval/decide-infographic-approval-from-panel.js?v=20261023_v31199"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-approval/render-infographic-approval-processing-section.js?v=20261023_v31199"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-approval/refresh-infographic-approval-processing.js?v=20261023_v31199"></script>
+  <script src="/sos-qna-editor/public/js/bandwidth/should-skip-background-check.js?v=20261103_bw2"></script><script src="/sos-qna-editor/public/js/bandwidth/watch-bandwidth-saver-flag.js?v=20261103_bw2"></script><script src="/sos-qna-editor/public/js/infographics/admin-approval/install-infographic-approval-processing-section.js?v=20261103_bw2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/render-infographic-auto-note.js?v=20261027_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/archive-approval/render-infographic-approval-switch.js?v=20261101_v31312"></script>
+  <script src="/sos-qna-editor/public/js/infographics/archive-approval/describe-approval-notify-result.js?v=20261101_v31315"></script>
+  <script src="/sos-qna-editor/public/js/infographics/archive-approval/switch-infographic-archive-approval.js?v=20261101_v31315"></script>
+  <script src="/sos-qna-editor/public/js/infographics/archive-approval/install-infographic-approval-switch.js?v=20261101_v31312"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-separator/resolve-archive-item-day-key.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-separator/format-archive-day-separator-label.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-separator/append-archive-day-separator-if-needed.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-separator/prune-empty-archive-day-separators.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-stats/load-archive-user-lifetime-totals.js?v=20261205_v314112"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-stats/count-archive-day-stats.js?v=20261206_v314116"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-stats/format-archive-grand-total-line.js?v=20261205_v314110"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-stats/create-archive-day-stats-row.js?v=20261205_v314110b"></script>
+  <script src="/sos-qna-editor/public/js/archive-day-stats/add-archive-day-stats-to-grid.js?v=20261206_v314116"></script>
+  <script src="/sos-qna-editor/public/js/infographics/render-infographics-active-grid.js?v=20261205_v314110b"></script>
+  <script src="/sos-qna-editor/public/js/infographics/render-infographics-trash-grid.js?v=20261114_v31438"></script>
+  <script src="/sos-qna-editor/public/js/infographics/handle-infographic-restore.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/handle-infographic-permanent-delete.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/handle-infographic-delete.js?v=20260926_trash_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/infographics-archive-text.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/hide-infographics-archive-toast.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/show-infographics-archive-toast.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/infographics-archive-editor-meta-html.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/get-infographics-archive-language.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/refresh-infographics-archive-manually.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/infographics-archive-mutation-success.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/infographics-archive-mutation-error.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/close-infographics-archive-image-modal.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/show-infographics-archive-image-modal.js?v=20260926_archive_87"></script>
+  <!-- v3.11.16: infographics archive actions → @QNAeGRAPHICSbot -->
+  <script src="/sos-qna-editor/public/js/infographics/activity/get-infographic-control-label.js?v=20261017_info_log_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/get-infographic-control-kind.js?v=20261017_info_log_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/get-infographic-control-value.js?v=20261017_info_log_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/should-log-infographic-control.js?v=20261017_info_log_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/send-infographic-activity.js?v=20261017_info_log_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/activity/install-infographics-archive-activity-logger.js?v=20261017_info_log_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/view-infographics-archive-image.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/edit-infographics-archive-item.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/on-infographics-archive-grid-click.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/on-infographics-archive-tab-click.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/load-infographics-archive-view.js?v=20260926_archive_87"></script>
+  <script src="/sos-qna-editor/public/js/infographics/init-infographics-archive-view.js?v=20260926_archive_87"></script>
+  <script>
+    const strings = {
+      en: {
+        title: 'Infographics Archive Desk',
+        back: 'Back to Post Editor',
+        refresh: 'Refresh',
+        edit: 'Edit infographic',
+        view: 'View Image',
+        delete: 'Delete infographic',
+        confirmDelete: 'Are you sure you want to move this infographic to Deleted InfoGraphics? It will be kept for 6 hours before permanent deletion.',
+        deleting: 'Deleting...',
+        deleteSuccess: '✓ Moved to Deleted InfoGraphics (can be restored within 6 hours)',
+        deleteFailed: 'Failed: ',
+        noExports: 'No exported infographics found in the archive.',
+        emptyText: '(Untitled Infographic)',
+        imageUnavailable: 'Image not available',
+        tabActive: 'Active InfoGraphics',
+        tabTrash: 'Deleted InfoGraphics',
+        trashNotice: '⚠️ Note: Any infographic in this section will be permanently and automatically deleted 6 hours after deletion.',
+        restore: 'Restore infographic',
+        restoreSuccess: '✓ Infographic restored successfully to active archive',
+        restoreFailed: 'Failed to restore: ',
+        confirmPermanentDelete: 'Are you sure you want to permanently delete this infographic from the server? This cannot be undone.',
+        permanentDelete: 'Delete permanently',
+        permanentDeleteSuccess: '✓ Infographic deleted permanently',
+        noTrash: 'No deleted infographics. Items deleted by users will appear here for 6 hours.',
+        deletedByLabel: 'Deleted by:'
+      },
+      ar: {
+        title: 'ارشيف الانفوجرافيك Desk',
+        back: 'الرجوع لمحرر البوستات',
+        refresh: 'تحديث',
+        edit: 'تعديل هذا الإنفوجرافيك',
+        view: 'عرض الصورة الكاملة',
+        delete: 'حذف الإنفوجرافيك',
+        confirmDelete: 'هل أنت متأكد من نقل هذا الإنفوجرافيك إلى سلة المحذوفات؟ سيُحفظ لمدة 6 ساعات قبل الحذف النهائي.',
+        deleting: 'جاري الحذف...',
+        deleteSuccess: '✓ تم نقل الإنفوجرافيك إلى سلة المحذوفات (يمكنك استعادته خلال 6 ساعات)',
+        deleteFailed: 'فشل الإجراء: ',
+        noExports: 'لا توجد تصميمات إنفوجرافيك مؤرشفة حالياً.',
+        emptyText: '(إنفوجرافيك بدون عنوان)',
+        imageUnavailable: 'الصورة غير متوفرة',
+        tabActive: 'الإنفوجرافيك النشط',
+        tabTrash: 'الإنفوجرافيك المحذوف',
+        trashNotice: '⚠️ تنبيه: سيتم حذف أي إنفوجرافيك في هذا القسم نهائياً وتلقائياً بعد مرور 6 ساعات من وقت حذفه.',
+        restore: 'استعادة الإنفوجرافيك',
+        restoreSuccess: '✓ تم استعادة الإنفوجرافيك إلى الأرشيف بنجاح',
+        restoreFailed: 'فشل استعادة الإنفوجرافيك: ',
+        confirmPermanentDelete: 'هل أنت متأكد من حذف هذا الإنفوجرافيك نهائياً من الخادم؟ لا يمكن التراجع عن هذا الإجراء.',
+        permanentDelete: 'حذف نهائي',
+        permanentDeleteSuccess: '✓ تم حذف الإنفوجرافيك نهائياً',
+        noTrash: 'لا يوجد إنفوجرافيك محذوف. التصميمات المحذوفة ستبقى هنا لمدة 6 ساعات قبل حذفها نهائياً.',
+        deletedByLabel: 'حذفه:'
+      }
+    };
+    window.QNA.initInfographicsArchiveView(strings);
+  </script>
+
+  <!-- Support / Chat widget in archive view -->
+  <script src="/sos-qna-editor/socket.io/socket.io.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/create-chat-socket-connection.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/is-chat-admin-viewer.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/position-chat-window-to-button.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/render-chat-window.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/toggle-chat-window.js?v=20260927_v3_09_90"></script>
+  <script src="/sos-qna-editor/public/js/chat/fetch-chat-history.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/scroll-chat-to-bottom.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/render-voice-message-player.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/toggle-emoji-picker.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/is-safe-chat-url.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/resolve-chat-sender-label.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/get-chat-ui-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/get-chat-text.js?v=20260908_chat_btn_stable"></script>
+  <script src="/sos-qna-editor/public/js/chat/apply-chat-language.js?v=20260908_chat_btn_stable"></script>
+  <script src="/sos-qna-editor/public/js/chat/is-emoji-only-text.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/delete-chat-message.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/handle-chat-deleted-event.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/render-message-delete-button.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/render-image-download-button.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/open-chat-image-lightbox.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/append-chat-message-to-dom.js?v=20260908_chat_btn_stable"></script>
+  <script src="/sos-qna-editor/public/js/chat/send-chat-text-message.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/upload-chat-attachment.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/handle-chat-image-input-change.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/start-voice-recording.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/stop-voice-recording.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/show-voice-recording-indicator.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/hide-voice-recording-indicator.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/update-browser-tab-unread.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/toggle-chat-button-alert.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/update-chat-unread-badge.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/init-chat-unread-badge.js?v=20260927_v3_09_90"></script>
+  <script src="/sos-qna-editor/public/js/chat/play-chat-notification-sound.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/request-notification-permission.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/show-desktop-notification.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/show-chat-message-preview.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/auto-open-chat-on-incoming-message.js?v=20260913_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/handle-incoming-chat-message-event.js?v=20260927_v3_09_90"></script>
+  <script src="/sos-qna-editor/public/js/chat/handle-chat-reconnect.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/mark-chat-thread-read.js?v=20260927_v3_09_90"></script>
+  <script src="/sos-qna-editor/public/js/chat/apply-seen-receipts.js?v=20260717_stable_chat_2"></script>
+  <script src="/sos-qna-editor/public/js/chat/resync-chat.js?v=20260717_stable_chat_2"></script>
+  <script src="/sos-qna-editor/public/js/chat/admin/fetch-chat-threads.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/admin/fetch-chat-recipients.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/admin/build-chat-sidebar-entries.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/admin/filter-chat-sidebar-entries.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/admin/select-chat-thread.js?v=20260927_v3_09_90"></script>
+  <script src="/sos-qna-editor/public/js/chat/admin/render-chat-thread-sidebar.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/admin/update-thread-sidebar-unread-badges.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/emit-chat-typing.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/handle-chat-typing-event.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/chat/handle-chat-seen-event.js?v=20260717_stable_chat_1"></script>
+  <script src="/sos-qna-editor/public/js/archive/render-archive-chat-button.js?v=20260913_1"></script>
+  <script src="/sos-qna-editor/public/js/archive/install-archive-chat-widget.js?v=20260927_v3_09_90"></script>
+  <!-- Infographics Archive Real-Time Notifications -->
+  <script src="/sos-qna-editor/public/js/infographics/notifications/play-infographic-notification-sound.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/get-infographic-toast-lifetime-ms.js?v=20261017_toast_30min"></script>
+  <script src="/sos-qna-editor/public/js/notifications/to-arabic-indic-digits.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/format-arabic-elapsed-time.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/paint-notification-age.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/start-notification-age-timer.js?v=20261017_notify_age_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/escape-notification-html.js?v=20261101_1"></script>
+  <script src="/sos-qna-editor/public/js/notifications/claim-notification-once.js?v=20261101_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/show-infographic-toast-banner.js?v=20261101_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/show-infographic-desktop-notification.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/request-infographic-notification-permission.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/update-infographic-tab-badge.js?v=20260930_info_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/notifications/install-infographic-notification-listener.js?v=20261101_2"></script>
+  <!-- v3.11.38 — admin «📣» notification for any archived infographic, with a custom message -->
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/add-custom-message-to-infographic-toast.js?v=20261019_admin_notify_2"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/install-infographic-toast-custom-message.js?v=20261019_admin_notify_1"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/can-send-admin-infographic-notification.js?v=20261019_admin_notify_3"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/send-admin-infographic-notification.js?v=20261019_admin_notify_3"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/fetch-notify-recipients.js?v=20261019_admin_notify_3"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/render-notify-user-picker.js?v=20261019_admin_notify_3"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/open-admin-infographic-notification-dialog.js?v=20261019_admin_notify_4"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/add-admin-notify-button-to-card.js?v=20261126_v31475"></script>
+  <script src="/sos-qna-editor/public/js/infographics/admin-notify/install-admin-infographic-notify-buttons.js?v=20261019_admin_notify_1"></script>
+  <script>
+    if (window.QNA && typeof window.QNA.installArchiveChatWidget === 'function') {
+      window.QNA.installArchiveChatWidget();
+    }
+    if (window.QNA && typeof window.QNA.installInfographicNotificationListener === 'function') {
+      window.QNA.installInfographicNotificationListener();
+    }
+  </script>
+  <!-- v3.11.14 — Amir X alarms on the archive pages too (a user working here was missing them). -->
+  <script src="/sos-qna-editor/public/js/amir-x/create-amir-auto-post-pending-note.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/mark-amir-auto-post-ready-on-banner.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/mark-amir-auto-post-failed-on-banner.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/start-amir-auto-post-pending-timeout.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/show-amir-alert-banner.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/play-amir-alert-sound.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/is-amir-health-notice.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/show-amir-health-notice.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/should-auto-open-amir-x-alert.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/install-amir-alert-listener.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/is-amir-watch-health-viewer.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/get-amir-chat-socket.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/install-amir-watch-health-listener.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/show-amir-x-archive-toast.js?v=20261017_amir_recent_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/install-amir-x-archive-listener.js?v=20261017_amir_workflow_1"></script>
+  <script src="/sos-qna-editor/public/js/amir-x/show-recent-amir-x-auto-post.js?v=20261017_amir_recent_1"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.QNA && typeof window.QNA.installAmirAlertListener === 'function') window.QNA.installAmirAlertListener();
+      if (window.QNA && typeof window.QNA.installAmirWatchHealthListener === 'function') window.QNA.installAmirWatchHealthListener();
+      if (window.QNA && typeof window.QNA.installAmirXArchiveListener === 'function') window.QNA.installAmirXArchiveListener();
+      if (window.QNA && typeof window.QNA.showRecentAmirXAutoPost === 'function') window.QNA.showRecentAmirXAutoPost();
+    });
+  </script>
+  <!-- v3.11.37 — who opened the archive / viewed / downloaded what → activity log + bots -->
+  <script src="/sos-qna-editor/public/js/get-activity-identity.js?v=20261005_identity_1"></script>
+  <script src="/sos-qna-editor/public/js/archive-activity/get-archive-card-details.js?v=20261019_archive_activity_1"></script>
+  <script src="/sos-qna-editor/public/js/archive-activity/get-archive-section-for-url.js?v=20261019_archive_activity_1"></script>
+  <script src="/sos-qna-editor/public/js/archive-activity/send-archive-activity.js?v=20261114_v31436"></script>
+  <script src="/sos-qna-editor/public/js/archive-activity/install-archive-activity-tracker.js?v=20261114_v31436"></script>
+<script src="/sos-qna-editor/public/js/archive-nav/get-archive-nav-links.js?v=20261031_v31286_editor_row"></script><script src="/sos-qna-editor/public/js/archive-nav/get-current-archive-nav-id.js?v=20261030_v31284_archive_nav"></script><script src="/sos-qna-editor/public/js/archive-nav/is-archive-nav-admin-viewer.js?v=20261030_v31284_archive_nav"></script><script src="/sos-qna-editor/public/js/archive-nav/render-archive-nav.js?v=20261030_v31284_archive_nav"></script><script src="/sos-qna-editor/public/js/archive-nav/install-archive-nav.js?v=20261031_v31286_editor_row"></script>
+<script src="/sos-qna-editor/public/js/infographics/weather-daily/array-buffer-to-base64.js?v=20261028_1"></script>
+<script src="/sos-qna-editor/public/js/infographics/weather-daily/relay-met-forecast-once.js?v=20261028_1"></script>
+<script src="/sos-qna-editor/public/js/infographics/weather-daily/run-met-relay-check.js?v=20261028_1"></script>
+<script src="/sos-qna-editor/public/js/infographics/weather-daily/install-met-relay-watch.js?v=20261114_v31436b"></script>
+</body>
+</html>

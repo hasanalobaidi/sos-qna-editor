@@ -1,0 +1,36 @@
+/* «✂️ إزالة الخلفية» — infographic image slots (QNA anabi / grey theme). */
+.pc-open-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 38px; margin-top: 8px; padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px;
+  background: linear-gradient(135deg, #8A1538 0%, #670D28 100%); color: #fff;
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(138, 21, 56, 0.28); transition: transform .2s ease, box-shadow .2s ease;
+}
+.pc-open-btn:hover { transform: translateY(-1.5px); box-shadow: 0 6px 18px rgba(138, 21, 56, 0.4); }
+.pc-overlay { position: fixed; inset: 0; z-index: 10050; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 20, 26, 0.6); }
+.pc-dialog { position: relative; width: min(980px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 18px 18px 14px; background: #fff; border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+.pc-dialog::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; border-radius: 16px 16px 0 0; background: linear-gradient(90deg, #8A1538, #670D28); }
+.pc-head { display: flex; align-items: center; justify-content: space-between; }
+.pc-head h3 { margin: 0; color: var(--qna-maroon, #7a1f3d); font-size: 17px; }
+.pc-close { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f1f1f4; font-size: 22px; cursor: pointer; }
+.pc-status { margin: 8px 0 12px; padding: 8px 10px; border-radius: 8px; background: #f4f4f6; border-inline-start: 3px solid #4e525a; color: #555; font-size: 13px; }
+.pc-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pc-stage figure { margin: 0; }
+.pc-stage figcaption { margin-bottom: 6px; font-weight: 700; font-size: 13px; color: #4e525a; }
+.pc-frame { height: min(52vh, 460px); display: flex; align-items: center; justify-content: center; border: 1px solid #e3e3e8; border-radius: 12px; overflow: hidden; background: #fafafa; }
+.pc-frame img, .pc-frame canvas { max-width: 100%; max-height: 100%; display: block; touch-action: none; }
+.pc-checker { background-color: #fff; background-image: linear-gradient(45deg, #d9d9de 25%, transparent 25%), linear-gradient(-45deg, #d9d9de 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #d9d9de 75%), linear-gradient(-45deg, transparent 75%, #d9d9de 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; }
+.pc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 12px 0; font-size: 13px; }
+.pc-field { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.pc-check { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.pc-brush { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pc-brush button { padding: 6px 10px; border: 1px solid #cfcfd6; border-radius: 8px; background: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+.pc-brush button.is-active { background: #4e525a; border-color: #4e525a; color: #fff; }
+.pc-foot { display: flex; gap: 8px; justify-content: flex-start; }
+.pc-foot button { min-height: 40px; padding: 8px 18px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; color: #fff; cursor: pointer; }
+.pc-apply { background: linear-gradient(135deg, #22a45d, #15803d); }
+.pc-restore { background: linear-gradient(135deg, #4e525a, #3f4249); }
+.pc-cancel { background: #e9e9ee; color: #333 !important; }
+.pc-foot button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 700px) { .pc-stage { grid-template-columns: 1fr; } .pc-frame { height: 38vh; } }

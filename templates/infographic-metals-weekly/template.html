@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-metals-weekly"><head><meta charset="utf-8"><title>infographic-metals-weekly</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار المعادن في الأسبوع» — الثوابت / Nov 2026 / اسبوعي, Arabic Instagram + X 1080x1350 — v3.13.62 REDESIGN
+   (Hasan, 5 Nov 2026: the week, not the Thursday — «بداية الأسبوع / نهاية الأسبوع / نسبة التغير», QNA's own weekly style).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/اسبوعي/أسعــار المعــــادن في الأسبوع/المعادن اسبوعي.idml,
+   exported 5 Nov 10:43). plate.png = its data-off export (المعادن اسبوعي2.png): title, the three metal bars and tiles,
+   «نسبة التغير», the «%» inside each maroon box, «بداية / نهاية الأسبوع», «دولار للأوقية», the approved November 2026 footer.
+   The page draws 11 values: the headline (follows gold), the date line «الأحد … - الخميس …» and per metal the change %,
+   the Sunday price and the Thursday price (QNB SELL prices from نشرة قنا — server/infographics/metals-weekly-range/).
+   Type and inks from the IDML: headline DIN Medium 29.34 px black; date DIN Medium 24.95 px QNA Gray #595959; prices
+   DIN Bold 48.49 px PANTONE 1955 C #88123D (one common size, the daily rule); change % DIN Bold 40.94 px white (one
+   common size). Every box is centred on the ink of Hasan's data-on export (المعادن اسبوعي.png, measured 5 Nov) and every
+   text sits on the baseline measured there (data-baseline + baseline/install-baseline-watch.js). */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-metals-weekly/assets/plate.png?v=20261105_range_1') center/100% 100% no-repeat}
+.mw-bold{font-family:din;font-weight:700;line-height:1}
+.mw-price{width:205px;height:110px;color:#88123D}
+.mw-start{left:657.0px}
+.mw-end{left:660.0px}
+.mw-pct{left:579.0px;width:112px;height:92px;color:#ffffff;direction:ltr;unicode-bidi:isolate}
+.layer[data-field=week_date],.layer[data-field=week_date] .qna-baseline-run,.layer[data-field=headline],.layer[data-field=headline] .qna-baseline-run{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+<div class="layer label" data-field="headline" data-baseline="271.0" data-size="29.34" style="font-family:dinmd;line-height:1;left:100px;top:226px;width:880px;height:66px;color:#000000"></div>
+<div class="layer label" data-field="week_date" data-baseline="350.0" data-size="24.95" style="font-family:dinmd;line-height:1;left:323.5px;top:310px;width:432.9px;height:62px;color:#595959"></div>
+<!-- الذهب -->
+<div class="layer label mw-bold mw-pct" data-field="pct1" data-baseline="468.0" data-field-managed="1" data-size="40.94" style="top:416px"></div>
+<div class="layer label mw-bold mw-price mw-start" data-field="start1" data-baseline="555.0" data-field-managed="1" data-size="48.49" style="top:494px"></div>
+<div class="layer label mw-bold mw-price mw-end" data-field="end1" data-baseline="638.0" data-field-managed="1" data-size="48.49" style="top:577px"></div>
+<!-- الفضة -->
+<div class="layer label mw-bold mw-pct" data-field="pct2" data-baseline="776.0" data-field-managed="1" data-size="40.94" style="top:724px;left:581.0px"></div>
+<div class="layer label mw-bold mw-price mw-start" data-field="start2" data-baseline="863.0" data-field-managed="1" data-size="48.49" style="top:802px"></div>
+<div class="layer label mw-bold mw-price mw-end" data-field="end2" data-baseline="946.0" data-field-managed="1" data-size="48.49" style="top:885px"></div>
+<!-- البلاتين -->
+<div class="layer label mw-bold mw-pct" data-field="pct0" data-baseline="1083.0" data-field-managed="1" data-size="40.94" style="top:1031px;left:581.0px"></div>
+<div class="layer label mw-bold mw-price mw-start" data-field="start0" data-baseline="1170.0" data-field-managed="1" data-size="48.49" style="top:1109px"></div>
+<div class="layer label mw-bold mw-price mw-end" data-field="end0" data-baseline="1253.0" data-field-managed="1" data-size="48.49" style="top:1192px"></div>
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/metals-weekly-range/init-metals-weekly-range.js?v=20261126_pct_2"></script>
+</body></html>

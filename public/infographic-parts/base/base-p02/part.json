@@ -1,0 +1,112 @@
+{
+ "id": "base-p02",
+ "area": "base",
+ "nameAr": "شريط عنابي وعنوانان",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  897,
+  1350
+ ],
+ "sourcePage": 7,
+ "decor": "/sos-qna-editor/public/infographic-parts/base/base-p02/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "base_sub",
+   "label": "العنوان الفرعي",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    621.97,
+    934.42,
+    364.53,
+    67.33
+   ],
+   "font": "medium",
+   "size": 24.0,
+   "lead": 34.4,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 17.98,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      586.0,
+      923.5,
+      436.5,
+      88.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p02/shape-base_sub-1.png?v=89e99695",
+     "z": 3,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text1",
+   "label": "النص 1",
+   "default": "العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 \nالعنوان 6 العنوان 6 العنوان 6",
+   "box": [
+    540.76,
+    1053.0,
+    433.67,
+    63.47
+   ],
+   "font": "regular",
+   "size": 24.0,
+   "lead": 28.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 24.4,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      994.0,
+      1060.0,
+      27.5,
+      17.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p02/shape-base_text1-1.png?v=c2b4320c",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text2",
+   "label": "النص 2",
+   "default": "العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 \nالعنوان 7 العنوان 7 العنوان 7",
+   "box": [
+    540.76,
+    1136.0,
+    433.67,
+    63.47
+   ],
+   "font": "regular",
+   "size": 24.0,
+   "lead": 28.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 24.4,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      994.0,
+      1136.0,
+      27.5,
+      17.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p02/shape-base_text2-1.png?v=31a8fcff",
+     "z": 2,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

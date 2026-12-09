@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-realestate-weekly"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-09T11:20:26+03:00","version":"3.14.136"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.136"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.136"></script><meta charset="utf-8"><title>infographic-realestate-weekly</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «التداولات العقارية الأسبوعية» — الثوابت / Nov 2026 / اسبوعي (Arabic Instagram + X 1080×1350).
+   v3.14.16 (Hasan, 11 Nov 2026): the designer's new version of «التداولات العقارية اسبوعي.idml».
+   plate.png = its data-off export (التداولات العقارية اسبوعي2.png) with the designer's 4 property-row images
+   (أرض / مسكن / عمارة / وحدة سكنية, 346×68 each) drawn in at x 670, y 836 / 915 / 993 / 1073 — measured on the
+   data-on export (التداولات العقارية اسبوعي.png). «عمارات سكنية» is gone; «عمارات متنوعة» counts every «عمارة…» type.
+   Every count word («صفقة عقارية», «صفقة», the 4 row words) follows Arabic number agreement
+   (pick-realestate-weekly-count-label.js). The approved Anabi November 2026 footer is part of the plate. */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-realestate-weekly/assets/plate.png?v=20261111') center/100% 100% no-repeat}
+.rw-bold{font-family:din;font-weight:700;line-height:1}
+.rw-reg{font-family:din;font-weight:400;line-height:1}
+.rw-md{font-family:dinmd;font-weight:400;line-height:1}
+.rw-white{color:#ffffff;width:170px;height:80px}
+.rw-muni{color:#871636;top:525px;width:360px;height:55px}
+.rw-prop{color:#8A1538;left:791.5px;width:100px;height:55px;justify-content:flex-start}
+.rw-row-word{color:#000000;width:160px;height:45px;justify-content:flex-start}
+.layer[data-field],.layer[data-field] .qna-baseline-run,.layer[data-count-label],.layer[data-count-label] .qna-baseline-run,.rw-static,.rw-static .qna-baseline-run{white-space:nowrap}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/realestate-weekly/init-realestate-weekly.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/realestate-weekly/render-realestate-weekly-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/realestate-weekly/render-realestate-weekly-count-labels.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/realestate-weekly/read-realestate-weekly-url-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/realestate-weekly/make-realestate-weekly-set-all.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/install-baseline-watch.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/realestate-weekly/format-realestate-weekly-municipality-line.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/align-text-to-baseline.js">
+</head><body><main id="infographicCanvas">
+<div class="layer label rw-md" data-count-label="total_deals" data-baseline="434.0" data-size="24" style="left:159px;top:405px;width:200px;height:40px;color:#C79C69;font-size:24px">صفقة عقارية</div>
+<div class="layer label rw-reg rw-static" data-baseline="463.0" data-size="24" style="left:156.5px;top:435px;width:200px;height:40px;color:#000000;font-size:24px">خلال الأسبوع</div>
+<div class="layer label rw-md" data-count-label="top_deals_count" data-baseline="615.0" data-size="31.38" style="left:192px;top:572px;width:135px;height:60px;color:#000000;font-size:31.38px">صفقة</div>
+<div class="layer label rw-reg" data-field="week_range" data-baseline="301.0" data-field-managed="1" data-size="36.21" style="left:189px;top:255px;width:700px;height:70px;color:#5f6062"></div>
+<div class="layer label rw-bold rw-white" data-field="total_value" data-baseline="467.0" data-field-managed="1" data-size="58" style="left:856.5px;top:405px"></div>
+<div class="layer label rw-bold rw-white" data-field="total_deals" data-baseline="467.0" data-field-managed="1" data-size="58" style="left:352.5px;top:405px"></div>
+<div class="layer label rw-bold rw-muni" data-field="top_value_municipality" data-baseline="560.0" data-field-managed="1" data-size="24.03" data-suffix="أعلى البلديات تداولا" style="left:654.5px"></div>
+<div class="layer label rw-bold rw-white" data-field="top_value_amount" data-baseline="627.0" data-field-managed="1" data-size="58" style="left:853px;top:565px"></div>
+<div class="layer label rw-bold rw-muni" data-field="top_deals_municipality" data-baseline="559.0" data-field-managed="1" data-size="24.03" data-suffix="أعلى بلدية في الصفقات" style="left:153.5px"></div>
+<div class="layer label rw-bold rw-white" data-field="top_deals_count" data-baseline="627.0" data-field-managed="1" data-size="58" style="left:351.5px;top:565px"></div>
+<div class="layer label rw-bold rw-prop" data-field="vacant_land" data-baseline="880.0" data-field-managed="1" data-size="33.79" style="top:840px"></div>
+<div class="layer label rw-reg rw-row-word" data-count-label="vacant_land" data-count-gap="17" data-count-right="837" data-count-width="160" data-baseline="876.0" data-size="22" style="left:677px;top:845px;font-size:22px">أرضًا فضاء</div>
+<div class="layer label rw-bold rw-prop" data-field="residence" data-baseline="959.0" data-field-managed="1" data-size="33.79" style="top:919px"></div>
+<div class="layer label rw-reg rw-row-word" data-count-label="residence" data-count-gap="17" data-count-right="837" data-count-width="160" data-baseline="955.0" data-size="22" style="left:677px;top:924px;font-size:22px">مسكنًا</div>
+<div class="layer label rw-bold rw-prop" data-field="mixed_building" data-baseline="1037.0" data-field-managed="1" data-size="33.79" style="top:997px"></div>
+<div class="layer label rw-reg rw-row-word" data-count-label="mixed_building" data-count-gap="17" data-count-right="837" data-count-width="160" data-baseline="1033.0" data-size="22" style="left:677px;top:1002px;font-size:22px">عمارات متنوعة</div>
+<div class="layer label rw-bold rw-prop" data-field="residential_units" data-baseline="1117.0" data-field-managed="1" data-size="33.79" style="top:1077px"></div>
+<div class="layer label rw-reg rw-row-word" data-count-label="residential_units" data-count-gap="17" data-count-right="837" data-count-width="160" data-baseline="1113.0" data-size="22" style="left:677px;top:1082px;font-size:22px">وحدة سكنية</div>
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<!-- deferred so it runs after init-fixed-infographic.js has created window.QNA (deferred + module scripts run in order) -->
+<script defer src="/sos-qna-editor/public/js/infographics/realestate-weekly/pick-realestate-weekly-count-label.js?v=20261111_1"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/realestate-weekly/init-realestate-weekly.js?v=20261111_1"></script>
+</body></html>
