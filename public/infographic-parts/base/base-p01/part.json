@@ -1,0 +1,112 @@
+{
+ "id": "base-p01",
+ "area": "base",
+ "nameAr": "3 عناوين بأسهم",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  897,
+  1350
+ ],
+ "sourcePage": 4,
+ "decor": "/sos-qna-editor/public/infographic-parts/base/base-p01/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "base_text1",
+   "label": "النص 1",
+   "default": "العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 \nالعنوان 6 العنوان 6 العنوان 6",
+   "box": [
+    306.35,
+    944.95,
+    433.68,
+    63.47
+   ],
+   "font": "regular",
+   "size": 24.0,
+   "lead": 28.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 24.35,
+   "lines": 2,
+   "shapes": [
+    {
+     "box": [
+      766.5,
+      944.5,
+      41.0,
+      39.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p01/shape-base_text1-1.png?v=4981056a",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text2",
+   "label": "النص 2",
+   "default": "العنوان 7 العنوان 7 العنوان 7 العنوان 7 \nالعنوان 7 العنوان 7 العنوان 7 العنوان 7\nالعنوان 7 العنوان 7",
+   "box": [
+    599.83,
+    1081.87,
+    345.79,
+    107.1
+   ],
+   "font": "regular",
+   "size": 24.0,
+   "lead": 28.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 24.43,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      962.5,
+      1094.0,
+      41.0,
+      39.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p01/shape-base_text2-1.png?v=9fe47baa",
+     "z": 2,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "base_text3",
+   "label": "النص 3",
+   "default": "العنوان 8 العنوان 8 العنوان 8 العنوان 8 \nالعنوان 8 العنوان 8 العنوان 8 العنوان 8\nالعنوان 8 العنوان 8",
+   "box": [
+    97.61,
+    1081.87,
+    345.79,
+    107.1
+   ],
+   "font": "regular",
+   "size": 24.0,
+   "lead": 28.8,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 24.43,
+   "lines": 3,
+   "shapes": [
+    {
+     "box": [
+      463.5,
+      1094.0,
+      41.0,
+      39.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/base/base-p01/shape-base_text3-1.png?v=0671a3a7",
+     "z": 3,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

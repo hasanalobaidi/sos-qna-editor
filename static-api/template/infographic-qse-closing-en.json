@@ -1,0 +1,195 @@
+{
+  "name": "infographic-qse-closing-en",
+  "displayNameAr": "اغلاق البورصة (إنجليزي)",
+  "displayName": "Qatar Stock Exchange — Closing (EN)",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/البورصة/اغلاق البورصة/البورصة اليومية - انجليزي Folder/البورصة اليومية - انجليزي.idml",
+  "fields": {
+    "date": {
+      "type": "auto-date",
+      "label": "Date",
+      "default": "",
+      "multiline": false
+    },
+    "index": {
+      "type": "text",
+      "label": "General Index",
+      "default": "00,000.00",
+      "multiline": false
+    },
+    "change_points": {
+      "type": "text",
+      "label": "Change (points)",
+      "default": "00.000-",
+      "multiline": false
+    },
+    "change_percent": {
+      "type": "text",
+      "label": "Change %",
+      "default": "%0.000-",
+      "multiline": false
+    },
+    "volume": {
+      "type": "text",
+      "label": "Volume",
+      "default": "000,000,000",
+      "multiline": false
+    },
+    "value": {
+      "type": "text",
+      "label": "Traded Value (QR)",
+      "default": "000,000,000.000",
+      "multiline": false
+    },
+    "trades": {
+      "type": "text",
+      "label": "Trades",
+      "default": "00,000",
+      "multiline": false
+    },
+    "gainer_name_0": {
+      "type": "text",
+      "label": "Top gainer 1 — company",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_0": {
+      "type": "text",
+      "label": "Top gainer 1 — change %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_1": {
+      "type": "text",
+      "label": "Top gainer 2 — company",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_1": {
+      "type": "text",
+      "label": "Top gainer 2 — change %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_2": {
+      "type": "text",
+      "label": "Top gainer 3 — company",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_2": {
+      "type": "text",
+      "label": "Top gainer 3 — change %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_3": {
+      "type": "text",
+      "label": "Top gainer 4 — company",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_3": {
+      "type": "text",
+      "label": "Top gainer 4 — change %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "gainer_name_4": {
+      "type": "text",
+      "label": "Top gainer 5 — company",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_4": {
+      "type": "text",
+      "label": "Top gainer 5 — change %",
+      "default": "+0.000",
+      "multiline": false
+    },
+    "loser_name_0": {
+      "type": "text",
+      "label": "Top loser 1 — company",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_0": {
+      "type": "text",
+      "label": "Top loser 1 — change %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_1": {
+      "type": "text",
+      "label": "Top loser 2 — company",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_1": {
+      "type": "text",
+      "label": "Top loser 2 — change %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_2": {
+      "type": "text",
+      "label": "Top loser 3 — company",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_2": {
+      "type": "text",
+      "label": "Top loser 3 — change %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_3": {
+      "type": "text",
+      "label": "Top loser 4 — company",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_3": {
+      "type": "text",
+      "label": "Top loser 4 — change %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "loser_name_4": {
+      "type": "text",
+      "label": "Top loser 5 — company",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_4": {
+      "type": "text",
+      "label": "Top loser 5 — change %",
+      "default": "-0.000",
+      "multiline": false
+    },
+    "gainers_count": {
+      "type": "text",
+      "label": "Companies up",
+      "default": "00",
+      "multiline": false
+    },
+    "losers_count": {
+      "type": "text",
+      "label": "Companies down",
+      "default": "00",
+      "multiline": false
+    },
+    "unchanged_count": {
+      "type": "text",
+      "label": "Companies unchanged",
+      "default": "00",
+      "multiline": false
+    }
+  }
+}

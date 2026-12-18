@@ -1,0 +1,118 @@
+{
+  "name": "new-templates-51",
+  "displayName": "New Templates 51",
+  "displayNameAr": "القوالب الجديدة 51",
+  "canvas": { "width": 1080, "height": 1350 },
+  "background": "background.jpg",
+  "variant": "newTemplates51",
+  "fields": {
+    "image": {
+      "type": "image",
+      "left": 0,
+      "top": 0,
+      "width": 1080,
+      "height": 1005.257,
+      "heightAdjustable": true,
+      "heightMin": 300,
+      "heightMax": 1100,
+      "autoHeightFromImage": true,
+      "fullWidth": true,
+      "scaleAdjustable": true,
+      "scaleMin": 100,
+      "scaleMax": 200,
+      "borderRadius": "0px",
+      "stroke": { "width": 0, "color": "#ffffff", "inset": true },
+      "fit": "cover",
+      "feather": {
+        "top": 0,
+        "right": 0,
+        "bottom": 70,
+        "left": 0,
+        "type": "directional-opacity"
+      },
+      "note": "All 51 image frames fill the complete post width and are locked to the upper page edge. The lower edge uses the 70px directional feather."
+    },
+    "headline": {
+      "type": "text",
+      "label": "Headline (نص العنوان)",
+      "left": 72.944,
+      "top": 815.257,
+      "width": 935.501,
+      "height": 370,
+      "font": "DINNextArabic-Regular",
+      "fontWeight": "light-visual",
+      "fontSize": 52,
+      "lineHeightFactor": 1.6,
+      "color": "#ffffff",
+      "align": "justify",
+      "direction": "rtl",
+      "verticalAlign": "top",
+      "gapFromImage": 0,
+      "gapMin": 0,
+      "gapMax": 250,
+      "default": ""
+    },
+    "date": {
+      "type": "text",
+      "enabled": true,
+      "left": 111,
+      "top": 1185.257,
+      "width": 186,
+      "height": 31.668,
+      "font": "DINNextArabic-Bold",
+      "fontSize": 16,
+      "color": "#ffffff",
+      "align": "center",
+      "direction": "rtl",
+      "backgroundColor": "#621527",
+      "cornerRadius": "0 0 29px 29px"
+    },
+    "mainboxPosition": {
+      "type": "vertical-group-position",
+      "enabled": true,
+      "default": 0,
+      "min": -200,
+      "max": 100,
+      "step": 1,
+      "members": ["t2Background", "headline", "date"]
+    },
+    "fixedElements": {
+      "logo": {
+        "default": "anabi",
+        "anabiAsset": "assets/qna-logo-anabi.png",
+        "whiteAsset": "assets/qna-logo-white.png",
+        "grayAsset": "assets/qna-logo-gray.png",
+        "left": 890.101,
+        "top": 55.822,
+        "width": 107.4,
+        "height": 96.214
+      },
+      "t2Background": {
+        "enabled": true,
+        "defaultText": "التمهيدي",
+        "left": 312.5,
+        "top": 938.548,
+        "width": 649.643,
+        "height": 66.709,
+        "color": "#f4eeee",
+        "textColor": "#8a1538",
+        "font": "DINNextArabic-Regular",
+        "fontSize": 51,
+        "align": "right",
+        "textTopSpace": 7,
+        "textBottomSpace": 8.709,
+        "cornerRadius": "29px 29px 0 0"
+      },
+      "filenameBackground": {
+        "type": "css-gradient",
+        "left": 72.944,
+        "top": 1005.257,
+        "width": 935.501,
+        "height": 180,
+        "baseColor": "#87283f",
+        "edgeColor": "#4f0d23",
+        "cornerRadius": 25
+      }
+    }
+  }
+}

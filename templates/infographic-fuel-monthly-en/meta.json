@@ -1,0 +1,16 @@
+{
+  "name": "infographic-fuel-monthly-en",
+  "displayNameAr": "أسعار الوقود (إنجليزي)",
+  "displayName": "Fuel Prices (EN)",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": { "width": 1080, "height": 1350 },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/شهري/أسعار الوقود/English/ انجليزي اسعار الوقود.idml",
+  "fields": {
+    "monthEn": { "type": "text", "label": "Month (e.g. December) — «Announced the fuel prices for …»", "default": "", "multiline": false },
+    "price91": { "type": "text", "label": "Premium 91 — L/QAR", "default": "", "multiline": false },
+    "price95": { "type": "text", "label": "Super 95 — L/QAR", "default": "", "multiline": false },
+    "priceDiesel": { "type": "text", "label": "Diesel — L/QAR", "default": "", "multiline": false }
+  }
+}

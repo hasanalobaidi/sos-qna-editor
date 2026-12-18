@@ -1,0 +1,145 @@
+{
+  "name": "infographic-news-digest",
+  "displayNameAr": "موجز لأهم الأخبار",
+  "displayName": "موجز لأهم الأخبار",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "headline": {
+      "type": "text",
+      "label": "العنوان",
+      "default": "موجز لأهم الأخبار",
+      "multiline": false
+    },
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "place0": {
+      "type": "text",
+      "label": "مكان الخبر 1",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news0": {
+      "type": "text",
+      "label": "نص الخبر 1",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place1": {
+      "type": "text",
+      "label": "مكان الخبر 2",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news1": {
+      "type": "text",
+      "label": "نص الخبر 2",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place2": {
+      "type": "text",
+      "label": "مكان الخبر 3",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news2": {
+      "type": "text",
+      "label": "نص الخبر 3",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place3": {
+      "type": "text",
+      "label": "مكان الخبر 4",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news3": {
+      "type": "text",
+      "label": "نص الخبر 4",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place4": {
+      "type": "text",
+      "label": "مكان الخبر 5",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news4": {
+      "type": "text",
+      "label": "نص الخبر 5",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place5": {
+      "type": "text",
+      "label": "مكان الخبر 6",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news5": {
+      "type": "text",
+      "label": "نص الخبر 6",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place6": {
+      "type": "text",
+      "label": "مكان الخبر 7",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news6": {
+      "type": "text",
+      "label": "نص الخبر 7",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place7": {
+      "type": "text",
+      "label": "مكان الخبر 8",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news7": {
+      "type": "text",
+      "label": "نص الخبر 8",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place8": {
+      "type": "text",
+      "label": "مكان الخبر 9",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news8": {
+      "type": "text",
+      "label": "نص الخبر 9",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    },
+    "place9": {
+      "type": "text",
+      "label": "مكان الخبر 10",
+      "default": "المكان",
+      "multiline": false
+    },
+    "news9": {
+      "type": "text",
+      "label": "نص الخبر 10",
+      "default": "نص الخبر نص الخبر نص الخبر\nنص الخبر نص الخبر",
+      "multiline": true
+    }
+  }
+}

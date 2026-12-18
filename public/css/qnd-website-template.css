@@ -1,0 +1,40 @@
+/* v3.14.160 — QND «قوالب الموقع» website templates (qnd2026-website-news / -amir): photo only, no text, no date
+   (Hasan, 2026-12-11: «no text input or edit, no date, very simple»). body.qnd-website-template is set by
+   public/js/qnd-2026/sync-website-template-canvas-size.js only while one of them is in the preview.
+   Kept (Hasan, 2026-12-11): the logos box, «الصور الرسمية» and «👑 الأمير · معاليه · وزير الدفاع».
+   v3.14.163 (Hasan: «add studio design box … merging 2 logos in one image»): «استوديو التصميم» (.logo-editor-section) shown too. */
+body.qnd-website-template #headlineSection,
+body.qnd-website-template #mainDateSection,
+body.qnd-website-template #xPostSection,
+body.qnd-website-template #postPhotoAdvicePanel,
+body.qnd-website-template .magic-qna-section,
+body.qnd-website-template .image-section-frame .photo-height-row,
+body.qnd-website-template .image-section-frame .image-display-options-section,
+body.qnd-website-template .preview-slider-x-container,
+body.qnd-website-template .preview-slider-height-container,
+body.qnd-website-template .preview-slider-y-container {
+  display: none !important;
+}
+
+/* «👑 الأمير · معاليه · وزير الدفاع» box (editor.css shows it per template): on both website templates too. */
+/* v3.14.167 (Carbon review): scoped to body.qnd-website-template too, so a stale data-template never forces it open. */
+body.qnd-website-template[data-template="qnd2026-website-news"] #unAmeerOfficialPhotoSection,
+body.qnd-website-template[data-template="qnd2026-website-amir"] #unAmeerOfficialPhotoSection {
+  display: block !important;
+}
+
+/* v3.14.161 (Hasan, 2026-12-11: «let the web templates preview show them as full not cropped or cut»): the template
+   picker's cards and its full preview are cut to the tall 4:5 post shape (object-fit: cover). The 1200x900 website
+   templates show the whole 4:3 picture instead, centred on their own beige. Exact template ids only. */
+.qna-post-tile[data-template-id="qnd2026-website-news"] .qna-post-tile-preview { background: #F0F0E6; }
+.qna-post-tile[data-template-id="qnd2026-website-amir"] .qna-post-tile-preview { background: #8A1538; }
+.qna-post-tile[data-template-id="qnd2026-website-news"] .qna-post-tile-bg,
+.qna-post-tile[data-template-id="qnd2026-website-amir"] .qna-post-tile-bg,
+.qna-post-full-preview-img[src*="/template-previews/qnd2026-website-news.png"],
+.qna-post-full-preview-img[src*="/template-previews/qnd2026-website-amir.png"] {
+  object-fit: contain;
+}
+.qna-post-tile[data-template-id="qnd2026-website-news"]:hover .qna-post-tile-bg,
+.qna-post-tile[data-template-id="qnd2026-website-amir"]:hover .qna-post-tile-bg {
+  transform: none;
+}

@@ -1,0 +1,52 @@
+{
+ "layouts": [
+  {
+   "id": "base-p01",
+   "nameAr": "3 عناوين بأسهم",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/base/base-p01/thumb.png"
+  },
+  {
+   "id": "base-p02",
+   "nameAr": "شريط عنابي وعنوانان",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/base/base-p02/thumb.png"
+  },
+  {
+   "id": "base-p06",
+   "nameAr": "صورة عريضة",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/base/base-p06/thumb.png"
+  },
+  {
+   "id": "base-p07",
+   "nameAr": "6 تصريحات قصيرة",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/base/base-p07/thumb.png"
+  },
+  {
+   "id": "base-p11",
+   "nameAr": "صورة بين عمودين",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/base/base-p11/thumb.png"
+  },
+  {
+   "id": "base-background",
+   "nameAr": "صورة الخلفية كاملة",
+   "groups": [
+    "all"
+   ],
+   "thumb": "/sos-qna-editor/public/infographic-parts/base/base-background/thumb.png"
+  }
+ ]
+}

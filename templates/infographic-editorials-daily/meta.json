@@ -1,0 +1,17 @@
+{
+  "name": "infographic-editorials-daily",
+  "displayNameAr": "افتتاحيات الصحف",
+  "displayName": "افتتاحيات الصحف",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": { "width": 1080, "height": 1350 },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/افتتاحيات الصحف/x insta size/افتتاحية.idml",
+  "fields": {
+    "date": { "type": "auto-date", "label": "التاريخ", "default": "", "multiline": false },
+    "headline": { "type": "text", "label": "العنوان الرئيسي", "default": "افتتاحيات الصحف القطرية", "multiline": false },
+    "lastLineAlign": { "type": "text", "label": "محاذاة السطر الأخير", "default": "center", "multiline": false },
+    "showDivider": { "type": "text", "label": "الخط الفاصل العمودي", "default": "1", "multiline": false },
+    "gridSnap": { "type": "text", "label": "جذب تلقائي للشبكة", "default": "1", "multiline": false },
+    "itemsJson": { "type": "text", "label": "افتتاحيات الصحف", "default": "__DEFAULT__", "multiline": true }
+  }
+}

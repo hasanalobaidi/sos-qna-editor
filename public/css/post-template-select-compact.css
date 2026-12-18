@@ -1,0 +1,14 @@
+/* v3.10.47 — «قوالب المنشورات» (Post section only).
+   A native <select> is as wide as its LONGEST option, so one long template name made the whole
+   Anabi button wide. field-sizing:content makes it as wide as the CHOSEN template instead
+   (Chrome/Edge 123+, Safari 26+); max-width caps it in every browser, with … for long names. */
+@media (min-width: 901px) {
+  .template-picker:not(.infographics-picker) #templateSelect {
+    field-sizing: content;
+    min-width: 60px;
+    max-width: 230px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}

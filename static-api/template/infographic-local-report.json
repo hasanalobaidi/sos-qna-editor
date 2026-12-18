@@ -1,0 +1,55 @@
+{
+  "name": "infographic-local-report",
+  "displayName": "Local Report Infographic",
+  "displayNameAr": "تقرير وأرقام محلية",
+  "category": "infographics",
+  "section": "محلي",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "clean",
+  "fields": {
+    "categoryBadge": {
+      "label": "التصنيف / الوسم",
+      "default": "محلي",
+      "type": "text"
+    },
+    "headline": {
+      "label": "العنوان الرئيسي للتقرير",
+      "default": "تقرير أرقام وإحصاءات المشاريع التنموية المحلية",
+      "type": "text",
+      "multiline": true
+    },
+    "subheading": {
+      "label": "العنوان الفرعي / التمهيد",
+      "default": "أبرز المؤشرات والإنجازات والبيانات الصادرة حديثاً",
+      "type": "text"
+    },
+    "card1": {
+      "label": "الرقم / المؤشر الأول",
+      "default": "ارتفاع نسبة الإنجاز في مشاريع البنية التحتية بنسبة 24% خلال الربع الأخير.",
+      "type": "text",
+      "multiline": true
+    },
+    "card2": {
+      "label": "الرقم / المؤشر الثاني",
+      "default": "افتتاح مرافق ومسارات جديدة تعزز كفاءة التنقل والخدمات المجتمعية.",
+      "type": "text",
+      "multiline": true
+    },
+    "card3": {
+      "label": "الرقم / المؤشر الثالث",
+      "default": "تخصيص مساحات إضافية للمناطق الخضراء والحدائق العامة لدعم جودة الحياة.",
+      "type": "text",
+      "multiline": true
+    },
+    "card4": {
+      "label": "الرقم / المؤشر الرابع (إضافي)",
+      "default": "إطلاق منصات إلكترونية متطورة لتسريع إنجاز المعاملات وخدمة المواطنين.",
+      "type": "text",
+      "multiline": true
+    }
+  }
+}

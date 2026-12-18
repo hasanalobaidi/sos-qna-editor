@@ -1,0 +1,131 @@
+/* v3.14.161 — «ارشيف الموقع / Website Archive» (Hasan, 2026-12-11: «below video archive, white background and Anabi text»).
+   Editor button #btnOpenWebsiteArchivePage (index.html, under «أرشيف الفيديو») + the website mode of the posts archive page
+   (/archive?kind=website, body.website-archive-page). The shared nav button is in archive-nav.css (--website). */
+#btnOpenWebsiteArchivePage,
+.btn-website-archive-white {
+  background: #ffffff !important;
+  color: #8A1538 !important;
+  border: 1px solid rgba(138, 21, 56, 0.45) !important;
+  box-shadow: 0 4px 12px rgba(138, 21, 56, 0.12) !important;
+}
+#btnOpenWebsiteArchivePage:hover,
+.btn-website-archive-white:hover {
+  background: #fbf5f7 !important;
+  color: #8A1538 !important;
+  border-color: #8A1538 !important;
+  box-shadow: 0 6px 16px rgba(138, 21, 56, 0.2) !important;
+}
+/* Website images are 1200x900 (4:3): show the whole picture on the cards, not a crop. */
+body.website-archive-page .card-img {
+  object-fit: contain;
+  background: #ffffff;
+}
+
+/* Website archive page: white background, Anabi text (the posts archive stays dark). */
+body.website-archive-page {
+  background: #ffffff !important;
+  color: #8A1538;
+}
+body.website-archive-page header {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(138, 21, 56, 0.2) !important;
+  box-shadow: none !important;
+}
+body.website-archive-page h1,
+body.website-archive-page #pageTitle {
+  color: #8A1538 !important;
+  background: none !important;
+  -webkit-text-fill-color: #8A1538 !important;
+}
+body.website-archive-page .header-logo {
+  filter: brightness(0) saturate(100%) invert(14%) sepia(62%) saturate(4630%) hue-rotate(327deg) brightness(88%) contrast(98%);
+}
+body.website-archive-page .card {
+  background: #ffffff !important;
+  border: 1px solid rgba(138, 21, 56, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(138, 21, 56, 0.08) !important;
+  color: #8A1538 !important;
+}
+body.website-archive-page .card-content,
+body.website-archive-page .card-title,
+body.website-archive-page .card-meta,
+body.website-archive-page .card-meta span,
+body.website-archive-page .card-content > div:not([class*="badge"]):not([class*="stamp"]),
+body.website-archive-page .empty-state,
+body.website-archive-page .empty-state p {
+  color: #8A1538 !important;
+}
+body.website-archive-page .qna-archive-day-stats__box {
+  background: #ffffff !important;
+  color: #8A1538 !important;
+  border: 1px solid rgba(138, 21, 56, 0.35) !important;
+}
+body.website-archive-page .qna-archive-day-stats__box * { color: #8A1538 !important; }
+body.website-archive-page .qna-archive-day-stats__count { background: #8A1538 !important; color: #ffffff !important; }
+body.website-archive-page .qna-archive-day-stats__count * { color: #ffffff !important; }
+
+/* Hasan, 2026-12-11: «web archive also, fit, full preview size for a clear view» — 4:3 cards that show the whole
+   1200x900 picture, 3 per row (2 / 1 on small screens) so it reads clearly, no hover zoom. */
+body.website-archive-page .grid { grid-template-columns: repeat(3, 1fr) !important; }
+@media (max-width: 1000px) { body.website-archive-page .grid { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 600px) { body.website-archive-page .grid { grid-template-columns: 1fr !important; } }
+body.website-archive-page .card-img-wrapper { padding-top: 75% !important; background: #ffffff !important; }
+body.website-archive-page .card-img { object-fit: contain !important; }
+body.website-archive-page .card:hover .card-img { transform: none !important; }
+
+/* v3.14.170 (Hasan: «a big clear badge with the web post used language») — on each «ارشيف الموقع» card */
+body.website-archive-page .website-lang-badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #8A1538;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+body.website-archive-page .website-lang-badge__code {
+  font-size: 15px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #8A1538;
+  letter-spacing: 0.5px;
+}
+
+/* v3.14.170 (Hasan: «add the user name below each web post preview») — the name was white on the white page */
+body.website-archive-page .card-content { display: flex !important; flex-direction: column !important; }
+body.website-archive-page .card-editor {
+  order: -1;
+  border-top: 0 !important;
+  padding-top: 0 !important;
+  margin: 0 0 6px !important;
+  direction: rtl !important;
+  text-align: right !important;
+  color: #8A1538 !important;
+  gap: 2px !important;
+}
+body.website-archive-page .card-editor-name {
+  color: #8A1538 !important;
+  -webkit-text-fill-color: #8A1538 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  white-space: normal !important;
+}
+body.website-archive-page .card-editor-email {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+  font-size: 12px !important;
+  direction: ltr;
+  text-align: right;
+}

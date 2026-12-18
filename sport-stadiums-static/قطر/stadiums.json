@@ -1,0 +1,125 @@
+{
+  "region": "قطر",
+  "regionId": "qatar",
+  "note": "Stadium line drawings for the sport infographics, extracted from «start and end match doha bank.psd» and trimmed to their ink box, so a file's pixel size IS its render size. width/height are canvas units at 1080x1080. The drawings are BOTTOM-anchored, not centre-anchored: their heights differ (48.6 to 74.5) while their bases align, so a template must place them by their base line.",
+  "baseLineY": 906.0,
+  "centerX": 545.4,
+  "nameCenter": {
+    "x": 540.3,
+    "y": 806.5
+  },
+  "stadiums": [
+    {
+      "id": "jassim-bin-hamad",
+      "nameAr": "استاد جاسم بن حمد",
+      "aliases": [
+        "جاسم بن حمد",
+        "نادي السد"
+      ],
+      "file": "استاد جاسم بن حمد.png",
+      "width": 248.0,
+      "height": 74.5,
+      "sourceWidth": 689,
+      "sourceHeight": 207
+    },
+    {
+      "id": "lusail",
+      "nameAr": "استاد لوسيل",
+      "aliases": [
+        "لوسيل"
+      ],
+      "file": "استاد لوسيل.png",
+      "width": 247.0,
+      "height": 65.5,
+      "sourceWidth": 686,
+      "sourceHeight": 182
+    },
+    {
+      "id": "974",
+      "nameAr": "استاد 974",
+      "aliases": [
+        "استاد ٩٧٤",
+        "974"
+      ],
+      "file": "استاد ٩٧٤.png",
+      "width": 247.0,
+      "height": 61.2,
+      "sourceWidth": 686,
+      "sourceHeight": 170
+    },
+    {
+      "id": "education-city",
+      "nameAr": "استاد المدينة التعليمية",
+      "aliases": [
+        "المدينة التعليمية"
+      ],
+      "file": "استاد المدينة التعليمية.png",
+      "width": 246.2,
+      "height": 54.0,
+      "sourceWidth": 684,
+      "sourceHeight": 150
+    },
+    {
+      "id": "ahmad-bin-ali",
+      "nameAr": "استاد أحمد بن علي",
+      "aliases": [
+        "استاد أحمد بن علي",
+        "احمد بن علي"
+      ],
+      "file": "استاد احمد بن علي.png",
+      "width": 246.2,
+      "height": 48.6,
+      "sourceWidth": 684,
+      "sourceHeight": 135
+    },
+    {
+      "id": "khalifa",
+      "nameAr": "استاد خليفة الدولي",
+      "aliases": [
+        "خليفة",
+        "الاستاد الدولي"
+      ],
+      "file": "استاد خليفة الدولي.png",
+      "width": 247.7,
+      "height": 70.6,
+      "sourceWidth": 688,
+      "sourceHeight": 196
+    },
+    {
+      "id": "al-janoub",
+      "nameAr": "استاد الجنوب",
+      "aliases": [
+        "الجنوب"
+      ],
+      "file": "استاد الجنوب.png",
+      "width": 247.0,
+      "height": 58.7,
+      "sourceWidth": 686,
+      "sourceHeight": 163
+    },
+    {
+      "id": "al-thumama",
+      "nameAr": "استاد الثمامة",
+      "aliases": [
+        "الثمامة"
+      ],
+      "file": "استاد الثمامة.png",
+      "width": 245.9,
+      "height": 51.5,
+      "sourceWidth": 683,
+      "sourceHeight": 143
+    },
+    {
+      "id": "al-bayt",
+      "nameAr": "استاد البيت",
+      "aliases": [
+        "البيت"
+      ],
+      "file": "استاد البيت.png",
+      "width": 248.0,
+      "height": 71.6,
+      "sourceWidth": 689,
+      "sourceHeight": 199
+    }
+  ]
+}

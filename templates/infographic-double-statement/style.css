@@ -1,0 +1,140 @@
+@font-face { font-family: 'DINNextArabic-Regular'; src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype'); font-weight: normal; font-display: block; }
+@font-face { font-family: 'DINNextArabic-Medium';  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')  format('truetype'); font-weight: 500;    font-display: block; }
+@font-face { font-family: 'DINNextArabic-Bold';    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')   format('truetype'); font-weight: bold;   font-display: block; }
+@font-face { font-family: 'DINNextArabic-Heavy';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf')  format('opentype'); font-weight: 800;    font-display: block; }
+
+/* ============================================================================
+   تصريح مسؤولين اثنين — rebuilt from the InDesign artwork
+   Source: Infographics/تصريح مسؤولين اثنين/تصريح مسؤولين اثنين.idml
+   Page 1080 x 1350 pt, so 1pt = 1px and every frame below carries the artwork's
+   own coordinates. Type is DIN Next LT W23 at the artwork's exact point sizes
+   and leading — nothing here is eyeballed.
+
+   Every element is positioned absolutely, exactly as the InDesign frames are.
+   That is also what makes the empty template identical to the filled one: with
+   no text, every frame stays where it is instead of collapsing.
+
+   Two deliberate departures from the artwork, both symmetry slips in the
+   original: the RIGHT card's content group sits ~15px left of centre (the group
+   was duplicated and nudged 483px while the cards are 505.6 apart), and its
+   statement frames are 361.1 wide against the left card's 413.2. Both columns
+   are built identically here.
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; background: transparent;
+  font-family: 'DINNextArabic-Regular', 'Segoe UI', Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased; direction: rtl;
+}
+
+.canvas { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #ffffff; }
+
+/* Artwork: infographics BG.png laid over white, bleeding 2.7px past the right edge */
+.bg-layer {
+  position: absolute; inset: 0; width: 1080px; height: 1350px;
+  background-size: cover; background-position: center bottom; background-repeat: no-repeat; z-index: 1;
+}
+.canvas.clean-bg .bg-layer { background-image: url('/sos-qna-editor/images/infographics-backgrounds/infographics%20BG.png'); }
+.canvas.has-lower-image .bg-layer { background-image: url('/sos-qna-editor/images/infographics-backgrounds/oldDohaPort.png'); }
+.canvas.has-lower-image .bg-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(247,247,247,0.95) 0%, rgba(247,247,247,0.90) 58%,
+    rgba(247,247,247,0.25) 75%, rgba(0,0,0,0.45) 94%, rgba(0,0,0,0.65) 100%);
+  z-index: 2; pointer-events: none;
+}
+.canvas.clean-bg .bg-scrim { display: none; }
+
+/* ---------- header : artwork y36.0..132.2 ---------- */
+.header-logo-qna-wrap { position: absolute; top: 36px; left: 936.6px; width: 107.4px; height: 96.2px; z-index: 10; }
+.header-logo-qna { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.ministry-logo-wrap {
+  position: absolute; top: 36px; left: 36px; width: 377.7px; height: 96.2px; z-index: 10;
+  display: flex; align-items: center; justify-content: flex-start;
+}
+.ministry-logo-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* ---------- headline : frame x188.4..903.8, y177.5, Heavy 34.76/48.82 ---------- */
+.headline-container { position: absolute; top: 170.5px; left: 188.4px; width: 715.4px; z-index: 10; }
+.headline-text {
+  margin: 0; font-family: 'DINNextArabic-Heavy';
+  font-size: 34.76px; line-height: 48.82px; min-height: 97.65px;   /* 2 artwork lines */
+  color: #8a1538; text-align: center; white-space: pre-line;
+}
+
+/* ---------- ribbon : pill 711.6x31.9 at y303.8, r15, dots d17.2 ---------- */
+.subheadline-container { position: absolute; top: 303.8px; left: 190.3px; width: 711.6px; height: 31.9px; z-index: 10; }
+.ribbon-bar {
+  width: 100%; height: 100%; background: #8a1538; border-radius: 15px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 10.7px;
+}
+.ribbon-dot { width: 17.2px; height: 17.2px; border-radius: 50%; background: #ffffff; flex-shrink: 0; }
+.ribbon-text {
+  font-family: 'DINNextArabic-Bold'; font-size: 19.36px; line-height: 31.9px;
+  color: #ffffff; text-align: center; flex: 1; padding: 0 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---------- cards : 488.5 x 876.0, r15, CMYK 0/0/0/3 ---------- */
+.officials-columns-container { position: absolute; top: 373.7px; left: 42.4px; width: 994.2px; height: 876px; z-index: 10; }
+.official-card-col { position: absolute; top: 0; width: 488.5px; height: 876px; background: #f7f7f7; border-radius: 15px; }
+#colOfficial1 { right: 0; }    /* artwork x548.0..1036.6 */
+#colOfficial2 { left: 0; }     /* artwork x 42.4.. 530.9 */
+
+/* ---------- avatar : icon 135.3x174.6 at y359.3 · collar 215.4x107.1 at y427.7
+     (card-relative: icon top -14.4, collar top 54.0)                       ---- */
+.avatar-collar-wrap { position: absolute; top: -14.4px; left: 50%; transform: translateX(-50%); width: 215.4px; height: 175.5px; }
+.collar-arc { position: absolute; bottom: 0; left: 0; width: 215.4px; height: 107.1px; background: #8a1538; border-radius: 107.7px 107.7px 0 0; }
+.avatar-figure { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 215.4px; height: 175.5px; z-index: 2; }
+.avatar-placeholder {
+  position: absolute; bottom: 0.9px; left: 50%; transform: translateX(-50%); width: 135.3px; height: 174.6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 135.3 174.6'%3E%3Ccircle cx='67.65' cy='37' r='37' fill='%23575757'/%3E%3Cpath d='M0 174.6 A67.65 101.4 0 0 1 135.3 174.6 Z' fill='%23575757'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.avatar-img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
+/* Cut-out portraits: a background-removed PNG stands on the same collar baseline
+   with no frame of any kind, sized by «حجم الصورة» in the right panel. */
+.avatar-figure.has-photo .avatar-placeholder { display: none; }
+
+/* ---------- speaker block : all three are 19.36pt, leading 38.45 ---------- */
+.speaker-title { position: absolute; top: 173.5px; left: 0; width: 100%; font-family: 'DINNextArabic-Regular'; font-size: 19.36px; line-height: 31.9px; color: #000000; text-align: center; }
+.speaker-name  { position: absolute; top: 203.9px; left: 0; width: 100%; font-family: 'DINNextArabic-Bold';    font-size: 19.36px; line-height: 31.9px; color: #8a1538; text-align: center; }
+.speaker-role  { position: absolute; top: 240.8px; left: 0; width: 100%; font-family: 'DINNextArabic-Regular'; font-size: 19.36px; line-height: 23.23px; color: #000000; text-align: center; white-space: pre-line; }
+
+/* ---------- quote mark : traced from the artwork polygon, 73.0 x 63.4 ---------- */
+.quote-mark {
+  position: absolute; top: 319.4px; right: 23.5px; width: 73px; height: 63.4px;
+}
+/* carried as an <img> rather than a background so the preview's mtime versioning
+   reaches it - a CSS url() would keep serving the cached image for a full day */
+.quote-mark-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ---------- statements : frame 413.2 wide, 24pt, 3 lines, blocks 168.0 apart
+     card-relative tops 410.4 / 578.4 / 746.4 ; markers at 533.7 / 701.9   ---- */
+.statement-text {
+  position: absolute; left: 30.2px; width: 413.2px;
+  margin: 0; font-family: 'DINNextArabic-Regular';
+  font-size: 24px; line-height: 28.8px; min-height: 86.4px;    /* 3 artwork lines */
+  color: #000000; text-align: right; white-space: pre-line;
+}
+.item-1 .statement-text { top: 415.4px; }
+.item-2 .statement-text { top: 583.4px; }
+.item-3 .statement-text { top: 751.4px; }
+
+.bullet-dots { position: absolute; left: 50%; transform: translateX(-50%); width: 26.6px; height: 17.2px; }
+.item-2 .bullet-dots { top: 534.4px; }
+.item-3 .bullet-dots { top: 702.6px; }
+.dot-grey, .dot-maroon { position: absolute; top: 0; width: 17.2px; height: 17.2px; border-radius: 50%; }
+.dot-grey   { left: 0;   background: #58595b; }
+.dot-maroon { left: 9.4px; background: #8a1538; }
+
+/* Landmark mode: the third statement gives way to the photo */
+/* the cards stop just under the second statement so the landmark photo is clear */
+.canvas.has-lower-image .official-card-col { height: 700px; }
+.canvas.has-lower-image #speaker1Row3,
+.canvas.has-lower-image #speaker2Row3 { display: none !important; }
+
+/* ---------- footer : approved Nov 2026 550 x 24, centred at y1286 ---------- */
+.footer-container { position: absolute; top: 1286px; left: 219.1px; width: 647.3px; height: 24px; display: flex; justify-content: center; align-items: center; z-index: 15; }
+.footer-img { width: 550px; height: 24px; object-fit: contain; }
+.canvas.has-lower-image .footer-img { filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }

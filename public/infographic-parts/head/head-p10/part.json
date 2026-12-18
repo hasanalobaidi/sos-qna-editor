@@ -1,0 +1,121 @@
+{
+ "id": "head-p10",
+ "area": "head",
+ "nameAr": "شريطان عنابي وبيج",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  0,
+  447
+ ],
+ "sourcePage": 16,
+ "decor": "/sos-qna-editor/public/infographic-parts/head/head-p10/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "head_title",
+   "label": "العنوان الرئيسي",
+   "default": "العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي العنوان الرئيسي",
+   "box": [
+    135.59,
+    178.89,
+    812.73,
+    115.11
+   ],
+   "font": "heavy",
+   "size": 40.352,
+   "lead": 56.7,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 37.71,
+   "lines": 2
+  },
+  {
+   "key": "head_sub1",
+   "label": "العنوان الفرعي 1",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    263.42,
+    314.07,
+    557.07,
+    54.67
+   ],
+   "font": "regular",
+   "size": 29.989,
+   "lead": 62.613,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 30.73,
+   "lines": 1,
+   "shapes": [
+    {
+     "box": [
+      253.5,
+      314.0,
+      577.0,
+      55.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p10/shape-head_sub1-1.png?v=42fa955a",
+     "z": 1,
+     "link": "shape"
+    },
+    {
+     "box": [
+      256.0,
+      368.5,
+      572.0,
+      1.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p10/shape-head_sub1-2.png?v=c5ae92d7",
+     "z": 2,
+     "link": "shape"
+    }
+   ]
+  },
+  {
+   "key": "head_sub2",
+   "label": "العنوان الفرعي 2",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    263.42,
+    376.16,
+    557.07,
+    54.67
+   ],
+   "font": "regular",
+   "size": 29.989,
+   "lead": 62.613,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 30.64,
+   "lines": 1,
+   "shapes": [
+    {
+     "box": [
+      253.5,
+      376.0,
+      577.0,
+      55.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p10/shape-head_sub2-1.png?v=44f5c862",
+     "z": 3,
+     "link": "shape"
+    },
+    {
+     "box": [
+      256.0,
+      430.5,
+      572.0,
+      2.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p10/shape-head_sub2-2.png?v=5b058bce",
+     "z": 4,
+     "link": "shape"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

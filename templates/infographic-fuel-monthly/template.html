@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-fuel-monthly"><head><meta charset="utf-8"><title>infographic-fuel-monthly</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار الوقود» — الثوابت / Nov 2026 / شهري, Arabic Instagram 1080x1350 (v3.14.87, Hasan 30 Nov 2026).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/شهري/أسعار الوقود/أسعار الوقود.idml); 1pt = 1px.
+   plate.png = the artwork's own data-off export (أسعار الوقود2.png): QNA logo, «قطر للطاقة», the three fuel bars with
+   their labels and «ر. ق/لتر», the station photo (v3.14.92: Hasan's new plate — QNA + QatarEnergy logos at the top, plain canopy) and the approved Nov 2026 white footer (already in the artwork).
+   The template draws only what changes every month: «تعلن أسعار الوقود لشهر <month>» and the three prices.
+   Fonts / sizes / inks from the IDML: subtitle DIN Next LT W23 Medium 54.78 black; prices DIN Next LT W23 Bold 73.94
+   PANTONE 1955 C (measured #88123D, as «أسعار المعادن اليوم»).
+   Baselines measured on the data-on export (أسعار الوقود.png vs the plate): price ink x 559–692, bottom rows 602 / 765 / 928.
+   Every text is placed by data-baseline (installBaselineWatch), never centred in a box (v3.12.27 rule).
+   Price boxes stay inside the white bar, clear of the fuel name (x ≥ 515, ≤ 736); a longer price shrinks. */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-fuel-monthly/assets/plate.png?v=20261130_2') center/100% 100% no-repeat}
+.fm-sub{font-family:dinmd;font-weight:500;color:#000000;line-height:1;white-space:nowrap}
+.fm-price{font-family:din;font-weight:700;color:#88123D;line-height:1;direction:ltr;unicode-bidi:isolate;white-space:nowrap;left:515.5px;width:220px;height:110px}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label fm-sub" data-field="month" data-prefix="تعلن أسعار الوقود لشهر " data-baseline="372" data-size="54.78" style="left:60px;top:300px;width:960px;height:110px"></div>
+
+<div class="layer label fm-price" data-field="price91" data-baseline="602" data-size="73.94" style="top:520px"></div>
+<div class="layer label fm-price" data-field="price95" data-baseline="765" data-size="73.94" style="top:683px"></div>
+<div class="layer label fm-price" data-field="priceDiesel" data-baseline="928" data-size="73.94" style="top:846px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/fuel-monthly/init-fuel-monthly.js?v=20261130_1"></script>
+</body></html>

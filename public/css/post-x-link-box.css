@@ -1,0 +1,9 @@
+/* Post X importer only; existing Infographic visibility rules remain in charge. */
+.panel-image-settings #xPostSection {
+  border: 2px solid #8A1538;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 22px;
+  background: rgba(138, 21, 56, 0.03);
+}
+.panel-image-settings #xPostSection .field-label { color: #8A1538; }

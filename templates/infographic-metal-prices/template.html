@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-metal-prices"><head><meta charset="utf-8"><title>infographic-metal-prices</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «أسعار المعادن» — rebuilt on the artwork's own data-off plate
+   (Infographics/الثوابت/أسعار المعادن/  background المعادن.jpeg).
+   Everything static — the logo, the two titles, the three metal cards, the
+   سعر الشراء / سعر البيع labels with their dots and rules, «دولار للأوقية»,
+   the gold skyline and the footer — is part of the plate, so only the date and
+   the six daily prices are drawn here. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-metal-prices/assets/background.jpeg?v=20260928_1') center/100% 100% no-repeat}
+.mp-price{font-family:din;font-weight:700;color:#8a1538;direction:ltr;transform:scaleX(0.965)}
+.mp-date{font-family:dinm;color:#58595b;transform:scaleX(0.955)}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label mp-date" data-field="date" data-size="35" style="left:290px;top:290px;width:500px;height:54px"></div>
+
+<div class="layer label mp-price" data-field="buy1"  data-size="33" style="left:417.5px;top:708px;width:240px;height:56px"></div>
+<div class="layer label mp-price" data-field="sell1" data-size="33" style="left:417.5px;top:851px;width:240px;height:56px"></div>
+
+<div class="layer label mp-price" data-field="buy0"  data-size="33" style="left:76px;top:797px;width:240px;height:56px"></div>
+<div class="layer label mp-price" data-field="sell0" data-size="33" style="left:76px;top:941px;width:240px;height:56px"></div>
+
+<div class="layer label mp-price" data-field="buy2"  data-size="33" style="left:753.5px;top:797px;width:240px;height:56px"></div>
+<div class="layer label mp-price" data-field="sell2" data-size="33" style="left:753.5px;top:941px;width:240px;height:56px"></div>
+
+</main><script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js"></script></body></html>

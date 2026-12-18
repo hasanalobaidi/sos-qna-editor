@@ -1,0 +1,17 @@
+{
+  "name": "infographic-editorials-daily-story",
+  "displayNameAr": "افتتاحيات الصحف — ستوري",
+  "displayName": "افتتاحيات الصحف — ستوري",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": { "width": 1080, "height": 1920 },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/افتتاحيات الصحف/story size/اففتاحية الصحف ستوري Folder/اففتاحية الصحف ستوري.idml",
+  "fields": {
+    "date": { "type": "auto-date", "label": "التاريخ", "default": "", "multiline": false },
+    "headline": { "type": "text", "label": "العنوان الرئيسي", "default": "افتتاحيات الصحف القطرية", "multiline": false },
+    "lastLineAlign": { "type": "text", "label": "محاذاة السطر الأخير", "default": "center", "multiline": false },
+    "showDivider": { "type": "text", "label": "الخط الفاصل العمودي", "default": "1", "multiline": false },
+    "gridSnap": { "type": "text", "label": "جذب تلقائي للشبكة", "default": "1", "multiline": false },
+    "itemsJson": { "type": "text", "label": "افتتاحيات الصحف", "default": "__DEFAULT__", "multiline": true }
+  }
+}

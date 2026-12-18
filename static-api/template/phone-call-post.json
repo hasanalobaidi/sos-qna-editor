@@ -1,0 +1,56 @@
+{
+  "name": "phone-call-post",
+  "displayName": "POST — Phone Call",
+  "displayNameAr": "اتصال / رمادي",
+  "canvas": { "width": 1080, "height": 1350 },
+  "background": "background.png",
+  "fields": {
+    "image": {
+      "type": "image",
+      "left": 52,
+      "top": 331,
+      "width": 365,
+      "height": 258,
+      "heightAdjustable": false,
+      "scaleAdjustable": true,
+      "scaleMin": 50,
+      "scaleMax": 200,
+      "borderRadius": "0px 32px 0px 32px",
+      "stroke": { "width": 0 },
+      "fit": "cover"
+    },
+    "headline": {
+      "type": "text",
+      "label": "Text (نص الاتصال)",
+      "left": 70,
+      "top": 765,
+      "width": 940,
+      "height": 310,
+      "font": "DINNextArabic-Regular",
+      "fontWeight": "normal",
+      "fontSize": 38,
+      "lineHeightFactor": 1.7,
+      "color": "#1d1d1d",
+      "align": "center",
+      "direction": "rtl",
+      "verticalAlign": "center",
+      "gapFromImage": 0,
+      "default": "سمو الأمير يتلقى اتصالاً هاتفياً من فخامة رئيس الولايات المتحدة الأمريكية"
+    },
+    "date": {
+      "type": "date",
+      "label": "Date (التاريخ)",
+      "left": 600,
+      "top": 1260,
+      "width": 438,
+      "height": 40,
+      "font": "DINNextArabic-Bold",
+      "fontSize": 20,
+      "color": "#ffffff",
+      "align": "right",
+      "direction": "rtl",
+      "format": "ar-day-line-date",
+      "default": "today"
+    }
+  }
+}

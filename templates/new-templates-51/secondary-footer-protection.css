@@ -1,0 +1,7 @@
+/* Only 51 image-only secondary pages. Photo fitting and main-page layout are unchanged. */
+.canvas.secondary-page.secondary-footer-protected .photo-wrap {
+  --secondary-footer-safe-end: min(100%, calc(1240px - var(--secondary-photo-top, 371.25px)));
+  clip-path: inset(0 0 max(0px, calc(var(--secondary-photo-top, 371.25px) + var(--secondary-photo-height, 607.5px) - 1240px)) 0);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 40px, #000 calc(var(--secondary-footer-safe-end) - 40px), transparent var(--secondary-footer-safe-end)) !important;
+  mask-image: linear-gradient(to bottom, transparent 0px, #000 40px, #000 calc(var(--secondary-footer-safe-end) - 40px), transparent var(--secondary-footer-safe-end)) !important;
+}

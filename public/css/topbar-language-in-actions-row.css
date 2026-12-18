@@ -1,0 +1,11 @@
+/* v3.10.48 — the language control now sits in the lower row between «تصدير / حفظ» and
+   «تفريغ الحقول / منشور جديد». On phones/tablets let that row wrap instead of overflowing. */
+@media (max-width: 900px) {
+  #topbarRowActions {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  #topbarRowActions .language-picker {
+    margin-inline-start: 0;
+  }
+}

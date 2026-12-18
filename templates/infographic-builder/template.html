@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بناء الإنفوجرافيك</title>
+  <base href="/sos-qna-editor/templates/infographic-builder/">
+  <link rel="stylesheet" href="/sos-qna-editor/templates/infographic-builder/style.css">
+<link rel="stylesheet" href="/sos-qna-editor/public/css/builder-linked-portraits.css?v=31158">
+</head>
+<body>
+<div class="canvas clean-bg" id="canvas">
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="builder-layer builder-photos" id="builderPhotos"></div>
+  <div class="builder-layer builder-decor" id="builderDecor"></div>
+  <div class="builder-layer builder-portraits" id="builderPortraits"></div>
+  <div class="builder-layer builder-texts" id="builderTexts"></div>
+  <div class="builder-logos" id="builderLogos">
+    <img class="builder-logo-qna" id="builderQnaLogo" src="/sos-qna-editor/templates/infographic-builder/assets/qna-logo.png" alt="وكالة الأنباء القطرية">
+    <img class="builder-logo-second" id="builderSecondLogo" alt="" style="display:none">
+  </div>
+  <div class="builder-footer-shadow" aria-hidden="true"></div><!-- v3.11.49: soft wide shadow behind the QNA footer -->
+  <img class="builder-footer" src="/sos-qna-editor/public/qna-brand/footer-nov-2026-anabi.png" alt="QNA Social Media">
+</div>
+<script src="/sos-qna-editor/public/js/infographics/hidden-text/apply-infographic-text-box-layout.js?v=20261017_v31101"></script>
+<script src="/sos-qna-editor/public/js/infographics/builder/add-builder-portrait-copies-to-parts.js?v=31158"></script>
+<script src="/sos-qna-editor/public/js/infographics/builder/add-builder-extras-to-parts.js?v=31158"></script>
+<script type="module" src="/sos-qna-editor/templates/infographic-builder/init.js"></script>
+</body>
+</html>

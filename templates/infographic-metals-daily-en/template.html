@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="infographic-metals-daily-en"><head><meta charset="utf-8"><title>infographic-metals-daily-en</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «Metal Prices in the Qatari Market» — English Instagram 1080x1350, companion of infographic-metals-daily (v3.12.96).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/أسعــار المعــــادن اليـــــوم/english/
+   أسعار المعادن يومي info.idml, 31 Oct 2026). 1pt = 1px. plate.png = the artwork's data-off export (info2.png).
+   Draws only the date (English, from the Arabic date), six prices and three changes, handed over by the Arabic
+   Instagram copy on export. Changes are written the English way, «- 0.56» (sign first, as the artwork), by
+   metals-daily/init-metals-daily-en.js; the «%» is on the plate (x 495). Prices: box 196 px centred on the artwork
+   frame (x 81.3 – 286.3), all six at one size as the Arabic copy. Change box ends 8 px before the «%», text right-aligned.
+   Rows: the IDML frames; baseline = frame top + the Arabic Instagram's offsets (date +19.2, change +29.9, prices +36.0). */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-metals-daily-en/assets/plate.png') center/100% 100% no-repeat}
+.md-bold{font-family:din;font-weight:700;line-height:1}
+.md-price{left:85.8px;width:196px;height:110px;color:#88123D}
+.md-change{left:378px;width:109px;height:90px;color:#FFFFFF;direction:ltr;unicode-bidi:isolate;justify-content:flex-end}
+/* v3.12.98 — the date stays on ONE line: the editor's browser export (تصدير / حفظ, modern-screenshot) copies the
+   date line at its exact measured width, and on Hasan's Mac Chrome the copy drew a hair wider, so «2026» wrapped
+   (31 Oct 2026). nowrap = never a second line; the fit loop still shrinks a date that is really too wide. */
+.layer[data-field=date],.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label" data-field="date" data-baseline="305.4" data-size="24.95" style="font-family:dinmd;line-height:1;left:323.5px;top:274.9px;width:432.9px;height:70px;color:#595959;direction:ltr"></div>
+
+<!-- Gold -->
+<div class="layer label md-bold md-change" data-field="change1" data-baseline="435.7" data-field-managed="1" data-size="40.94" style="top:388.2px"></div>
+<div class="layer label md-bold md-price" data-field="buy1" data-baseline="522.9" data-field-managed="1" data-size="48.49" style="top:461.1px"></div>
+<div class="layer label md-bold md-price" data-field="sell1" data-baseline="606.2" data-field-managed="1" data-size="48.49" style="top:545.5px"></div>
+
+<!-- Silver -->
+<div class="layer label md-bold md-change" data-field="change2" data-baseline="756.4" data-field-managed="1" data-size="40.94" style="top:708.9px"></div>
+<div class="layer label md-bold md-price" data-field="buy2" data-baseline="845.8" data-field-managed="1" data-size="48.49" style="top:784.0px"></div>
+<div class="layer label md-bold md-price" data-field="sell2" data-baseline="929.1" data-field-managed="1" data-size="48.49" style="top:868.4px"></div>
+
+<!-- Platinum -->
+<div class="layer label md-bold md-change" data-field="change0" data-baseline="1075.5" data-field-managed="1" data-size="40.94" style="top:1028.0px"></div>
+<div class="layer label md-bold md-price" data-field="buy0" data-baseline="1166.9" data-field-managed="1" data-size="48.49" style="top:1105.1px"></div>
+<div class="layer label md-bold md-price" data-field="sell0" data-baseline="1250.2" data-field-managed="1" data-size="48.49" style="top:1189.5px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/metals-daily/init-metals-daily-en.js?v=20261031_1"></script>
+</body></html>

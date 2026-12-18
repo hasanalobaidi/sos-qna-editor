@@ -1,0 +1,104 @@
+{
+  "name": "infographic-weather-morning",
+  "displayNameAr": "الطقس الصباحي",
+  "displayName": "الطقس الصباحي",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/الطقس/الطقس الصباحي - انفو Folder/الطقس الصباحي - info .idml",
+  "fields": {
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "doha_high": {
+      "type": "text",
+      "label": "الدوحة — العظمى",
+      "default": "",
+      "multiline": false
+    },
+    "doha_low": {
+      "type": "text",
+      "label": "الدوحة — الصغرى",
+      "default": "",
+      "multiline": false
+    },
+    "ruwais_high": {
+      "type": "text",
+      "label": "الرويس — العظمى",
+      "default": "",
+      "multiline": false
+    },
+    "ruwais_low": {
+      "type": "text",
+      "label": "الرويس — الصغرى",
+      "default": "",
+      "multiline": false
+    },
+    "khor_high": {
+      "type": "text",
+      "label": "الخور — العظمى",
+      "default": "",
+      "multiline": false
+    },
+    "khor_low": {
+      "type": "text",
+      "label": "الخور — الصغرى",
+      "default": "",
+      "multiline": false
+    },
+    "wakra_high": {
+      "type": "text",
+      "label": "الوكرة — العظمى",
+      "default": "",
+      "multiline": false
+    },
+    "wakra_low": {
+      "type": "text",
+      "label": "الوكرة — الصغرى",
+      "default": "",
+      "multiline": false
+    },
+    "mesaieed_high": {
+      "type": "text",
+      "label": "مسيعيد — العظمى",
+      "default": "",
+      "multiline": false
+    },
+    "mesaieed_low": {
+      "type": "text",
+      "label": "مسيعيد — الصغرى",
+      "default": "",
+      "multiline": false
+    },
+    "dukhan_high": {
+      "type": "text",
+      "label": "دخان — العظمى",
+      "default": "",
+      "multiline": false
+    },
+    "dukhan_low": {
+      "type": "text",
+      "label": "دخان — الصغرى",
+      "default": "",
+      "multiline": false
+    },
+    "abusamra_high": {
+      "type": "text",
+      "label": "أبو سمرة — العظمى",
+      "default": "",
+      "multiline": false
+    },
+    "abusamra_low": {
+      "type": "text",
+      "label": "أبو سمرة — الصغرى",
+      "default": "",
+      "multiline": false
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+ "id": "body-p18",
+ "area": "body",
+ "nameAr": "صورة دائرية بين 4 تصريحات على خلفية بيج",
+ "groups": [
+  "statements"
+ ],
+ "band": [
+  447,
+  897
+ ],
+ "sourcePage": 3,
+ "decor": "/sos-qna-editor/public/infographic-parts/body/body-p18/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "body_p1_title",
+   "label": "اللقب",
+   "default": "اللقب",
+   "box": [
+    412.42,
+    705.44,
+    255.17,
+    31.87
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.56,
+   "lines": 1
+  },
+  {
+   "key": "body_p1_name",
+   "label": "الاسم",
+   "default": "الاسم الاسم الاسم الاسم الاسم",
+   "box": [
+    412.42,
+    736.81,
+    255.17,
+    31.86
+   ],
+   "font": "bold",
+   "size": 19.362,
+   "lead": 38.454,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 20.59,
+   "lines": 1,
+   "group": "body_p1_title"
+  },
+  {
+   "key": "body_p1_role",
+   "label": "المنصب",
+   "default": "المنصب المنصب المنصب المنصب\nالمنصب المنصب المنصب المنصب",
+   "box": [
+    416.98,
+    768.67,
+    246.05,
+    54.67
+   ],
+   "font": "regular",
+   "size": 19.362,
+   "lead": 23.2,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 20.63,
+   "lines": 2,
+   "group": "body_p1_title"
+  },
+  {
+   "key": "body_text1",
+   "label": "التصريح 1",
+   "default": "العنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2\n العنوان 2 العنوان 2",
+   "box": [
+    728.41,
+    548.58,
+    245.39,
+    124.68
+   ],
+   "font": "regular",
+   "size": 22.835,
+   "lead": 27.4,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 23.22,
+   "lines": 4,
+   "shapes": [
+    {
+     "box": [
+      707.5,
+      529.5,
+      335.5,
+      160.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p18/shape-body_text1-1.png?v=bd763e2e",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "body_text2",
+   "label": "التصريح 2",
+   "default": "العنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2\n العنوان 2 العنوان 2",
+   "box": [
+    56.79,
+    548.58,
+    245.39,
+    124.68
+   ],
+   "font": "regular",
+   "size": 22.835,
+   "lead": 27.4,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 23.22,
+   "lines": 4,
+   "shapes": [
+    {
+     "box": [
+      36.0,
+      529.5,
+      335.0,
+      160.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p18/shape-body_text2-1.png?v=44e4d40e",
+     "z": 2,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "body_text3",
+   "label": "التصريح 3",
+   "default": "العنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2\n العنوان 2 العنوان 2",
+   "box": [
+    728.41,
+    732.91,
+    245.39,
+    124.68
+   ],
+   "font": "regular",
+   "size": 22.835,
+   "lead": 27.4,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 23.19,
+   "lines": 4,
+   "shapes": [
+    {
+     "box": [
+      707.5,
+      714.0,
+      335.5,
+      160.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p18/shape-body_text3-1.png?v=7800c0ad",
+     "z": 3,
+     "link": "idml-group"
+    }
+   ]
+  },
+  {
+   "key": "body_text4",
+   "label": "التصريح 4",
+   "default": "العنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2 \nالعنوان 2 العنوان 2 العنوان 2\n العنوان 2 العنوان 2",
+   "box": [
+    56.79,
+    732.91,
+    245.39,
+    124.68
+   ],
+   "font": "regular",
+   "size": 22.835,
+   "lead": 27.4,
+   "color": "#000000",
+   "align": "right",
+   "firstBase": 23.19,
+   "lines": 4,
+   "shapes": [
+    {
+     "box": [
+      36.0,
+      714.0,
+      335.0,
+      160.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/body/body-p18/shape-body_text4-1.png?v=28f9bf9b",
+     "z": 4,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "key": "body_p1_photo",
+   "label": "الصورة الشخصية",
+   "kind": "portrait",
+   "box": [
+    453.7,
+    470.5,
+    626.3,
+    693.3
+   ],
+   "circle": [
+    428.7,
+    459.8,
+    651.3,
+    682.4
+   ],
+   "unit": [
+    "body_p1_title",
+    "body_p1_name",
+    "body_p1_role"
+   ],
+   "circleOnly": true
+  }
+ ],
+ "objects": [],
+ "objectsSplit": true
+}

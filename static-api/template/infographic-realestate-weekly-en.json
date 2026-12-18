@@ -1,0 +1,88 @@
+{
+  "name": "infographic-realestate-weekly-en",
+  "displayNameAr": "التداولات العقارية الأسبوعية (إنجليزي)",
+  "displayName": "Weekly Real Estate Transactions (EN)",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/اسبوعي/التداولات العقارية الأسبوعية/english/source-html (Claude, 15 Dec 2026: Nano Banana 3 LTR photo + the Arabic plate mirrored)",
+  "dataSource": "The Arabic «التداولات العقارية الأسبوعية» copy (export snapshot / English view) — translated by realestate-weekly-en/build-realestate-weekly-en-fields.js",
+  "fields": {
+    "week_range": {
+      "type": "text",
+      "label": "Week (Sunday – Thursday)",
+      "default": "",
+      "multiline": false
+    },
+    "total_value": {
+      "type": "text",
+      "label": "Trading value (QR million)",
+      "default": "",
+      "multiline": false
+    },
+    "total_deals": {
+      "type": "text",
+      "label": "Real estate deals during the week",
+      "default": "",
+      "multiline": false
+    },
+    "top_value_municipality": {
+      "type": "text",
+      "label": "Top municipality by value (name)",
+      "default": "",
+      "multiline": false
+    },
+    "top_value_amount": {
+      "type": "text",
+      "label": "Its trading value (QR million)",
+      "default": "",
+      "multiline": false
+    },
+    "top_deals_municipality": {
+      "type": "text",
+      "label": "Top municipality by deals (name)",
+      "default": "",
+      "multiline": false
+    },
+    "top_deals_count": {
+      "type": "text",
+      "label": "Its deals",
+      "default": "",
+      "multiline": false
+    },
+    "vacant_land": {
+      "type": "text",
+      "label": "Vacant land plots",
+      "default": "",
+      "multiline": false
+    },
+    "residence": {
+      "type": "text",
+      "label": "Residences",
+      "default": "",
+      "multiline": false
+    },
+    "mixed_building": {
+      "type": "text",
+      "label": "Mixed buildings",
+      "default": "",
+      "multiline": false
+    },
+    "mixed_building_type": {
+      "type": "text",
+      "label": "Building type (mixed / residential / commercial / mixed-use)",
+      "default": "",
+      "multiline": false
+    },
+    "residential_units": {
+      "type": "text",
+      "label": "Residential units",
+      "default": "",
+      "multiline": false
+    }
+  }
+}

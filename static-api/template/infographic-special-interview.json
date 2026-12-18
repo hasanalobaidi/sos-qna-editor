@@ -1,0 +1,95 @@
+{
+  "name": "infographic-special-interview",
+  "displayName": "Special Interview",
+  "displayNameAr": "حوار خاص",
+  "category": "infographics",
+  "section": "عام",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "صورة المتحدث",
+      "default": ""
+    },
+    "flagsImage": {
+      "type": "image",
+      "label": "الصورة الثانية (اختيارية)",
+      "default": ""
+    },
+    "speakerCategory": {
+      "label": "الصفة / الجهة",
+      "default": "الصفة الصفة الصفة الصفة الصفة",
+      "type": "text",
+      "multiline": true
+    },
+    "headline": {
+      "label": "العنوان الرئيسي",
+      "default": "العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي",
+      "type": "text",
+      "multiline": true
+    },
+    "highlightQuote": {
+      "label": "التصريح الأول",
+      "default": "التصريح الأول التصريح الأول التصريح الأول التصريح الأول التصريح الأول",
+      "type": "text",
+      "multiline": true
+    },
+    "speakerTitle": {
+      "label": "اللقب",
+      "default": "اللقب",
+      "type": "text",
+      "multiline": true
+    },
+    "speakerName": {
+      "label": "اسم المتحدث",
+      "default": "الاسم الاسم الاسم",
+      "type": "text",
+      "multiline": true
+    },
+    "speakerRole": {
+      "label": "المنصب",
+      "default": "المنصب المنصب المنصب المنصب",
+      "type": "text",
+      "multiline": true
+    },
+    "card1": {
+      "label": "التصريح الثاني",
+      "default": "التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني",
+      "type": "text",
+      "multiline": true
+    },
+    "card2": {
+      "label": "التصريح الثالث",
+      "default": "التصريح الثالث التصريح الثالث التصريح الثالث التصريح الثالث",
+      "type": "text",
+      "multiline": true
+    },
+    "card3": {
+      "label": "أعلى يمين — الزيارة الحالية",
+      "default": "التصريح الرابع\nالتصريح الرابع\nالتصريح الرابع",
+      "type": "text",
+      "multiline": true
+    },
+    "card4": {
+      "label": "أعلى يسار — العلاقات",
+      "default": "التصريح الخامس\nالتصريح الخامس\nالتصريح الخامس",
+      "type": "text",
+      "multiline": true
+    },
+    "card5": {
+      "label": "أسفل يمين — الزيارة",
+      "default": "التصريح السادس\nالتصريح السادس\nالتصريح السادس\nالتصريح السادس\nالتصريح السادس",
+      "type": "text",
+      "multiline": true
+    },
+    "card6": {
+      "label": "أسفل يسار — الاجتماعات",
+      "default": "التصريح السابع\nالتصريح السابع\nالتصريح السابع\nالتصريح السابع\nالتصريح السابع",
+      "type": "text",
+      "multiline": true
+    }
+  }
+}

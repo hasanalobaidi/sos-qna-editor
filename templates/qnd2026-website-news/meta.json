@@ -1,0 +1,75 @@
+{
+  "name": "qnd2026-website-news",
+  "displayName": "National Day — Website Template (General)",
+  "displayNameAr": "اليوم الوطني — قالب الموقع (عام)",
+  "variant": "generated",
+  "canvas": {
+    "width": 1200,
+    "height": 900
+  },
+  "background": "background.png",
+  "languages": {
+    "en": {
+      "background": "background-en.png"
+    },
+    "fr": {
+      "background": "background-fr.png"
+    },
+    "de": {
+      "background": "background-de.png"
+    },
+    "es": {
+      "background": "background-es.png"
+    },
+    "ru": {
+      "background": "background-en.png"
+    }
+  },
+  "fields": {},
+  "source": {
+    "workspaceWidth": 1200,
+    "workspaceHeight": 900,
+    "layers": [
+      {
+        "id": "qnd-web-photo-frame",
+        "type": "frame",
+        "name": "إطار الصورة",
+        "x": 95,
+        "y": 212,
+        "width": 1055,
+        "height": 648,
+        "originalWidth": 1055,
+        "originalHeight": 648,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "frameRadius": 0,
+        "frameShape": "rect",
+        "borderWidth": 3,
+        "borderColor": "#8A1538",
+        "bgColor": "#E4E2D6",
+        "fitMode": "cover",
+        "zIndex": 2,
+        "templateRole": "image-slot",
+        "fieldName": "image",
+        "src": "/sos-qna-editor/public/images/new-post-template-photo-placeholder.png"
+      }
+    ]
+  },
+  "status": "published",
+  "categoryGroup": "qnd-2026",
+  "categoryAr": "اليوم الوطني 2026",
+  "categoryEn": "Qatar National Day 2026",
+  "createdAt": "2026-12-11T15:45:00.000Z",
+  "updatedAt": "2026-12-11T15:45:00.000Z",
+  "statusChangedAt": "2026-12-11T15:45:00.000Z",
+  "websiteTemplate": true,
+  "autoFitFrame": {
+    "x": 95,
+    "y": 212,
+    "width": 1055,
+    "height": 648
+  },
+  "assetVersion": "20261211_v314160"
+}

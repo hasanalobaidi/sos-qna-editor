@@ -1,0 +1,75 @@
+{
+  "name": "infographic-metals-daily-en",
+  "displayNameAr": "أسعار المعادن اليوم (إنجليزي)",
+  "displayName": "Metal Prices Daily (EN)",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/أسعــار المعــــادن اليـــــوم/english/أسعار المعادن يومي info.idml",
+  "fields": {
+    "date": {
+      "type": "auto-date",
+      "label": "Date",
+      "default": "",
+      "multiline": false
+    },
+    "buy1": {
+      "type": "text",
+      "label": "Gold — Buying Price",
+      "default": "0000.00000",
+      "multiline": false
+    },
+    "sell1": {
+      "type": "text",
+      "label": "Gold — Selling Price",
+      "default": "0000.00000",
+      "multiline": false
+    },
+    "change1": {
+      "type": "text",
+      "label": "Gold — Change Rate",
+      "default": "0.00",
+      "multiline": false
+    },
+    "buy2": {
+      "type": "text",
+      "label": "Silver — Buying Price",
+      "default": "00.00000",
+      "multiline": false
+    },
+    "sell2": {
+      "type": "text",
+      "label": "Silver — Selling Price",
+      "default": "00.00000",
+      "multiline": false
+    },
+    "change2": {
+      "type": "text",
+      "label": "Silver — Change Rate",
+      "default": "0.00",
+      "multiline": false
+    },
+    "buy0": {
+      "type": "text",
+      "label": "Platinum — Buying Price",
+      "default": "0000.00000",
+      "multiline": false
+    },
+    "sell0": {
+      "type": "text",
+      "label": "Platinum — Selling Price",
+      "default": "0000.00000",
+      "multiline": false
+    },
+    "change0": {
+      "type": "text",
+      "label": "Platinum — Change Rate",
+      "default": "0.00",
+      "multiline": false
+    }
+  }
+}

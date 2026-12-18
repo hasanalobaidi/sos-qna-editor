@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QNA New Templates 51</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #d9d9d9;
+  }
+  .canvas-bg {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1350px;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+  .canvas-bg-sec {
+    display: none;
+  }
+  .canvas.secondary-page .canvas-bg-main {
+    display: none;
+  }
+  .canvas.secondary-page .canvas-bg-sec {
+    display: block;
+  }
+  .photo-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: var(--photo-height, 655px);
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 70px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 70px), transparent 100%);
+  }
+  .photo-wrap.no-image {
+    height: 810px;
+    outline: 2px dashed rgba(122, 31, 61, 0.28);
+    outline-offset: -2px;
+    cursor: pointer;
+  }
+  .photo-wrap.no-image .user-photo {
+    height: auto;
+    object-fit: contain;
+    object-position: 50% 0;
+  }
+  .canvas.is-rendering .photo-wrap.no-image {
+    background: transparent;
+    outline: 0;
+    cursor: default;
+  }
+  .user-photo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-x, 50%) var(--image-y, 0%);
+    display: block;
+    user-select: none;
+  }
+  .photo-wrap.logo-mode {
+    top: 87.75px !important;
+    height: 577.5px !important;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+  }
+  .photo-wrap.logo-mode .user-photo {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+  .canvas:not(.section-gray) .photo-wrap.logo-mode .user-photo {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    object-fit: fill !important;
+    object-position: center top !important;
+    transform: none !important;
+  }
+  .canvas.section-gray .photo-wrap.logo-mode {
+    top: 140px !important;
+    height: 595px !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%) !important;
+  }
+  .canvas.section-gray .photo-wrap.logo-mode::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(95, 95, 95, 0.10);
+    pointer-events: none;
+  }
+  .canvas.section-gray .photo-wrap.logo-mode .user-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+  .canvas.section-gray.logo-white .qna-logo,
+  .canvas.section-gray.logo-gray .qna-logo {
+    --qna-logo-left: 890px;
+    --qna-logo-top: 38px;
+    --qna-logo-width: 110px;
+    --qna-logo-height: 99px;
+  }
+  .placeholder {
+    color: #111111;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: 48px;
+    padding: 24px 48px;
+    background: rgba(221, 255, 228, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(143, 216, 157, 0.72);
+    border-radius: 80px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .headline {
+    position: absolute;
+    left: 72.944px;
+    top: var(--headline-top, 758.709px);
+    width: 935.501px;
+    height: var(--headline-height, 369.291px);
+    z-index: 10;
+    box-sizing: border-box;
+    padding: 16px 38px 18px;
+    border-radius: 25px;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0, transparent 9%, transparent 91%, rgba(0, 0, 0, 0.25) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0, transparent 18%, transparent 78%, rgba(0, 0, 0, 0.18) 100%),
+      var(--filenamebox-color, #84273d);
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-weight: 300;
+    font-size: var(--headline-font-size, 52px);
+    line-height: 1.6;
+    color: #ffffff;
+    text-shadow: 0 5px 5px rgba(0, 0, 0, 0.75);
+    direction: var(--content-dir, rtl);
+    display: flex;
+    align-items: center;
+  }
+  .headline-text {
+    display: block;
+    width: 100%;
+    transform: translateY(calc(-11px + var(--headline-y-offset, 0px)));
+  }
+  .headline-text.is-preview {
+    opacity: 0.78;
+  }
+  .canvas.is-rendering .headline-text.is-preview {
+    visibility: hidden;
+  }
+  .headline-line {
+    display: block;
+    width: 100%;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: justify;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+  }
+  .headline-line.is-ltr,
+  .canvas.content-ltr .headline-line {
+    text-align: left !important;
+    text-align-last: left !important;
+    text-justify: auto !important;
+    word-spacing: normal !important;
+  }
+  .headline-line.is-last {
+    text-align: var(--content-align-edge, right);
+    text-align-last: var(--content-align-edge, right);
+  }
+  .headline-line.is-ltr.is-last,
+  .canvas.content-ltr .headline-line.is-last {
+    text-align: left !important;
+    text-align-last: left !important;
+  }
+  .section-tag {
+    position: absolute;
+    left: 0;
+    top: 25.716px;
+    width: 227.783px;
+    height: 74.057px;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+  }
+  .qna-logo {
+    position: absolute;
+    /* The QNA mark sits in the top corner opposite the reading direction: top
+       right for Arabic, top left for English. --qna-logo-left still carries the
+       Arabic position (and the gray-section overrides below still set it), so
+       the Arabic layout is untouched; --qna-logo-inline-start is what moves. */
+    left: var(--qna-logo-inline-start, var(--qna-logo-left, 890.101px));
+    top: var(--qna-logo-top, 55.822px);
+    width: var(--qna-logo-width, 107.4px);
+    height: var(--qna-logo-height, 96.214px);
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    transform: translateX(var(--qna-logo-x-offset, 0px));
+  }
+  .qna-logo-white {
+    display: none;
+  }
+  .qna-logo-gray {
+    display: none;
+  }
+  .canvas.logo-white .qna-logo-anabi {
+    display: none;
+  }
+  .canvas.logo-white .qna-logo-white {
+    display: block;
+  }
+  /* Gray QNA logo (رمادي): white logo recolored to 80% black — gray section only */
+  .canvas.logo-gray .qna-logo-anabi,
+  .canvas.logo-gray .qna-logo-white {
+    display: none;
+  }
+  .canvas.logo-gray .qna-logo-gray {
+    display: block;
+  }
+  .canvas[data-qna-logo-hidden="1"] .qna-logo {
+    display: none !important;
+  }
+  .t2-background {
+    position: absolute;
+    /* The badge hugs the reading edge of the post. In Arabic that is the right
+       side; in English the anchors swap so it hugs the left, mirroring the
+       headline block below it. Both values default to the Arabic layout. */
+    right: var(--t2-anchor-right, 117.857px);
+    left: var(--t2-anchor-left, auto);
+    top: var(--t2-top, 692px);
+    width: fit-content;
+    min-width: 100px;
+    max-width: 860px;
+    height: 66.709px;
+    z-index: 10;
+    box-sizing: border-box;
+    padding: 0 30px;
+    border-radius: 29px 29px 0 0;
+    background: var(--t2-background-color, #f4eeee);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .t2-text {
+    display: inline-block;
+    transform: translateY(calc(var(--t2-y-offset, 0px) + 5px));
+    color: var(--t2-text-color, #7a1f3d);
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: var(--t2-font-size, 45px);
+    font-weight: normal;
+    line-height: 1;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+  }
+  .date-box {
+    position: absolute;
+    /* Arabic: bottom left, at 111px. English: mirrored to the bottom right, at
+       the same 783px inset from the opposite edge (1080 - 111 - 186). */
+    left: var(--date-box-left, 111px);
+    top: var(--date-top, 1126.332px);
+    width: 186px;
+    height: 31.668px;
+    z-index: 10;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px 5px 15px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    overflow: hidden;
+    background: var(--datebox-color, #621527);
+    color: #ffffff;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+  }
+  /* Secondary Page Layout (even pages) */
+  .canvas.secondary-page .headline,
+  .canvas.secondary-page .t2-background {
+    display: none !important;
+  }
+  .canvas.secondary-page .date-box {
+    /* Not mirrored in English, on purpose. This pill is already on the right and
+       the secondary footer occupies the left side, so mirroring it would drop it
+       on top of the footer. The !important also shields it from the main page's
+       --date-box-left override. */
+    left: 829.653px !important;
+    top: 1264px !important;
+    border-top-left-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+    border-bottom-left-radius: 14px !important;
+    border-bottom-right-radius: 14px !important;
+  }
+  .canvas.secondary-page #whiteBackground {
+    display: none !important;
+  }
+  .canvas.section-gray #whiteBackground {
+    display: none !important;
+  }
+  .canvas.secondary-page .photo-wrap {
+    top: var(--secondary-photo-top, 371.25px) !important;
+    height: var(--secondary-photo-height, 607.5px) !important;
+    background: transparent !important;
+  }
+  .canvas.secondary-page .user-photo {
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: 50% 50% !important;
+    transform: none !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%) !important;
+  }
+</style>
+<link rel="stylesheet" href="/sos-qna-editor/templates/new-templates-51/secondary-footer-protection.css?v=31235">
+<link rel="stylesheet" href="/sos-qna-editor/templates/new-templates-51/secondary-date-windows.css?v=31236">
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg canvas-bg-main" src="/sos-qna-editor/templates/new-templates-51/assets/51_main_bg.png?v=20261101_footer_19" alt="">
+    <img class="canvas-bg canvas-bg-sec" src="/sos-qna-editor/templates/new-templates-51/assets/51_sec_bg.png?v=20261101_footer_19" alt="">
+    <div class="white-background" id="whiteBackground" style="display: none; position: absolute; left: 0; top: 0; width: 1080px; height: 766px; background: url('/sos-qna-editor/templates/new-templates-51/assets/whitebackground.png?v=20260713_restore_whitebackground_1') top left / 100% 100% no-repeat; z-index: 1; pointer-events: none;"></div>
+    <div class="photo-wrap no-image" id="photoWrap">
+      <img class="user-photo" id="userPhoto" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="Place one or more images">ضع صورة واحدة أو أكثر</div>
+    </div>
+    <img class="qna-logo qna-logo-anabi" src="/sos-qna-editor/templates/new-templates-51/assets/qna-logo-anabi.png" alt="">
+    <img class="qna-logo qna-logo-white" src="/sos-qna-editor/templates/new-templates-51/assets/qna-logo-white.png" alt="">
+    <img class="qna-logo qna-logo-gray" src="/sos-qna-editor/templates/new-templates-51/assets/qna-logo-gray.png?v=20260715_gray_qna_logo_1" alt="">
+    <div class="t2-background" id="t2Background"><span class="t2-text"></span></div>
+    <div class="headline" id="headline"><span class="headline-text" id="headlineText"></span></div>
+    <div class="date-box" id="dateBox"></div>
+  </div>
+
+  <script>window.QNA = {};</script>
+  <script src="/sos-qna-editor/public/js/is-ltr-content.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/get-content-direction-vars.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-content-direction-to-document.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-background-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/foreign-languages/get-foreign-subtitle-default.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/public/js/foreign-languages/get-foreign-headline-preview-text.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/public/js/foreign-languages/get-foreign-image-placeholder-prompt.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/public/js/apply-image-placeholder-language.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/public/js/set-template-content-language.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/public/js/justify-line-with-word-spacing.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-t2-anchor-direction.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/get-t2-default-text.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-preview-placeholder-language.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-mirrored-date-pill.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/watch-section-for-mirroring.js?v=20260719_content_lang_1"></script>
+  <!-- fit-date-text.js is NOT loaded: it has never existed in this repository. The call in
+       set-date.js is guarded by a typeof check, so the template has always worked without it -
+       what it produced was a 404 on every render. If English dates are ever seen clipped in the
+       date pill, this is why: the fitting that comment describes has never actually run. -->
+  <script src="/sos-qna-editor/templates/new-templates-51/js/is-gray-section.js?v=20260713_colored_logo_bottom_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/is-colored-51-section.js?v=20261115_v31443"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-gray-secondary-background.js?v=20260713_gray_secondary_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-gray-section-state.js?v=20260715_gray_qna_logo_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-section.js?v=20261115_v31443"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/wrap-text-lines.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/justify-line-with-kashidas.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-image.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-t2.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-headline-box-layout.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/get-headline-preview-text.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-headline.js?v=20260728_v154"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-date.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-headline-size.js?v=20260701_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/get-headline-platform-offset.js?v=20260715_server_headline_offset_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-headline-y-offset.js?v=20260710_headline_y_offset_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-photo-frame.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-photo-height.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-image-position.js?v=20260708_secondary_width_fit_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-image-x-position.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-pic-scale.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-t2-size.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-render-mode.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-logo-variant.js?v=20260715_gray_qna_logo_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-qna-logo-x-offset.js?v=20260726_qna_logo_x_offset_dir_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-qna-logo-hide.js?v=20261116_v31450"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/get-colored-51-logo-white-background-height.js?v=20260713_colored_logo_white_bg_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-logo-mode.js?v=20260713_restore_whitebackground_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/get-t2-platform-offset.js?v=20260715_server_t2_offset_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-t2-y-offset.js?v=20260707_pc_t2_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-t2-hide.js?v=20260628_2"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-secondary-footer-protection.js?v=31235"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-secondary-page.js?v=20261115_v31443"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/set-all.js?v=20260710_headline_y_offset_1"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/ready.js?v=20261115_v31445"></script>
+  <script src="/sos-qna-editor/templates/new-templates-51/js/apply-query-params.js?v=20260710_headline_y_offset_1"></script>
+  <script>window.QNA.watchSectionForMirroring();</script>
+  <script src="/sos-qna-editor/public/js/install-date-text-fitter.js?v=20260719_content_lang_1"></script>
+  <script>window.QNA.installDateTextFitter();</script>
+<script src="/sos-qna-editor/public/js/post-51-date/get-secondary-date-text-offset.js?v=31236"></script>
+<script src="/sos-qna-editor/public/js/post-51-date/apply-secondary-date-platform-offset.js?v=31236"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "infographic-stock-opening-story-en",
+  "displayNameAr": "افتتاحية البورصة - ستوري (إنجليزي)",
+  "displayName": "Stock Opening - Story (EN)",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": { "width": 1080, "height": 1920 },
+  "artworkSource": "Infographics/الثوابت/اليومي/افتتاحية البورصة/English/story size/story size data off english افتتاحية البورصة.jpg",
+  "fields": {
+    "date": { "type": "auto-date", "label": "Date", "default": "", "multiline": false },
+    "direction": { "type": "text", "label": "Movement (Gains / Loses)", "default": "Gains", "multiline": false },
+    "change": { "type": "text", "label": "Points", "default": "00.00", "multiline": false },
+    "index": { "type": "text", "label": "General Index Level", "default": "00000", "multiline": false },
+    "sector0": { "type": "text", "label": "Transportation %", "default": "0.00 %", "multiline": false },
+    "sector1": { "type": "text", "label": "Industry %", "default": "0.00 %", "multiline": false },
+    "sector2": { "type": "text", "label": "Real Estate %", "default": "0.00 %", "multiline": false },
+    "sector3": { "type": "text", "label": "Consumer Goods & Services %", "default": "0.00 %", "multiline": false },
+    "sector4": { "type": "text", "label": "Banking & Financial Services %", "default": "0.00 %", "multiline": false },
+    "sector5": { "type": "text", "label": "Insurance %", "default": "0.00 %", "multiline": false },
+    "sector6": { "type": "text", "label": "Communications %", "default": "0.00 %", "multiline": false }
+  }
+}

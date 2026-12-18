@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QNA Post Template</title>
+<style>
+  /* Fonts are served by the local server at /fonts/<file> */
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  /* The canvas — exact PSD size, 1:1 px mapping */
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* Background frame extracted from the PSD — contains brand chrome (logo, footer, gradients) */
+  .canvas-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+  }
+
+  /* User photo — fixed top edge, fixed width; height is adjustable.
+     Diagonal rounded corners per PSD: top-left + bottom-right curved,
+     top-right + bottom-left square. Small white stroke around the frame. */
+  .photo-wrap {
+    position: absolute;
+    left: var(--photo-left, 17px);
+    top: 179px;                                /* fixed upper edge */
+    width: var(--photo-width, 1045px);         /* fixed-width base, scalable like bot PIC resize */
+    height: var(--photo-height, 655px);        /* adjustable height (default = PSD value) */
+    /* TL  TR  BR  BL  →  diagonal rounded (TL + BR only) */
+    border-radius: 48px 0 48px 0;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid #ffffff;
+    border-radius: inherit;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .photo-wrap img.user-photo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-x, 50%) var(--image-y, 0%);
+    display: block;
+    user-select: none;
+    z-index: 1;
+  }
+  .photo-wrap.no-image {
+    background: linear-gradient(135deg, #f4f4f4 0%, #e8e8e8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-family: sans-serif;
+    font-size: 28px;
+  }
+  .placeholder {
+    color: #b8b8b8;
+    font-family: -apple-system, sans-serif;
+    font-size: 26px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+
+  /* Headline — FileNameBox: centered wide text area, 1000x153
+     Font: Regular (per PSD's DINNextLTW23-Regular spec) */
+  .headline {
+    position: absolute;
+    left: 40px;
+    top: var(--headline-top, 892px);
+    width: 1000px;
+    height: 153px;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-weight: 300;
+    font-size: var(--headline-font-size, 54px); /* 13pt default maps to ~54 CSS px here. */
+    line-height: 1.6;
+    color: #ffffff;
+    text-shadow: 0 5px 0 rgba(0, 0, 0, 0.92);
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    z-index: 3;
+  }
+
+  /* Date — DateBox: (773, 1265) 175x26 */
+  .date {
+    position: absolute;
+    left: 777px;
+    top: 1263px;
+    width: 166px;
+    height: 27px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-size: 19px;
+    line-height: 27px;
+    color: #ffffff;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg" src="/sos-qna-editor/templates/post/background.png" alt="">
+
+    <div class="photo-wrap" id="photoWrap">
+      <img class="user-photo" id="userPhoto" src="" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder">📷  Drop a photo here</div>
+    </div>
+
+    <div class="headline" id="headline">سبيس إكس تطلق مجموعة جديدة من أقمار "ستارلينك" إلى الفضاء</div>
+
+    <div class="date" id="date">الإثنين 27 أبريل 2026</div>
+  </div>
+
+  <script>
+    // Expose API for both the editor preview (iframe) and Puppeteer renderer
+    window.QNA = {
+      setImage(dataUrlOrPath) {
+        const photo = document.getElementById('userPhoto');
+        const ph = document.getElementById('placeholder');
+        if (!dataUrlOrPath) {
+          photo.style.display = 'none';
+          photo.removeAttribute('src');
+          if (ph) ph.style.display = '';
+          return;
+        }
+        photo.onload = function() {
+          const currentY = photo.style.getPropertyValue('--image-y') || '0%';
+          if (window.QNA.setImagePosition) {
+            window.QNA.setImagePosition(currentY);
+          }
+        };
+        photo.src = dataUrlOrPath;
+        photo.style.display = '';
+        if (ph) ph.style.display = 'none';
+      },
+      setHeadline(text) {
+        window.QNA.currentHeadlineText = text || '';
+        document.getElementById('headline').textContent = text || '';
+      },
+      setDate(text) {
+        document.getElementById('date').textContent = text || '';
+      },
+      setHeadlineSize(pt) {
+        const headline = document.getElementById('headline');
+        if (!headline) return;
+        const value = parseFloat(pt);
+        const safe = Math.max(11, Math.min(15, isNaN(value) ? 13 : value));
+        headline.style.setProperty('--headline-font-size', (54 * (safe / 13)) + 'px');
+      },
+      // Adjust photo frame height (top edge + width stay fixed)
+      setPhotoFrame(heightPx, scalePercent, gapPx) {
+        const wrap = document.getElementById('photoWrap');
+        const headline = document.getElementById('headline');
+        if (!wrap) return;
+        const h = parseInt(heightPx, 10);
+        const scale = Math.max(0.1, (parseFloat(scalePercent) || 100) / 100);
+        const gap = Math.max(0, parseInt(gapPx, 10) || 50);
+        const width = Math.round(1045 * scale);
+        const left = Math.round((1080 - width) / 2);
+        if (isNaN(h) || h <= 0) {
+          wrap.style.removeProperty('--photo-height');
+          wrap.style.removeProperty('--photo-width');
+          wrap.style.removeProperty('--photo-left');
+          if (headline) headline.style.removeProperty('--headline-top');
+        } else {
+          const scaledHeight = Math.round(h * scale);
+          wrap.style.setProperty('--photo-height', scaledHeight + 'px');
+          wrap.style.setProperty('--photo-width', width + 'px');
+          wrap.style.setProperty('--photo-left', left + 'px');
+          if (headline) headline.style.setProperty('--headline-top', (179 + scaledHeight + gap) + 'px');
+        }
+      },
+      setPhotoHeight(px) {
+        this.setPhotoFrame(px, 100);
+      },
+      setImagePosition(yPercent) {
+        const wrap = document.getElementById('photoWrap');
+        const photo = document.getElementById('userPhoto');
+        const y = Math.max(0, Math.min(100, parseFloat(yPercent)));
+        const pct = (isNaN(y) ? 50 : y) + '%';
+        if (wrap) wrap.style.setProperty('--image-y', pct);
+        if (photo) {
+          photo.style.setProperty('--image-y', pct);
+          const xPct = photo.style.getPropertyValue('--image-x') || '50%';
+          photo.style.objectPosition = `${xPct} ${pct}`;
+          
+          const frameW = wrap ? wrap.clientWidth : 1045;
+          const frameH = wrap ? wrap.clientHeight : 655;
+          const imgW = photo.naturalWidth || 1;
+          const imgH = photo.naturalHeight || 1;
+          if (frameW / frameH <= imgW / imgH) {
+            const transY = -y * 4;
+            photo.style.transform = `translateY(${transY}px)`;
+          } else {
+            photo.style.transform = '';
+          }
+        }
+      },
+      setImageXPosition(xPercent) {
+        const wrap = document.getElementById('photoWrap');
+        const photo = document.getElementById('userPhoto');
+        const x = Math.max(0, Math.min(100, parseFloat(xPercent)));
+        const pct = (isNaN(x) ? 50 : x) + '%';
+        if (wrap) wrap.style.setProperty('--image-x', pct);
+        if (photo) {
+          photo.style.setProperty('--image-x', pct);
+          const yPct = photo.style.getPropertyValue('--image-y') || '0%';
+          photo.style.objectPosition = `${pct} ${yPct}`;
+        }
+      },
+      // Hide all placeholder UI for clean export
+      setRenderMode(on) {
+        const ph = document.getElementById('placeholder');
+        if (ph) ph.style.display = on ? 'none' : '';
+        // Also hide the photo-wrap entirely if there's no image, so the export looks like the PSD
+        const photo = document.getElementById('userPhoto');
+        const wrap = document.getElementById('photoWrap');
+        if (on && (!photo.src || photo.style.display === 'none')) {
+          wrap.style.background = 'transparent';
+        }
+      },
+      // Set everything at once — used by Puppeteer
+      setAll(data) {
+        if ('image' in data) this.setImage(data.image);
+        if ('headline' in data) this.setHeadline(data.headline);
+        if ('date' in data) this.setDate(data.date);
+        if ('photoHeight' in data || 'picScale' in data || 'textGap' in data) this.setPhotoFrame(data.photoHeight, data.picScale || 100, data.textGap || 50);
+        if ('imageY' in data) this.setImagePosition(data.imageY);
+        if ('imageX' in data) this.setImageXPosition(data.imageX);
+        if ('textSize' in data) this.setHeadlineSize(data.textSize);
+        if ('renderMode' in data) this.setRenderMode(data.renderMode);
+      },
+      // Wait until the user photo and the background are both decoded
+      async ready() {
+        const imgs = Array.from(document.images).filter(img => img.src);
+        await Promise.all(imgs.map(img => {
+          if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+          return new Promise(res => {
+            img.addEventListener('load', res, { once: true });
+            img.addEventListener('error', res, { once: true });
+          });
+        }));
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+      }
+    };
+
+    // Read query string params for static rendering (Puppeteer can also use setAll)
+    const params = new URLSearchParams(location.search);
+    if (params.has('headline')) window.QNA.setHeadline(params.get('headline'));
+    if (params.has('date')) window.QNA.setDate(params.get('date'));
+    if (params.has('image')) window.QNA.setImage(params.get('image'));
+    if (params.has('photoHeight') || params.has('picScale') || params.has('textGap')) window.QNA.setPhotoFrame(params.get('photoHeight'), params.get('picScale') || 100, params.get('textGap') || 50);
+    if (params.has('imageY')) window.QNA.setImagePosition(params.get('imageY'));
+    if (params.has('imageX')) window.QNA.setImageXPosition(params.get('imageX'));
+    if (params.has('textSize')) window.QNA.setHeadlineSize(params.get('textSize'));
+    if (params.has('renderMode')) window.QNA.setRenderMode(params.get('renderMode') === '1');
+  </script>
+  <script src="/sos-qna-editor/public/js/is-ltr-content.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/get-content-direction-vars.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-content-direction-to-document.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-background-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-image-placeholder-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/set-template-content-language.js?v=20260719_content_lang_1"></script>
+  <script>
+    // Direction is pure CSS custom properties here - this template's text is
+    // centered, so nothing needs re-measuring after the switch.
+    window.QNA.setContentLanguage(
+      new URLSearchParams(location.search).get('contentLang') || 'ar'
+    );
+  </script>
+  <script src="/sos-qna-editor/public/js/install-date-text-fitter.js?v=20260719_content_lang_1"></script>
+  <script>window.QNA.installDateTextFitter();</script>
+</body>
+</html>

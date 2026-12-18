@@ -1,0 +1,29 @@
+/* v3.10.99 — «⚙️ خيارات» menu per «عام» text box (replaces the v3.10.98 switch). Anabi #8A1538. */
+.qna-tbm{float:inline-end;display:flex;align-items:center;gap:6px;margin:10px 0 0;margin-inline-start:8px;position:relative;z-index:1}
+.qna-tbm__toggle{padding:2px 10px;border:1px solid #d8b7c3;border-radius:999px;background:#fff;color:#8A1538;font:inherit;font-size:12px;font-weight:bold;line-height:1.6;cursor:pointer}
+.qna-tbm__toggle:hover,.qna-tbm__toggle[aria-expanded="true"]{border-color:#8A1538;background:#fdf3f6}
+.qna-tbm__badge{padding:1px 8px;border-radius:999px;background:#f3e6ea;color:#8A1538;font-size:11px;font-weight:bold;line-height:1.6}
+.qna-tbm__badge.is-hidden{background:#8A1538;color:#fff}
+.qna-tbm__panel{margin:6px 0 4px;padding:8px 10px;border:1px dashed #d8b7c3;border-radius:8px;background:#fdf8fa}
+.qna-tbm__panel[hidden]{display:none}
+.qna-tbm__row{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px;color:#8A1538}
+.qna-tbm__row>label,.qna-tbm__row>span:first-child{min-width:120px;white-space:nowrap;font-weight:normal;margin:0}
+.qna-tbm__row input[type=range]{flex:1}
+.qna-tbm__out{min-width:52px;color:#555;direction:ltr;text-align:left}
+.qna-tbm__vis{padding:2px 12px;border:1px solid #8A1538;border-radius:999px;background:#fff;color:#8A1538;font:inherit;font-size:12px;font-weight:bold;cursor:pointer}
+.qna-tbm__vis.is-hidden{background:#8A1538;color:#fff}
+.qna-tbm__extra .infographic-text-controls{margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important}
+.qna-tbm__foot{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qna-tbm__reset{white-space:nowrap;flex:none;padding:2px 10px;border:1px solid #8A1538;border-radius:6px;background:#fff;color:#8A1538;font:inherit;font-size:12px;cursor:pointer}
+.qna-tbm__reset:hover{background:#8A1538;color:#fff}
+.qna-tbm__hint{font-size:11px;color:#777}
+.qna-text-label-hidden{opacity:.75}
+.qna-text-input-hidden{opacity:.45;text-decoration:line-through}
+/* v3.11.00 — one framed box per text field: title + «خيارات» + text + its menu */
+.qna-tbm-field{margin:10px 0;padding:8px 10px 10px;border:1px solid #d8b7c3;border-radius:10px;background:#fff}
+.qna-tbm-field>label{margin-top:4px!important}
+.qna-tbm-field .qna-tbm{margin-top:2px}
+.qna-tbm-field:has(> .qna-text-input-hidden){border-style:dashed;background:#faf7f8}
+/* v3.11.07 — a number's title inside the number's frame, under the number */
+.qna-tbm-field__member{margin-top:10px;padding-top:4px;border-top:1px dashed #e3cdd5}
+.qna-tbm-field__member>label{margin-top:6px!important}

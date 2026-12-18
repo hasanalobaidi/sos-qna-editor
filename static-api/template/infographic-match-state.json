@@ -1,0 +1,180 @@
+{
+  "name": "infographic-match-state",
+  "displayName": "Match Start / End",
+  "displayNameAr": "بداية ونهاية المباراة",
+  "category": "infographics",
+  "section": "رياضة",
+  "competition": "دوري نجوم بنك الدوحة",
+  "competitionFolder": "الدوري القطري",
+  "stadiumFolder": "قطر",
+  "canvas": {
+    "width": 1080,
+    "height": 1080
+  },
+  "geometry": {
+    "note": "Measured two ways and cross-checked: the image diff of «بداية المباراة.png» against its sample, and the layer boxes in «start and end match doha bank.psd» (3000x3000, scale 2.7778). They agreed to within a pixel. Do not re-derive by eye.",
+    "crestCenterX": {
+      "left": 379.0,
+      "right": 701.0
+    },
+    "nameCenterX": {
+      "left": 378.2,
+      "right": 700.4
+    },
+    "nameCenterY": 644.0,
+    "crests": {
+      "alwakrah": {
+        "width": 87.8,
+        "height": 113.0,
+        "centerY": 525.6
+      },
+      "qatarsc": {
+        "width": 88.9,
+        "height": 134.3,
+        "centerY": 522.9
+      },
+      "alrayyan": {
+        "width": 106.6,
+        "height": 124.9,
+        "centerY": 526.9
+      },
+      "lusail": {
+        "width": 105.5,
+        "height": 105.5,
+        "centerY": 518.9
+      },
+      "algharafa": {
+        "width": 117.0,
+        "height": 136.1,
+        "centerY": 522.7
+      },
+      "alduhail": {
+        "width": 108.4,
+        "height": 134.3,
+        "centerY": 526.5
+      },
+      "alsailiya": {
+        "width": 148.7,
+        "height": 149.3,
+        "centerY": 523.3,
+        "note": "was 167.0x167.4 (scale 3.281), out of step with the other eleven at 2.922; brought onto the common scale 2026-09-21"
+      },
+      "alsadd": {
+        "width": 103.7,
+        "height": 160.9,
+        "centerY": 516.6,
+        "note": "ink box includes the two stars above the crest, so the body centre sits 7.9px below the image centre; centerY compensates for that"
+      },
+      "alahli": {
+        "width": 100.1,
+        "height": 113.0,
+        "centerY": 521.6
+      },
+      "alshahania": {
+        "width": 67.7,
+        "height": 166.3,
+        "centerY": 523.4,
+        "note": "PSD placed it at 535.3, 11.9px below the other clubs (average 523.4); aligned with the group 2026-09-21"
+      },
+      "alarabi": {
+        "width": 115.2,
+        "height": 115.2,
+        "centerY": 523.8
+      },
+      "alshamal": {
+        "width": 112.3,
+        "height": 112.0,
+        "centerY": 522.2
+      }
+    },
+    "stadium": {
+      "centerX": 545.4,
+      "baseLineY": 906.0,
+      "nameCenter": {
+        "x": 540.3,
+        "y": 806.5
+      },
+      "anchorNote": "Drawings are BOTTOM-anchored: heights run 48.6 to 74.5 while the bases align. Place by baseLineY, never by a centre, or a short stadium floats."
+    },
+    "score": {
+      "note": "Two layouts, each measured from its OWN sample - never reuse one for the other. «centered»: a digit either side of a colon between the crests (بداية الشوط الثاني), maroon. «outer»: a digit OUTSIDE each crest, no colon (نهاية المباراة), navy. ⚠️ digitCenterY/colonCenter.y are CSS BOX centres, not ink centres. A digit's ink centre sits 0.1105 x fontSize BELOW its box centre and a colon's 0.2016 x fontSize below (measured headless, 2026-09-20), so the box is placed that much above the ink position taken from the sample. Sample ink: centred digit 65px tall, outer digit 62px, colon 45px. Re-measure if a size changes.",
+      "centered": {
+        "digitCenterX": {
+          "right": 601.5,
+          "left": 480.5
+        },
+        "digitCenterY": 654.5,
+        "colonCenter": {
+          "x": 541.0,
+          "y": 655.3
+        },
+        "color": "#87103C",
+        "fontSize": 95,
+        "colonFontSize": 93
+      },
+      "outer": {
+        "digitCenterX": {
+          "right": 839.0,
+          "left": 234.0
+        },
+        "digitCenterY": 518.4,
+        "color": "#0D2C4E",
+        "fontSize": 91
+      }
+    },
+    "crestNote": "Per-club sizes and vertical centres measured from the PSD. السد is adjusted: its ink box includes the two stars, which pushed the visible crest low. Centring the whole box is wrong for any crest with detached elements above or below the main mark."
+  },
+  "states": [
+    {
+      "id": "match-start",
+      "titleAr": "بداية المباراة",
+      "background": "bg-match-start.png",
+      "score": "none"
+    },
+    {
+      "id": "second-half-start",
+      "titleAr": "بداية الشوط الثاني",
+      "background": "bg-second-half-start.png",
+      "score": "centered"
+    },
+    {
+      "id": "match-end",
+      "titleAr": "نهاية المباراة",
+      "background": "bg-match-end.png",
+      "score": "outer"
+    }
+  ],
+  "statesNote": "نهاية الشوط الأول is the only state still pending a background. The title is baked into each background, so it needs its own. Its score layout is expected to match «centered» (like بداية الشوط الثاني) - confirm against its sample before assuming.",
+  "fields": {
+    "state": {
+      "type": "match-state",
+      "label": "حالة المباراة",
+      "default": "match-start"
+    },
+    "homeClub": {
+      "type": "club",
+      "label": "الفريق (يمين)",
+      "default": ""
+    },
+    "awayClub": {
+      "type": "club",
+      "label": "الفريق (يسار)",
+      "default": ""
+    },
+    "stadium": {
+      "type": "stadium",
+      "label": "الملعب",
+      "default": ""
+    },
+    "homeScore": {
+      "type": "number",
+      "label": "هدف الفريق (يمين)",
+      "default": ""
+    },
+    "awayScore": {
+      "type": "number",
+      "label": "هدف الفريق (يسار)",
+      "default": ""
+    }
+  }
+}

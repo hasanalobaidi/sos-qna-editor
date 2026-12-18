@@ -1,0 +1,42 @@
+{
+  "region": "السعودية",
+  "regionId": "saudi-arabia",
+  "note": "Venue photographs for «خليجي 27»، cut out and trimmed to their opaque ink box, so a file's pixel size IS its source size. width/height are the canvas units at 1080x1080 that the file renders at. Like the Qatari line drawings these are BOTTOM-anchored — heights differ while the bases sit on one line — so place by baseLineY, never by a centre. baseLineY/centerX were fitted by compositing the cut-out over «بداية المباراة background.jpg» and minimising the difference against «بداية المباراة sample.jpg» (best fit 213x109 at left=431 top=813). An entry may be NAME ONLY (file: null, pendingDrawing: true) while its cut-out is outstanding.",
+  "baseLineY": 922.0,
+  "centerX": 537.5,
+  "nameRightX": 657.65,
+  "nameBaselineY": 972.0,
+  "stadiums": [
+    {
+      "id": "king-abdullah-sports-city",
+      "nameAr": "استاد مدينة الملك عبدالله الرياضية",
+      "aliases": [
+        "مدينة الملك عبدالله الرياضية",
+        "الجوهرة المشعة",
+        "الإنماء",
+        "King Abdullah Sports City"
+      ],
+      "file": "مدينة الملك عبدالله الرياضية.png",
+      "width": 213.0,
+      "height": 109.0,
+      "sourceWidth": 1226,
+      "sourceHeight": 624
+    },
+    {
+      "id": "prince-abdullah-al-faisal",
+      "nameAr": "استاد مدينة الأمير عبدالله الفيصل الرياضية",
+      "aliases": [
+        "استاد الأمير عبدالله الفيصل",
+        "الأمير عبدالله الفيصل",
+        "مدينة الأمير عبدالله الفيصل الرياضية",
+        "Prince Abdullah Al-Faisal"
+      ],
+      "file": "استاد الأمير عبدالله الفيصل.png",
+      "width": 230.57,
+      "height": 96.42,
+      "note": "Cut-out supplied by Hasan 2026-09-23 (Infographics/رياضة/خليجي 27/staduims/), replaced the same day with his updated image (a higher view showing the pitch), trimmed to its opaque ink box (alpha > 16) = 1363x570. Size and place are Hasan's own layout (page 2 of «بداية ونهاية المباراة خليجي 27sample .idml»): 230.57 x 96.42; its centerX/baseLineY and the whole, uncropped trophy that goes with it are in the template's meta.json (geometry.stadium.byVenue / geometry.trophy.byVenue).",
+      "sourceWidth": 1363,
+      "sourceHeight": 570
+    }
+  ]
+}

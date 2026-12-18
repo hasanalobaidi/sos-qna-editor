@@ -1,0 +1,66 @@
+{
+  "id": "infographic-gulf-cup-standings",
+  "name": "infographic-gulf-cup-standings",
+  "displayName": "Gulf Cup 27 Standings",
+  "displayNameAr": "ترتيب المجموعتين بعد نهاية الجولة",
+  "category": "infographics",
+  "section": "رياضة",
+  "competition": "خليجي 27",
+  "competitionFolder": "خليجي 27",
+  "canvas": { "width": 1080, "height": 1350 },
+  "geometry": {
+    "note": "Measured from InDesign IDML (ترتيب المجموعة بعد نهاية الجولة.idml). Canvas 1080x1350. Pitch 65.85px per row.",
+    "group1": {
+      "rowFirstCenterY": 530.8,
+      "rowPitch": 65.85,
+      "rowCount": 4
+    },
+    "group2": {
+      "rowFirstCenterY": 961.0,
+      "rowPitch": 65.85,
+      "rowCount": 4
+    },
+    "flag": {
+      "left": 895.8,
+      "width": 50.2,
+      "height": 37.7
+    },
+    "teamName": {
+      "right": 880.1,
+      "left": 725.9,
+      "width": 154.2
+    },
+    "columns": {
+      "played": 689.1,
+      "won": 619.2,
+      "drawn": 549.8,
+      "lost": 479.9,
+      "forGoals": 410.7,
+      "against": 340.8,
+      "goalDiff": 269.6,
+      "points": 181.3
+    },
+    "subtitle": {
+      "centerX": 540.0,
+      "centerY": 303.0
+    }
+  },
+  "fields": {
+    "round": {
+      "type": "number",
+      "label": "رقم الجولة",
+      "min": 1,
+      "default": "1"
+    },
+    "subtitle": {
+      "type": "text",
+      "label": "النص الفرعي",
+      "default": "بعد انتهاء الجولة (1)"
+    },
+    "standings": {
+      "type": "gulf-standings-table",
+      "label": "جدول المجموعتين",
+      "default": ""
+    }
+  }
+}

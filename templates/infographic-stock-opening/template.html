@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-stock-opening"><head><meta charset="utf-8"><title>infographic-stock-opening</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «افتتاحية البورصة» — rebuilt from the InDesign artwork
+   (Infographics/الثوابت/افتتاحية البورصة/افتتاحية البورصة - انفو.idml).
+   Page 1080x1350 pt, so 1pt = 1px and every frame keeps the artwork's own
+   coordinates. The static plate — logos, headline, the six teal rules, the
+   fixed labels and the footer — is the artwork's own data-off export, so only
+   the daily figures and the arrow are drawn here. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-stock-opening/assets/background.png') center/100% 100% no-repeat;color:#fff}
+.so-med{font-family:dinm}
+.so-bold{font-family:din;font-weight:700}
+.so-gold{color:#b79d6f}
+.so-white{color:#ffffff}
+.so-name{justify-content:flex-start;text-align:right;line-height:1.17;font-size:31.69px}
+.so-pct{justify-content:center;text-align:center}
+/* The chevron art is not centred inside its PNG (opaque 76..580 of 729), so the
+   down state must pivot on the ink, not on the box, or the flipped arrow lands on
+   the index number. 45.06% is the ink's own centre inside the 324px box. */
+#stockArrow{transform-origin:50% 45.06%}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label so-white" data-field="date" data-size="31.69" style="left:145px;top:280.5px;width:790px;height:55px"></div>
+
+<div class="layer label so-med so-white" data-field="direction" data-size="46" style="left:646px;top:418px;width:301.4px;height:72px"></div>
+<div class="layer label so-med so-gold" data-field="change" data-size="62" style="left:646px;top:478.5px;width:301.4px;height:94px"></div>
+<img class="layer" id="stockArrow" src="/sos-qna-editor/templates/infographic-stock-opening/assets/arrow.png" alt="" style="left:714px;top:623.5px;width:160px;height:324px;object-fit:contain">
+<div class="layer label so-med so-gold" data-field="index" data-size="73" style="left:646px;top:877.5px;width:301.4px;height:109px"></div>
+
+<div class="layer label so-med so-pct so-gold" data-row="1" data-field="sector0" data-field-managed="1" data-size="36" style="left:76.7px;top:408px;width:159.8px;height:59px"></div>
+<div class="layer label so-bold so-name so-gold" data-row="1" style="left:283.8px;top:397px;width:274.2px;height:80px"></div>
+
+<div class="layer label so-med so-pct so-gold" data-row="2" data-field="sector1" data-field-managed="1" data-size="36" style="left:76.7px;top:512.5px;width:159.8px;height:59px"></div>
+<div class="layer label so-bold so-name so-gold" data-row="2" style="left:283.8px;top:500.5px;width:274.2px;height:80px"></div>
+
+<div class="layer label so-med so-pct so-gold" data-row="3" data-field="sector2" data-field-managed="1" data-size="36" style="left:76.7px;top:612.5px;width:159.8px;height:59px"></div>
+<div class="layer label so-bold so-name so-gold" data-row="3" style="left:283.8px;top:601.5px;width:274.2px;height:80px"></div>
+
+<div class="layer label so-med so-pct so-gold" data-row="4" data-field="sector3" data-field-managed="1" data-size="36" style="left:76.7px;top:715.5px;width:159.8px;height:59px"></div>
+<div class="layer label so-bold so-name so-gold" data-row="4" style="left:283.8px;top:702.5px;width:274.2px;height:80px"></div>
+
+<div class="layer label so-med so-pct so-gold" data-row="5" data-field="sector4" data-field-managed="1" data-size="36" style="left:76.7px;top:826.5px;width:159.8px;height:59px"></div>
+<div class="layer label so-bold so-name so-gold" data-row="5" style="left:283.8px;top:813.5px;width:274.2px;height:80px"></div>
+
+<div class="layer label so-med so-pct so-gold" data-row="6" data-field="sector5" data-field-managed="1" data-size="36" style="left:76.7px;top:940.5px;width:159.8px;height:59px"></div>
+<div class="layer label so-bold so-name so-gold" data-row="6" style="left:283.8px;top:925px;width:274.2px;height:80px"></div>
+
+<div class="layer label so-med so-pct so-gold" data-row="7" data-field="sector6" data-field-managed="1" data-size="36" style="left:76.7px;top:1040.5px;width:159.8px;height:59px"></div>
+<div class="layer label so-bold so-name so-gold" data-row="7" style="left:283.8px;top:1028px;width:274.2px;height:80px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-stock-opening.js?v=20261017_arabic_order_1"></script>
+</body></html>

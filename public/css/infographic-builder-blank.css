@@ -1,0 +1,7 @@
+/* v3.11.18 — «⬜ فارغ» tile in the builder part chooser */
+.infographic-builder-blank-tile__frame {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; aspect-ratio: 1080 / 450; border-radius: 6px;
+  border: 1.5px dashed #c9c9d3; background: #ffffff; color: #9a9aa6; font-size: 13px;
+}
+.infographic-builder-blank-tile.is-active .infographic-builder-blank-tile__frame { border-color: #8A1538; color: #8A1538; }

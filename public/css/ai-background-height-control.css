@@ -1,0 +1,9 @@
+/* Keep image height visually separate from the scene adjustment sliders. */
+.ai-bg-gen .ai-bg-gen__slider:has(> #aiBgBand) {
+  box-sizing: border-box;
+  padding: 14px 12px;
+  margin: 6px 0 12px;
+  border: 1px solid #8A153850;
+  border-radius: 12px;
+  background: #8A15380D;
+}

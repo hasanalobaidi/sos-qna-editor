@@ -1,0 +1,7 @@
+/* v3.11.20 — direct canvas editing of the «عام» builder (editor page side) */
+.qna-canvas-picked { animation: qnaCanvasPicked 1.6s ease-out; }
+@keyframes qnaCanvasPicked { 0%, 40% { box-shadow: 0 0 0 3px #8A1538; } 100% { box-shadow: 0 0 0 0 rgba(138, 21, 56, 0); } }
+.qna-builder-hidden-objects { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 8px 10px;
+  border: 1px dashed #8A1538; border-radius: 10px; background: #fbf4f6; color: #8A1538; font-size: 14px; }
+.qna-builder-hidden-objects button { border: 1px solid #8A1538; background: #fff; color: #8A1538; border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; }
+.qna-builder-hidden-objects button:hover { background: #8A1538; color: #fff; }

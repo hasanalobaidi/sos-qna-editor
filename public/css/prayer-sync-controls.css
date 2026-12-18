@@ -1,0 +1,107 @@
+/* «مواقيت الصلاة» sync card in the right panel — QNA editor anabi / grey theme. */
+.prayer-sync-card {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 16px 14px 14px;
+  background: #ffffff;
+  border: 1px solid var(--line, #e3e3e8);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(122, 31, 61, 0.06);
+  overflow: hidden;
+}
+.prayer-sync-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8A1538 0%, #670D28 100%);
+}
+.prayer-sync-title {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--qna-maroon, #7a1f3d);
+  font-size: 14px;
+  font-weight: 700;
+}
+.prayer-sync-card .prayer-sync-date {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid var(--line-strong, #cfcfd6);
+  border-radius: 10px;
+  background: #fafafa;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text, #1d1d24);
+}
+.prayer-sync-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.prayer-sync-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+.prayer-sync-btn:active { transform: translateY(0); }
+.prayer-sync-btn:focus-visible { outline: none; box-shadow: 0 0 0 3.5px rgba(122, 31, 61, 0.25); }
+.prayer-sync-btn-anabi {
+  background: linear-gradient(135deg, #8A1538 0%, #670D28 100%);
+  box-shadow: 0 4px 14px rgba(138, 21, 56, 0.3);
+}
+.prayer-sync-btn-anabi:hover {
+  background: linear-gradient(135deg, #A01942 0%, #7C1030 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(138, 21, 56, 0.4);
+}
+.prayer-sync-btn-grey {
+  background: linear-gradient(135deg, #4e525a 0%, #3f4249 100%);
+  box-shadow: 0 4px 14px rgba(78, 82, 90, 0.3);
+}
+.prayer-sync-btn-grey:hover {
+  background: linear-gradient(135deg, #5c616a 0%, #474b53 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(78, 82, 90, 0.4);
+}
+.prayer-sync-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(122, 31, 61, 0.07);
+  color: var(--qna-maroon, #7a1f3d) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.prayer-sync-source:hover { background: rgba(122, 31, 61, 0.13); }
+.prayer-sync-status {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f4f4f6;
+  border-inline-start: 3px solid #4e525a;
+  color: var(--text-muted, #6b6b76);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+@media (max-width: 360px) {
+  .prayer-sync-actions { grid-template-columns: 1fr; }
+}

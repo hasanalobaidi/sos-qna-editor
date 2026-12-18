@@ -1,0 +1,110 @@
+{
+  "id": "infographic-double-statement",
+  "name": "infographic-double-statement",
+  "displayName": "Two Officials Statement / Dialogue",
+  "displayNameAr": "حوار مسؤولين اثنين",
+  "category": "infographics",
+  "section": "عام",
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "clean",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "image1": {
+      "type": "image",
+      "label": "الصورة الشخصية الأولى (اليمين)",
+      "default": ""
+    },
+    "image2": {
+      "type": "image",
+      "label": "الصورة الشخصية الثانية (اليسار)",
+      "default": ""
+    },
+    "headline": {
+      "label": "العنوان الرئيسي",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي العنوان الرئيسي"
+    },
+    "subheadline": {
+      "label": "العنوان الفرعي (الشريط العنابي)",
+      "type": "text",
+      "multiline": false,
+      "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي"
+    },
+    "speaker1Title": {
+      "label": "لقب المسؤول الأول (يمين)",
+      "type": "text",
+      "multiline": false,
+      "default": "اللقب 1"
+    },
+    "speaker1Name": {
+      "label": "اسم المسؤول الأول (يمين)",
+      "type": "text",
+      "multiline": false,
+      "default": "الاسم الاسم الاسم الاسم الاسم 1"
+    },
+    "speaker1Role": {
+      "label": "منصب المسؤول الأول (يمين)",
+      "type": "text",
+      "multiline": true,
+      "default": "المنصب المنصب المنصب المنصب 1\nالمنصب المنصب المنصب المنصب"
+    },
+    "speaker1Quote1": {
+      "label": "تصريح 1 — المسؤول الأول (يمين)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2"
+    },
+    "speaker1Quote2": {
+      "label": "تصريح 2 — المسؤول الأول (يمين)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3"
+    },
+    "speaker1Quote3": {
+      "label": "تصريح 3 — المسؤول الأول (يمين)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4"
+    },
+    "speaker2Title": {
+      "label": "لقب المسؤول الثاني (يسار)",
+      "type": "text",
+      "multiline": false,
+      "default": "اللقب 2"
+    },
+    "speaker2Name": {
+      "label": "اسم المسؤول الثاني (يسار)",
+      "type": "text",
+      "multiline": false,
+      "default": "الاسم الاسم الاسم الاسم الاسم 2"
+    },
+    "speaker2Role": {
+      "label": "منصب المسؤول الثاني (يسار)",
+      "type": "text",
+      "multiline": true,
+      "default": "المنصب المنصب المنصب المنصب2\nالمنصب المنصب المنصب المنصب"
+    },
+    "speaker2Quote1": {
+      "label": "تصريح 1 — المسؤول الثاني (يسار)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 22 العنوان 22 العنوان 22 العنوان 22 العنوان 22 العنوان 22 العنوان 22 العنوان 22 العنوان 22 العنوان 22 العنوان 22"
+    },
+    "speaker2Quote2": {
+      "label": "تصريح 2 — المسؤول الثاني (يسار)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 33 العنوان 33 العنوان 33 العنوان 33 العنوان 33 العنوان 33 العنوان 33 العنوان 33 العنوان 33 العنوان 33 العنوان 33"
+    },
+    "speaker2Quote3": {
+      "label": "تصريح 3 — المسؤول الثاني (يسار)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 44 العنوان 44 العنوان 44 العنوان 44 العنوان 44 العنوان 44 العنوان 44 العنوان 44 العنوان 44 العنوان 44 العنوان 44"
+    }
+  }
+}
