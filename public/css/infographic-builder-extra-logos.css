@@ -1,0 +1,7 @@
+/* v3.11.49 — «➕ إضافة شعار آخر»: more header logos beside QNA (render-infographic-builder-extra-logos.js) */
+.infographic-builder-extra-logos { margin-top: 6px; }
+.infographic-builder-extra-logos__list { display: flex; flex-direction: column; gap: 8px; }
+.infographic-builder-extra-logos__row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; }
+.infographic-builder-extra-logos__del { border: 0; background: #8A1538; color: #ffffff; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; font-size: 13px; line-height: 1; }
+.infographic-builder-extra-logos__add { align-self: flex-start; border: 1px dashed #8A1538; background: #ffffff; color: #8A1538; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.infographic-builder-extra-logos__add:hover { background: rgba(138, 21, 56, 0.06); }

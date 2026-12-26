@@ -1,0 +1,59 @@
+{
+  "name": "infographic-prayer-times",
+  "displayName": "Prayer Times",
+  "displayNameAr": "مواقيت الصلاة",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "headline": {
+      "type": "text",
+      "label": "العنوان",
+      "default": "مواقيت الصلاة"
+    },
+    "highlightQuote": {
+      "type": "text",
+      "label": "نص الحديث",
+      "multiline": true,
+      "default": "عن عبد الله بن بسر رضي الله عنه، أن رجلاً قال: يا رسول الله،\nإن شرائع الإسلام قد كثرت عليّ، فأخبرني بشيء أتشبث به،\nفقال: «لا يزال لسانك رطبًا من ذكر الله تعالى»\nرواه الترمذي وحسّنه"
+    },
+    "speakerRole": {
+      "type": "auto-date",
+      "label": "التاريخ — غدًا بتوقيت قطر (تلقائي)",
+      "default": ""
+    },
+    "card1": {
+      "type": "time",
+      "label": "الفجر",
+      "default": ""
+    },
+    "card2": {
+      "type": "time",
+      "label": "الشروق",
+      "default": ""
+    },
+    "card3": {
+      "type": "time",
+      "label": "الظهر",
+      "default": ""
+    },
+    "card4": {
+      "type": "time",
+      "label": "العصر",
+      "default": ""
+    },
+    "card5": {
+      "type": "time",
+      "label": "المغرب",
+      "default": ""
+    },
+    "card6": {
+      "type": "time",
+      "label": "العشاء",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,74 @@
+/* Shared horizontal new-day separator bar across /archive, /infographics-archive, and /video-archive (12:00 AM Doha boundary) */
+.qna-archive-day-separator {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  display: flex;
+  align-items: safe center;
+  gap: 16px;
+  margin-block: 18px 6px;
+  padding-block: 4px;
+  user-select: none;
+}
+
+.qna-archive-day-separator:first-child {
+  margin-block-start: 2px;
+}
+
+.qna-archive-day-separator__line {
+  flex: 1 1 24px;
+  min-inline-size: 16px;
+  block-size: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(138, 21, 56, 0.18) 0%,
+    rgba(138, 21, 56, 0.9) 35%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(138, 21, 56, 0.9) 65%,
+    rgba(138, 21, 56, 0.18) 100%
+  );
+}
+
+.qna-archive-day-separator__badge {
+  display: inline-flex;
+  align-items: safe center;
+  gap: 8px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: 7px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8A1538 0%, #5e0e26 100%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+  font-family: 'DINNextArabic-Bold', 'DINNextArabic-Regular', 'din', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.15px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(138, 21, 56, 0.22);
+}
+
+.qna-archive-day-separator__icon {
+  font-size: 15px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.qna-archive-day-separator__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .qna-archive-day-separator {
+    gap: 10px;
+    margin-block: 14px 4px;
+  }
+
+  .qna-archive-day-separator__badge {
+    font-size: 13.5px;
+    padding-block: 6px;
+    padding-inline: 15px;
+  }
+}

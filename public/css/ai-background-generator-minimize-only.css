@@ -1,0 +1,3 @@
+/* v3.11.32 — Hasan (2026-10-19): the «🪄 توليد صورة الخلفية» window keeps only «—» (minimize); the ✕ is hidden.
+   Esc and a click outside still minimize it (keep-ai-background-generator-window.js). */
+#aiBackgroundGenerator .ai-bg-gen__close:not(.ai-bg-gen__minimize) { display: none !important; }

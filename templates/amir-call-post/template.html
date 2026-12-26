@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QNA Amir Phone Call Template — اتصال الأمير</title>
+<style>
+  @font-face {
+    font-family: 'DINNextArabic-Regular';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Medium';
+    src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf') format('truetype'),
+         url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_medium.ttf') format('truetype'),
+         url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'DINNextArabic-Bold';
+    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .canvas-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+  }
+
+  /* Editable image window — PSD 'pic' shape: 51,205 · 365x435.
+     The white outline + drop shadow live in the background, so this is the inner window only. */
+  .photo-wrap {
+    position: absolute;
+    left: var(--photo-left, 51px);
+    top: var(--photo-top, 205px);
+    width: var(--photo-width, 365px);
+    height: var(--photo-height, 435px);
+    border-radius: 0px 32px 0px 32px;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  /* TRUE COVER at 100%: the image always fills the 365x435 window with no white gaps.
+     object-fit: cover scales it so BOTH axes reach the frame and crops whichever one
+     overflows — a wide photo loses its sides, a tall photo loses top and bottom.
+     The previous rule (height: 100%; width: auto) only fitted by height, so a narrow
+     portrait left white bars down both sides.
+     object-position pans along whichever axis is actually cropped; the other axis has
+     nothing to move, so its slider is disabled in the editor. */
+  .photo-wrap img.user-photo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-pos-x, 50%) var(--image-pos-y, 50%);
+    transform: scale(var(--image-scale, 1));
+    transform-origin: var(--image-pos-x, 50%) var(--image-pos-y, 50%);
+    display: block;
+    user-select: none;
+    z-index: 1;
+  }
+
+  /* إظهار الصورة كاملة — the whole picture fits inside the fixed 365x435 frame
+     instead of filling it by height and cropping the sides. */
+  /* إظهار الصورة كاملة — whole picture inside the window, nothing cropped */
+  .photo-wrap.fit-contain img.user-photo {
+    object-fit: contain;
+  }
+
+  .photo-wrap.no-image {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-family: 'DINNextArabic-Regular', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 26px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    text-align: center;
+  }
+
+  /* Caller lines under the image — PSD group 'المتصل الاخر', ALL centred on x = 233.5.
+     The boxes are deliberately wider than the text needs (0 + 467/2 = 233.5). With
+     white-space: nowrap a line wider than its box overflows toward the RTL end instead of
+     staying centred, which pinned the three lines to a common RIGHT edge and made the
+     longest one look shifted. A generous box keeps every line centred on the same axis. */
+  .caller-line {
+    position: absolute;
+    left: 0px;
+    width: 467px;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    z-index: 3;
+    transform: translateX(var(--caller-x-offset, 0px));
+  }
+
+  /* ONE LINE ALWAYS — a wrapped title would collide with the line below it */
+  .t1 {
+    white-space: nowrap;
+    top: 690px;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: 26.9px;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  /* ONE LINE ALWAYS — see .t1 */
+  .t2 {
+    white-space: nowrap;
+    top: 730px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-weight: normal;
+    font-size: 26.9px;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  /* `white-space: pre` honours ENTER-created line breaks (up to two lines) but never
+     auto-wraps, so the layout only ever changes on purpose. */
+  .t3 {
+    white-space: pre;
+    top: 786.5px;
+    font-family: 'DINNextArabic-Medium', sans-serif;
+    font-weight: normal;
+    font-size: 19.6px;
+    line-height: 1.2;
+    color: #f0d7a8;
+  }
+
+  /* Main text — PSD 'FileNameBox', vertically centred inside the white card (41,903 → 1040,1183).
+     The flex box ONLY centres; it must contain exactly one child. The anabi <span>s live inside
+     .headline-text, because direct children of a flex container each become their own flex item —
+     that would break the paragraph into one column per highlighted run. */
+  .headline-box {
+    position: absolute;
+    left: 70px;
+    top: 937px;
+    width: 940px;
+    height: 220px;
+    /* PROTECTION AREA — the text may never touch or cross the card behind it.
+       The card is 41,903 → 1040,1183; this box is already inset 29px left/right, and the
+       padding keeps 16px clear top and bottom. overflow:hidden is the hard backstop, but
+       it should never trigger: fit-headline-to-box.js shrinks the type until it fits. */
+    box-sizing: border-box;
+    padding: 16px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+
+  .headline {
+    width: 100%;
+    font-family: 'DINNextArabic-Regular', sans-serif;
+    font-size: var(--headline-font-size, 40.9px);
+    /* المسافة بين الأسطر — editor-adjustable. 1.3 is the PSD auto-leading value and the
+       shared default across BOTH call templates. */
+    line-height: var(--headline-line-height, 1.4);
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  /* Words wrapped in ** ** become QNA anabi, matching the per-run colouring in the PSD.
+     Inline so they stay part of the same paragraph flow. */
+  .headline .hl {
+    color: #8a1538;
+    display: inline;
+  }
+
+  .date {
+    position: absolute;
+    left: 800px;
+    /* PSD baseline puts this at 1266; nudged 3px up to 1263 per editor review */
+    top: 1263px;
+    width: 253px;
+    font-family: 'DINNextArabic-Bold', sans-serif;
+    font-size: 21px;
+    line-height: 1.2;
+    color: #ffffff;
+    text-align: center;
+    direction: var(--content-dir, rtl);
+    white-space: nowrap;
+    z-index: 3;
+  }
+
+  /* English / LTR Layout Overrides */
+  html[dir="ltr"] .photo-wrap,
+  body.content-ltr .photo-wrap {
+    left: 664px !important;
+  }
+  html[dir="ltr"] .caller-line,
+  body.content-ltr .caller-line {
+    left: 613px !important;
+  }
+  html[dir="ltr"] .t1,
+  body.content-ltr .t1 {
+    white-space: pre !important;
+    top: 691.33px !important;
+  }
+  html[dir="ltr"] .t2,
+  body.content-ltr .t2 {
+    white-space: pre !important;
+    top: var(--amir-call-en-t2-top, 732.33px) !important;
+  }
+  html[dir="ltr"] .t3,
+  body.content-ltr .t3 {
+    display: none !important;
+  }
+  html[dir="ltr"] .date,
+  body.content-ltr .date {
+    left: 27px !important;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="canvas-bg" src="/sos-qna-editor/templates/amir-call-post/background.png" alt="">
+
+    <div class="photo-wrap no-image" id="photoWrap">
+      <img class="user-photo" id="userPhoto" src="" alt="" style="display:none;">
+      <div class="placeholder" id="placeholder" data-placeholder-en="📷 Click to update the photo">📷 اضغط لتحديث الصورة</div>
+    </div>
+
+    <!-- Caller lines start EMPTY on purpose: the inputs show grey placeholder hints, exactly
+         like نص الاتصال, so an editor cannot publish the sample name by forgetting to change it. -->
+    <div class="caller-line t1" id="t1"></div>
+    <div class="caller-line t2" id="t2"></div>
+    <div class="caller-line t3" id="t3"></div>
+
+    <div class="headline-box"><div class="headline" id="headline"></div></div>
+    <div class="date" id="date">الجمعة 10 يوليو 2026</div>
+  </div>
+
+  <!-- Modular script setters (strictly one function per file) -->
+  <script>window.QNA = {};</script>
+  <script src="/sos-qna-editor/public/js/is-ltr-content.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/get-content-direction-vars.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-content-direction-to-document.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-mirrored-qna-logo.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-background-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/apply-image-placeholder-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/public/js/set-template-content-language.js?v=20260719_content_lang_1"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/join-waw-to-anabi-run.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/format-highlighted-text.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/load-anabi-terms.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/apply-default-anabi-terms.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-image.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-image-fit.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-headline.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/format-caller-title-two-lines.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/wrap-wide-caller-title.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/keep-caller-title-full-size.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/align-caller-baselines.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/fit-caller-lines.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/refit-caller-lines-after-fonts.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/wrap-caller-line-at-limit.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-t1.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-t2.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-t3.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-date.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/fit-headline-to-box.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-line-height.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-caller-x-offset.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-headline-size.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-photo-frame.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-photo-height.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-image-position.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-image-x-position.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-render-mode.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/set-all.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/ready.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/bootstrap-anabi-terms.js"></script>
+  <script src="/sos-qna-editor/templates/amir-call-post/js/apply-query-params.js"></script>
+  <script src="/sos-qna-editor/public/js/install-date-text-fitter.js?v=20260719_content_lang_1"></script>
+  <script>window.QNA.installDateTextFitter();</script>
+</body>
+</html>

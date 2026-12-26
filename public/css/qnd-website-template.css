@@ -1,0 +1,87 @@
+/* v3.14.160 — QND «قوالب الموقع» website templates (qnd2026-website-news / -amir): photo only, no text, no date
+   (Hasan, 2026-12-11: «no text input or edit, no date, very simple»). body.qnd-website-template is set by
+   public/js/qnd-2026/sync-website-template-canvas-size.js only while one of them is in the preview.
+   Kept (Hasan, 2026-12-11): the logos box, «الصور الرسمية» and «👑 الأمير · معاليه · وزير الدفاع».
+   v3.14.163 (Hasan: «add studio design box … merging 2 logos in one image»): «استوديو التصميم» (.logo-editor-section) shown too. */
+body.qnd-website-template #headlineSection,
+body.qnd-website-template #mainDateSection,
+body.qnd-website-template #xPostSection,
+body.qnd-website-template #postPhotoAdvicePanel,
+body.qnd-website-template .magic-qna-section,
+body.qnd-website-template:not(.website-fixed-photo) .image-section-frame .photo-height-row,
+body.qnd-website-template .image-section-frame .photo-height-row:not([data-template-control="image-scale"]),
+body.qnd-website-template .image-section-frame .image-display-options-section,
+body.qnd-website-template:not(.website-fixed-photo) .preview-slider-x-container,
+body.qnd-website-template .preview-slider-height-container,
+body.qnd-website-template:not(.website-fixed-photo) .preview-slider-y-container {
+  display: none !important;
+}
+
+/* «👑 الأمير · معاليه · وزير الدفاع» box (editor.css shows it per template): on both website templates too. */
+/* v3.14.167 (Carbon review): scoped to body.qnd-website-template too, so a stale data-template never forces it open. */
+body.qnd-website-template[data-template="qnd2026-website-news"] #unAmeerOfficialPhotoSection,
+body.qnd-website-template[data-template="qnd2026-website-amir"] #unAmeerOfficialPhotoSection {
+  display: block !important;
+}
+
+/* v3.14.161 (Hasan, 2026-12-11: «let the web templates preview show them as full not cropped or cut»): the template
+   picker's cards and its full preview are cut to the tall 4:5 post shape (object-fit: cover). The 1200x900 website
+   templates show the whole 4:3 picture instead, centred on their own beige. Exact template ids only. */
+.qna-post-tile[data-template-id="qnd2026-website-news"] .qna-post-tile-preview { background: #F0F0E6; }
+.qna-post-tile[data-template-id="qnd2026-website-amir"] .qna-post-tile-preview { background: #8A1538; }
+.qna-post-tile[data-template-id="qnd2026-website-news"] .qna-post-tile-bg,
+.qna-post-tile[data-template-id="qnd2026-website-amir"] .qna-post-tile-bg,
+.qna-post-full-preview-img[src*="/template-previews/qnd2026-website-news.png"],
+.qna-post-full-preview-img[src*="/template-previews/qnd2026-website-amir.png"] {
+  object-fit: contain;
+}
+.qna-post-tile[data-template-id="qnd2026-website-news"]:hover .qna-post-tile-bg,
+.qna-post-tile[data-template-id="qnd2026-website-amir"]:hover .qna-post-tile-bg {
+  transform: none;
+}
+
+/* «قوالب الموقع» (Hasan, 2026-12-20): the normal website templates. Portraits box on the two photo templates only. */
+body.qnd-website-template[data-template="website-general"] #unAmeerOfficialPhotoSection,
+body.qnd-website-template[data-template="website-amir"] #unAmeerOfficialPhotoSection {
+  display: block !important;
+}
+.qna-post-tile[data-template-id="website-general"] .qna-post-tile-preview,
+.qna-post-tile[data-template-id="website-amir"] .qna-post-tile-preview,
+.qna-post-tile[data-template-id="website-amir-call"] .qna-post-tile-preview,
+.qna-post-tile[data-template-id="website-pm-call"] .qna-post-tile-preview,
+.qna-post-tile[data-template-id="website-flags"] .qna-post-tile-preview { background: #E9E9E9; }
+.qna-post-tile[data-template-id="website-general"] .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-amir"] .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-amir-call"] .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-pm-call"] .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-flags"] .qna-post-tile-bg,
+.qna-post-full-preview-img[src*="/template-previews/website-general.png"],
+.qna-post-full-preview-img[src*="/template-previews/website-amir.png"],
+.qna-post-full-preview-img[src*="/template-previews/website-amir-call.png"],
+.qna-post-full-preview-img[src*="/template-previews/website-pm-call.png"],
+.qna-post-full-preview-img[src*="/template-previews/website-flags.png"] {
+  object-fit: contain;
+}
+.qna-post-tile[data-template-id="website-general"]:hover .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-amir"]:hover .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-amir-call"]:hover .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-pm-call"]:hover .qna-post-tile-bg,
+.qna-post-tile[data-template-id="website-flags"]:hover .qna-post-tile-bg {
+  transform: none;
+}
+
+/* «اتجاه الصور» (v3.14.269, Hasan 2026-12-25): right to left by default, a button for left to right. Phone calls + flags only. */
+#websiteSidesRow { display: none; }
+body.qnd-website-template[data-template="website-amir-call"] #websiteSidesRow,
+body.qnd-website-template[data-template="website-pm-call"] #websiteSidesRow,
+body.qnd-website-template[data-template="website-flags"] #websiteSidesRow {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  border: 1px solid var(--qna-maroon); border-radius: 12px; padding: 16px; margin-bottom: 22px; background: rgba(138, 21, 56, 0.02);
+}
+.website-sides-title { font-size: 13px; font-weight: bold; color: var(--qna-maroon); }
+.website-sides-buttons { display: flex; gap: 4px; background: #e4e4e9; padding: 3px; border-radius: 8px; }
+.website-sides-buttons button {
+  padding: 5px 12px; font-size: 12px; font-family: 'DINNextArabic-Bold', sans-serif; white-space: nowrap;
+  border: none; border-radius: 6px; cursor: pointer; background: transparent; color: #555;
+}
+.website-sides-buttons button[aria-pressed="true"] { background: var(--qna-maroon); color: #fff; }

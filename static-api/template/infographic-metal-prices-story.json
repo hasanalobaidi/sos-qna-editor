@@ -1,0 +1,18 @@
+{
+  "name": "infographic-metal-prices-story",
+  "displayNameAr": "أسعار المعادن - ستوري",
+  "displayName": "Metal Prices - Story",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": { "width": 1080, "height": 1920 },
+  "artworkSource": "Infographics/الثوابت/اليومي/أسعار المعادن/story/أسعار المعادن- story.idml",
+  "fields": {
+    "date": { "type": "auto-date", "label": "التاريخ", "default": "", "multiline": false },
+    "buy1": { "type": "text", "label": "الذهب — سعر الشراء", "default": "0000.00000", "multiline": false },
+    "sell1": { "type": "text", "label": "الذهب — سعر البيع", "default": "0000.00000", "multiline": false },
+    "buy0": { "type": "text", "label": "البلاتين — سعر الشراء", "default": "0000.00000", "multiline": false },
+    "sell0": { "type": "text", "label": "البلاتين — سعر البيع", "default": "0000.00000", "multiline": false },
+    "buy2": { "type": "text", "label": "الفضة — سعر الشراء", "default": "00.00000", "multiline": false },
+    "sell2": { "type": "text", "label": "الفضة — سعر البيع", "default": "00.00000", "multiline": false }
+  }
+}

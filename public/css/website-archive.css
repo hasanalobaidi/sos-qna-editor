@@ -1,0 +1,266 @@
+/* v3.14.161 — «ارشيف الموقع / Website Archive» (Hasan, 2026-12-11: «below video archive, white background and Anabi text»).
+   Editor button #btnOpenWebsiteArchivePage (index.html, under «أرشيف الفيديو») + the website mode of the posts archive page
+   (/archive?kind=website, body.website-archive-page). The shared nav button is in archive-nav.css (--website). */
+#btnOpenWebsiteArchivePage,
+.btn-website-archive-white {
+  background: #ffffff !important;
+  color: #8A1538 !important;
+  border: 1px solid rgba(138, 21, 56, 0.45) !important;
+  box-shadow: 0 4px 12px rgba(138, 21, 56, 0.12) !important;
+}
+#btnOpenWebsiteArchivePage:hover,
+.btn-website-archive-white:hover {
+  background: #fbf5f7 !important;
+  color: #8A1538 !important;
+  border-color: #8A1538 !important;
+  box-shadow: 0 6px 16px rgba(138, 21, 56, 0.2) !important;
+}
+/* Website images are 1200x900 (4:3): show the whole picture on the cards, not a crop. */
+body.website-archive-page .card-img {
+  object-fit: contain;
+  background: #ffffff;
+}
+
+/* Website archive page: white background, Anabi text (the posts archive stays dark). */
+body.website-archive-page {
+  background: #ffffff !important;
+  color: #8A1538;
+}
+body.website-archive-page header {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(138, 21, 56, 0.2) !important;
+  box-shadow: none !important;
+}
+body.website-archive-page h1,
+body.website-archive-page #pageTitle {
+  color: #8A1538 !important;
+  background: none !important;
+  -webkit-text-fill-color: #8A1538 !important;
+}
+body.website-archive-page .header-logo {
+  filter: brightness(0) saturate(100%) invert(14%) sepia(62%) saturate(4630%) hue-rotate(327deg) brightness(88%) contrast(98%);
+}
+body.website-archive-page .card {
+  background: #ffffff !important;
+  border: 1px solid rgba(138, 21, 56, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(138, 21, 56, 0.08) !important;
+  color: #8A1538 !important;
+}
+body.website-archive-page .card-content,
+body.website-archive-page .card-title,
+body.website-archive-page .card-meta,
+body.website-archive-page .card-meta span,
+body.website-archive-page .card-content > div:not([class*="badge"]):not([class*="stamp"]),
+body.website-archive-page .empty-state,
+body.website-archive-page .empty-state p {
+  color: #8A1538 !important;
+}
+body.website-archive-page .qna-archive-day-stats__box {
+  background: #ffffff !important;
+  color: #8A1538 !important;
+  border: 1px solid rgba(138, 21, 56, 0.35) !important;
+}
+body.website-archive-page .qna-archive-day-stats__box * { color: #8A1538 !important; }
+body.website-archive-page .qna-archive-day-stats__count { background: #8A1538 !important; color: #ffffff !important; }
+body.website-archive-page .qna-archive-day-stats__count * { color: #ffffff !important; }
+
+/* Hasan, 2026-12-11: «web archive also, fit, full preview size for a clear view» — 4:3 cards that show the whole
+   1200x900 picture, 3 per row (2 / 1 on small screens) so it reads clearly, no hover zoom. */
+body.website-archive-page .grid { grid-template-columns: repeat(3, 1fr) !important; }
+@media (max-width: 1000px) { body.website-archive-page .grid { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 600px) { body.website-archive-page .grid { grid-template-columns: 1fr !important; } }
+body.website-archive-page .card-img-wrapper { padding-top: 75% !important; background: #ffffff !important; }
+body.website-archive-page .card-img { object-fit: contain !important; }
+body.website-archive-page .card:hover .card-img { transform: none !important; }
+
+/* v3.14.170 (Hasan: «a big clear badge with the web post used language») — on each «ارشيف الموقع» card */
+body.website-archive-page .website-lang-badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #8A1538;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+body.website-archive-page .website-lang-badge__code {
+  font-size: 15px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #8A1538;
+  letter-spacing: 0.5px;
+}
+
+/* v3.14.170 (Hasan: «add the user name below each web post preview») — the name was white on the white page */
+body.website-archive-page .card-content { display: flex !important; flex-direction: column !important; }
+body.website-archive-page .card-editor {
+  order: -1;
+  border-top: 0 !important;
+  padding-top: 0 !important;
+  margin: 0 0 6px !important;
+  direction: rtl !important;
+  text-align: right !important;
+  color: #8A1538 !important;
+  gap: 2px !important;
+}
+body.website-archive-page .card-editor-name {
+  color: #8A1538 !important;
+  -webkit-text-fill-color: #8A1538 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  white-space: normal !important;
+}
+body.website-archive-page .card-editor-email {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+  font-size: 12px !important;
+  direction: ltr;
+  text-align: right;
+}
+
+/* v3.14.270 — «ثوابت الموقع / Fixed website posts» (Hasan, 2026-12-25): button on the cards, section window, submenu */
+body.website-archive-page .website-fixed-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #8A1538;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #8A1538;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.website-archive-page .website-fixed-btn:hover { background: #fbf5f7; }
+body.website-archive-page .website-fixed-btn:disabled { opacity: 0.55; cursor: default; }
+body.website-archive-page .website-fixed-note {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fbf5f7;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.website-fixed-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+.website-fixed-tabs__tab {
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid rgba(138, 21, 56, 0.45);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #8A1538;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.website-fixed-tabs__tab.is-active { background: #8A1538; color: #ffffff; }
+.website-fixed-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.website-fixed-dialog__box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, 100%);
+  padding: 22px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+.website-fixed-dialog__box h2 { margin: 0 0 6px; color: #8A1538; font-size: 20px; text-align: center; }
+.website-fixed-dialog__box button { min-height: 46px; border-radius: 8px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.website-fixed-dialog__section { border: 0; background: #8A1538; color: #ffffff; }
+.website-fixed-dialog__section:hover { background: #6f112d; }
+.website-fixed-dialog__cancel { border: 1px solid #cfcfd6; background: #ffffff; color: #444444; }
+.website-fixed-tabs__tab:focus-visible, .website-fixed-dialog__box button:focus-visible, body.website-archive-page .website-fixed-btn:focus-visible { outline: 3px solid #d4a017; outline-offset: 2px; }
+/* v3.14.271 — the «ثوابت الموقع» button under the archives line, names of the posts */
+.website-fixed-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin: 0 0 24px;
+  padding: 8px 20px;
+  border: 1px solid #8A1538;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #8A1538;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.website-fixed-entry:hover { background: #fbf5f7; }
+.website-fixed-entry.is-active { background: #8A1538; color: #ffffff; margin-bottom: 14px; }
+.website-fixed-entry:focus-visible, .website-fixed-dialog__name:focus-visible { outline: 3px solid #d4a017; outline-offset: 2px; }
+body.website-archive-page .website-fixed-name { font-size: 19px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+body.website-archive-page .website-fixed-btn + .website-fixed-btn { margin-top: 8px; }
+.website-fixed-dialog__name { min-height: 46px; padding: 8px 12px; border: 1px solid #b9b9c2; border-radius: 8px; background: #ffffff; color: #222222; font: inherit; font-size: 17px; }
+/* v3.14.279 — the two main tabs of «ارشيف الموقع» (Arabic / other languages), the sections inside «قطر», ready ministry posts */
+.website-langs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 20px; }
+.website-langs-tabs__tab { /* v3.14.281: same height, letters and corners as the archive buttons above (archive-nav.css) */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 12px;
+  align-content: center;
+  min-height: 46px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  border: 1px solid #8A1538;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #8A1538;
+  text-align: center;
+  text-decoration: none;
+}
+.website-langs-tabs__tab:hover { background: #fbf5f7; }
+.website-langs-tabs__tab.is-active { background: #8A1538; color: #ffffff; }
+.website-langs-tabs__tab:focus-visible { outline: 3px solid #d4a017; outline-offset: 2px; }
+.website-langs-tabs__title { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.website-langs-tabs__note { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.website-fixed-tabs--sub { margin-top: -10px; padding: 12px; border-radius: 12px; background: #fbf5f7; }
+body.website-archive-page a.website-fixed-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+#archiveGrid[dir="ltr"] .card-editor, #archiveGrid[dir="ltr"] .card-editor-email { direction: ltr !important; text-align: left !important; }
+/* v3.14.280 — the full name and title of the ready portrait posts, never cut */
+[id^="card-official-"] .card-title { display: block !important; height: auto !important; min-height: 0; max-height: none !important; overflow: visible !important; -webkit-line-clamp: none !important; }
+/* v3.14.281 — search box of «الوزارات» */
+.website-fixed-search { margin: 0 0 24px; }
+.website-fixed-search input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  border: 1px solid #8A1538;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #222222;
+  font: inherit;
+  font-size: 17px;
+}
+.website-fixed-search input::placeholder { color: #6b6b74; opacity: 1; }
+html[dir="rtl"] .website-fixed-search input:placeholder-shown { direction: rtl; }
+.website-fixed-search input:focus-visible { outline: 3px solid #d4a017; outline-offset: 2px; }
+.website-fixed-search__none { margin: 16px 0 0; color: #8A1538; font-size: 17px; font-weight: 700; text-align: center; }
+.website-fixed-search__none:empty { display: none; }
+.card.website-fixed-hidden { display: none !important; }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>un-ameer-post</title>
+<style>
+  @font-face { font-family: 'DINNextArabic-Regular'; src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype'); font-weight: normal; font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Medium';  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')  format('truetype'); font-weight: 500;    font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Bold';    src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')   format('truetype'); font-weight: bold;   font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Heavy';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf')  format('opentype'); font-weight: 800;    font-display: block; }
+  @font-face { font-family: 'DINNextArabic-Black';   src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_BLACK.otf')  format('opentype'); font-weight: 900;    font-display: block; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  #generatedStage { width: 1080px; height: 1350px; }
+  #generatedCanvas { display: block; }
+</style>
+</head>
+<body>
+<div id="generatedStage"></div>
+<script src="/sos-qna-editor/public/js/wrap-text-lines.js"></script>
+<script src="/sos-qna-editor/public/js/justify-line-with-kashidas.js"></script>
+<script src="/sos-qna-editor/public/js/justify-line-with-word-spacing.js"></script>
+<script src="/sos-qna-editor/public/js/is-ltr-content.js"></script>
+<script type="module">
+  import { installGeneratedTemplatePreview } from '/sos-qna-editor/public/js/generated-template/install-generated-template-preview.js';
+  installGeneratedTemplatePreview("un-ameer-post");
+</script>
+</body>
+</html>

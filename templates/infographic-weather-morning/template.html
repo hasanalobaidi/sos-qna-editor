@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-weather-morning"><head><meta charset="utf-8"><title>infographic-weather-morning</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «الطقس الصباحي» — الثوابت / Nov 2026 / يومي, Instagram 1080x1350 (v3.12.18).
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/الطقس/الطقس الصباحي - انفو Folder/
+   الطقس الصباحي - info .idml). 1pt = 1px. plate.png = the artwork's own data-off export (info 2.png): sky, logo,
+   title, sun, the six city names and boxes, the Doha card, the degree circles, the skyline, the footer.
+   The template draws only what changes every day: the date line («صباح» + the date) and fourteen temperatures.
+   Inks are the artwork's swatches measured on the data-on export: c22m30y59k10 #B89D6F (العظمى, top row of each
+   city box and the right Doha box), QNA Gray #595959 (الصغرى, bottom row and the left Doha box), black date.
+   Fonts: DIN Next LT W23 Medium 52.72 pt for the numbers, Regular 35 pt for the date.
+   POSITION BY BASELINE (v3.12.14 method, data-baseline) so Mac, Windows and the export server agree; numbers are
+   centred on the ink centre of the artwork's sample numbers (two digits), boxes 110 px wide → a longer value
+   shrinks before it reaches the degree circle. Baselines calibrated against the data-on export (see CHANGELOG); v3.12.22: re-measured AFTER the real fonts
+   load (realign-weather-daily-after-fonts.js) — the v3.12.18 values were measured on the fallback font. */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-weather-morning/assets/plate.png') center/100% 100% no-repeat}
+.wm-num{font-family:dinmd;font-weight:400;line-height:1;width:110px;height:80px;direction:ltr;unicode-bidi:isolate}
+.wm-hi{color:#B89D6F}
+.wm-lo{color:#595959}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label" data-field="date" data-prefix="صباح " data-baseline="321" data-size="35" style="font-family:din;font-weight:400;line-height:1;left:140.0px;top:276px;width:800px;height:60px;color:#000000"></div>
+
+<!-- الدوحة: right box = العظمى, left box = الصغرى (Hasan, 27 Oct 2026) -->
+<div class="layer label wm-num wm-hi" data-field="doha_high" data-baseline="756" data-size="52.72" style="left:826.5px;top:696px"></div>
+<div class="layer label wm-num wm-lo" data-field="doha_low" data-baseline="756" data-size="52.72" style="left:737.5px;top:696px"></div>
+
+<!-- الرويس -->
+<div class="layer label wm-num wm-hi" data-field="ruwais_high" data-baseline="492" data-size="52.72" style="left:481.0px;top:432px"></div>
+<div class="layer label wm-num wm-lo" data-field="ruwais_low" data-baseline="559" data-size="52.72" style="left:481.0px;top:499px"></div>
+<!-- الخور -->
+<div class="layer label wm-num wm-hi" data-field="khor_high" data-baseline="492" data-size="52.72" style="left:301.0px;top:432px"></div>
+<div class="layer label wm-num wm-lo" data-field="khor_low" data-baseline="559" data-size="52.72" style="left:301.0px;top:499px"></div>
+<!-- الوكرة -->
+<div class="layer label wm-num wm-hi" data-field="wakra_high" data-baseline="492" data-size="52.72" style="left:121.0px;top:432px"></div>
+<div class="layer label wm-num wm-lo" data-field="wakra_low" data-baseline="559" data-size="52.72" style="left:121.0px;top:499px"></div>
+<!-- مسيعيد -->
+<div class="layer label wm-num wm-hi" data-field="mesaieed_high" data-baseline="695" data-size="52.72" style="left:481.0px;top:635px"></div>
+<div class="layer label wm-num wm-lo" data-field="mesaieed_low" data-baseline="763" data-size="52.72" style="left:481.0px;top:703px"></div>
+<!-- دخان -->
+<div class="layer label wm-num wm-hi" data-field="dukhan_high" data-baseline="695" data-size="52.72" style="left:301.0px;top:635px"></div>
+<div class="layer label wm-num wm-lo" data-field="dukhan_low" data-baseline="763" data-size="52.72" style="left:301.0px;top:703px"></div>
+<!-- أبو سمرة -->
+<div class="layer label wm-num wm-hi" data-field="abusamra_high" data-baseline="695" data-size="52.72" style="left:121.0px;top:635px"></div>
+<div class="layer label wm-num wm-lo" data-field="abusamra_low" data-baseline="763" data-size="52.72" style="left:121.0px;top:703px"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/weather-daily/init-weather-daily.js?v=20261027_2"></script>
+</body></html>

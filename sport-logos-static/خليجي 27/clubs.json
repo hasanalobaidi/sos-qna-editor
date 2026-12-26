@@ -1,0 +1,17 @@
+{
+  "competition": "خليجي 27",
+  "competitionId": "gulf-cup-27",
+  "note": "National-team flags for «كأس الخليج العربي 27» (السعودية 2026). Unlike the club crests, these are NOT trimmed: all eight flags are the same 640x480 export of one flutter shape with identical alpha bounds (77,12)-(562,458), so they share a single frame and every flag lands in exactly the same place. width/height are canvas units at 1080x1080, measured from «بداية ونهاية المباراة خليجي 27.idml» (placement scale 0.3366777) and confirmed by fitting the PNG against «بداية المباراة sample.jpg» (best fit 215x161 at left=218 top=517).",
+  "flagWidth": 215.44,
+  "flagHeight": 161.58,
+  "clubs": [
+    { "id": "ksa", "nameAr": "السعودية", "nameShort": "السعودية", "aliases": ["KSA", "SAU", "المنتخب السعودي", "السعودي"], "file": "السعودية.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 },
+    { "id": "qat", "nameAr": "قطر", "nameShort": "قطر", "aliases": ["QAT", "المنتخب القطري", "القطري", "العنابي"], "file": "قطر.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 },
+    { "id": "kuw", "nameAr": "الكويت", "nameShort": "الكويت", "aliases": ["KUW", "KWT", "المنتخب الكويتي", "الكويتي"], "file": "الكويت.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 },
+    { "id": "uae", "nameAr": "الإمارات", "nameShort": "الإمارات", "aliases": ["UAE", "الامارات", "المنتخب الإماراتي", "الإماراتي"], "file": "الإمارات.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 },
+    { "id": "bhr", "nameAr": "البحرين", "nameShort": "البحرين", "aliases": ["BHR", "BRN", "المنتخب البحريني", "البحريني"], "file": "البحرين.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 },
+    { "id": "oma", "nameAr": "عمان", "nameShort": "عمان", "aliases": ["OMA", "OMN", "سلطنة عمان", "المنتخب العماني", "العماني"], "file": "عمان.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 },
+    { "id": "irq", "nameAr": "العراق", "nameShort": "العراق", "aliases": ["IRQ", "المنتخب العراقي", "العراقي"], "file": "العراق.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 },
+    { "id": "yem", "nameAr": "اليمن", "nameShort": "اليمن", "aliases": ["YEM", "المنتخب اليمني", "اليمني"], "file": "اليمن.png", "width": 215.44, "height": 161.58, "sourceWidth": 640, "sourceHeight": 480 }
+  ]
+}

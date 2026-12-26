@@ -1,0 +1,75 @@
+{
+  "name": "website-amir",
+  "displayName": "Website — Amir Photo",
+  "displayNameAr": "قوالب الموقع — صورة سمو الأمير",
+  "variant": "generated",
+  "canvas": {
+    "width": 1200,
+    "height": 900
+  },
+  "background": "background.png",
+  "languages": {
+    "en": {
+      "background": "background-en.png"
+    },
+    "fr": {
+      "background": "background-en.png"
+    },
+    "de": {
+      "background": "background-en.png"
+    },
+    "es": {
+      "background": "background-en.png"
+    },
+    "ru": {
+      "background": "background-en.png"
+    }
+  },
+  "fields": {},
+  "source": {
+    "workspaceWidth": 1200,
+    "workspaceHeight": 900,
+    "layers": [
+      {
+        "id": "website-photo-frame",
+        "type": "frame",
+        "name": "إطار الصورة",
+        "x": 48,
+        "y": 174,
+        "width": 1106,
+        "height": 637,
+        "originalWidth": 1106,
+        "originalHeight": 637,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "frameRadius": 16,
+        "frameShape": "rect",
+        "borderWidth": 4,
+        "borderColor": "#FFFFFF",
+        "bgColor": "#E4E2D6",
+        "fitMode": "cover",
+        "zIndex": 2,
+        "templateRole": "image-slot",
+        "fieldName": "image",
+        "src": "/sos-qna-editor/public/images/new-post-template-photo-placeholder.png"
+      }
+    ]
+  },
+  "status": "published",
+  "categoryGroup": "website",
+  "categoryAr": "قوالب الموقع",
+  "categoryEn": "Website Templates",
+  "createdAt": "2026-12-20T13:00:00.000Z",
+  "updatedAt": "2026-12-20T13:00:00.000Z",
+  "statusChangedAt": "2026-12-20T13:00:00.000Z",
+  "websiteTemplate": true,
+  "assetVersion": "20261220_v314202",
+  "autoFitFrame": {
+    "x": 48,
+    "y": 174,
+    "width": 1106,
+    "height": 637
+  }
+}

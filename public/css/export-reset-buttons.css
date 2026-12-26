@@ -1,0 +1,52 @@
+/* Topbar main actions: «تصدير / حفظ» green, «تفريغ الحقول / منشور جديد» red; both grow to 1.5× on hover.
+   ID selectors + !important override the older .btn-anabi / .topbar-reset maroon rules in editor.css. */
+#btnExportMethod1,
+#btnReset {
+  position: relative;
+  z-index: 1;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  transform-origin: center center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.2s ease !important;
+  will-change: transform;
+}
+#btnExportMethod1 {
+  background: linear-gradient(135deg, #22a45d 0%, #15803d 100%) !important;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.32) !important;
+}
+#btnExportMethod1:hover {
+  background: linear-gradient(135deg, #28b867 0%, #16863f 100%) !important;
+  box-shadow: 0 10px 26px rgba(21, 128, 61, 0.42) !important;
+}
+#btnReset {
+  background: linear-gradient(135deg, #e5484d 0%, #b91c1c 100%) !important;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.3) !important;
+}
+#btnReset:hover {
+  background: linear-gradient(135deg, #ef5a5f 0%, #c42020 100%) !important;
+  box-shadow: 0 10px 26px rgba(185, 28, 28, 0.42) !important;
+}
+#btnExportMethod1:hover,
+#btnReset:hover {
+  z-index: 50;
+  transform: scale(1.5) !important;
+}
+#btnExportMethod1:active,
+#btnReset:active {
+  transform: scale(1.45) !important;
+}
+#btnExportMethod1:disabled,
+#btnReset:disabled {
+  transform: none !important;
+  opacity: 0.6;
+  cursor: wait !important;
+}
+#btnExportMethod1:focus-visible,
+#btnReset:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3.5px rgba(255, 255, 255, 0.9), 0 0 0 6px rgba(0, 0, 0, 0.25) !important;
+}
+@media (hover: none) and (pointer: coarse) {
+  #btnExportMethod1:hover,
+  #btnReset:hover { transform: none !important; }
+}

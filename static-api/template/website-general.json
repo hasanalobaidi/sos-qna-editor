@@ -1,0 +1,77 @@
+{
+  "name": "website-general",
+  "displayName": "Website — General Photo",
+  "displayNameAr": "قوالب الموقع — صورة عامة",
+  "variant": "generated",
+  "canvas": {
+    "width": 1200,
+    "height": 900
+  },
+  "background": "background.png",
+  "languages": {
+    "en": {
+      "background": "background-en.png"
+    },
+    "fr": {
+      "background": "background-en.png"
+    },
+    "de": {
+      "background": "background-en.png"
+    },
+    "es": {
+      "background": "background-en.png"
+    },
+    "ru": {
+      "background": "background-en.png"
+    }
+  },
+  "fields": {},
+  "source": {
+    "workspaceWidth": 1200,
+    "workspaceHeight": 900,
+    "layers": [
+      {
+        "id": "website-photo-frame",
+        "type": "frame",
+        "name": "إطار الصورة",
+        "x": 56,
+        "y": 160,
+        "width": 1082,
+        "height": 657,
+        "originalWidth": 1082,
+        "originalHeight": 657,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "frameRadius": 5,
+        "frameShape": "rect",
+        "borderWidth": 4,
+        "borderColor": "#8A1538",
+        "bgColor": "#E4E2D6",
+        "fitMode": "cover",
+        "zIndex": 2,
+        "templateRole": "image-slot",
+        "fieldName": "image",
+        "src": "/sos-qna-editor/public/images/new-post-template-photo-placeholder.png"
+      }
+    ]
+  },
+  "status": "published",
+  "categoryGroup": "website",
+  "categoryAr": "قوالب الموقع",
+  "categoryEn": "Website Templates",
+  "createdAt": "2026-12-20T13:00:00.000Z",
+  "updatedAt": "2026-12-20T13:00:00.000Z",
+  "statusChangedAt": "2026-12-20T13:00:00.000Z",
+  "websiteTemplate": true,
+  "assetVersion": "20261226_v314272",
+  "autoFitFrame": {
+    "x": 56,
+    "y": 160,
+    "width": 1082,
+    "height": 657
+  },
+  "logoModeScale": 0.96,
+  "logoModeBackground": "background-logo.png"
+}

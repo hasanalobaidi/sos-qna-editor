@@ -1,0 +1,95 @@
+{
+  "name": "infographic-weekly-briefing",
+  "displayName": "Weekly Briefing (General)",
+  "displayNameAr": "الإحاطة الأسبوعية",
+  "category": "infographics",
+  "section": "عام",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "صورة المتحدث",
+      "default": "",
+      "single": true,
+      "supportsOffsetY": true
+    },
+    "speakerCategory": {
+      "type": "text",
+      "label": "الصفة / الجهة العليا",
+      "default": "الصفة الصفة الصفة الصفة الصفة الصفة الصفة"
+    },
+    "headline": {
+      "type": "text",
+      "label": "العنوان الرئيسي",
+      "multiline": true,
+      "default": "العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي"
+    },
+    "highlightQuote": {
+      "type": "text",
+      "label": "النص البارز (الاقتباس)",
+      "multiline": true,
+      "default": "التصريح الأول التصريح الأول\nالتصريح الأول التصريح الأول\nالتصريح الأول",
+      "textControls": {
+        "scale": 20,
+        "x": 20,
+        "y": 20
+      }
+    },
+    "speakerTitle": {
+      "type": "text",
+      "label": "اللقب",
+      "default": "اللقب"
+    },
+    "speakerName": {
+      "type": "text",
+      "label": "اسم المتحدث",
+      "default": "الاسم الاسم الاسم"
+    },
+    "speakerRole": {
+      "type": "text",
+      "label": "منصب المتحدث",
+      "multiline": true,
+      "default": "المنصب المنصب المنصب المنصب\nالمنصب المنصب",
+      "wordLimit": {
+        "maxLines": 2,
+        "maxWordsPerLine": 5
+      }
+    },
+    "card1": {
+      "type": "text",
+      "label": "البطاقة 1 (أعلى يمين)",
+      "multiline": true,
+      "default": "التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني التصريح الثاني"
+    },
+    "card2": {
+      "type": "text",
+      "label": "البطاقة 2 (أعلى يسار)",
+      "multiline": true,
+      "default": "التصريح الثالث التصريح الثالث التصريح الثالث التصريح الثالث التصريح الثالث التصريح الثالث"
+    },
+    "card3": {
+      "type": "text",
+      "label": "البطاقة 3 (وسط يمين)",
+      "multiline": true,
+      "default": "التصريح الرابع التصريح الرابع التصريح الرابع التصريح الرابع التصريح الرابع"
+    },
+    "card4": {
+      "type": "text",
+      "label": "البطاقة 4 (وسط يسار)",
+      "multiline": true,
+      "default": "التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس التصريح الخامس"
+    },
+    "card5": {
+      "type": "text",
+      "label": "البطاقة 5 (أسفل وسط)",
+      "multiline": true,
+      "default": "التصريح السادس التصريح السادس التصريح السادس التصريح السادس التصريح السادس التصريح السادس",
+      "wordLimit": {
+        "maxWordsPerLine": 8
+      }
+    }
+  }
+}

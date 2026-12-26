@@ -1,0 +1,44 @@
+{
+ "id": "base-p06",
+ "area": "base",
+ "nameAr": "صورة عريضة",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  897,
+  1350
+ ],
+ "sourcePage": 10,
+ "decor": "/sos-qna-editor/public/infographic-parts/base/base-p06/decor.png?v=0b0b49a6",
+ "texts": [],
+ "images": [
+  {
+   "key": "base_photo",
+   "label": "صورة الجزء السفلي",
+   "kind": "photo",
+   "box": [
+    88.1,
+    922.1,
+    996.2,
+    1238.0
+   ],
+   "radius": 20
+  }
+ ],
+ "objects": [
+  {
+   "key": "base_obj1",
+   "label": "عنصر 1",
+   "box": [
+    87.5,
+    921.5,
+    909.5,
+    317.0
+   ],
+   "image": "/sos-qna-editor/public/infographic-parts/base/base-p06/obj-1.png?v=fdd3f5fb",
+   "z": 1
+  }
+ ],
+ "objectsSplit": true
+}

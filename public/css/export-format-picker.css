@@ -1,0 +1,10 @@
+/* v3.10.47 — the PNG/JPG/WebP picker is hidden for everyone; export uses the admin's format
+   (default PNG). The admin can show it again from the control panel («إظهار اختيار الصيغة»). */
+.topbar-actions #experimentalFormat.format-picker,
+#experimentalFormat {
+  display: none !important;
+}
+body.qna-show-export-format-picker .topbar-actions #experimentalFormat.format-picker,
+body.qna-show-export-format-picker #experimentalFormat {
+  display: flex !important;
+}

@@ -1,0 +1,86 @@
+{
+ "id": "head-p01",
+ "area": "head",
+ "nameAr": "شريط بيج قصير",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  0,
+  447
+ ],
+ "sourcePage": 4,
+ "decor": "/sos-qna-editor/public/infographic-parts/head/head-p01/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "head_top",
+   "label": "السطر فوق العنوان",
+   "default": "عنوان تمهيدي عنوان تمهيدي عنوان تمهيدي",
+   "box": [
+    255.37,
+    167.69,
+    573.19,
+    42.63
+   ],
+   "font": "medium",
+   "size": 28.757,
+   "lead": 48.824,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 28.01,
+   "lines": 1
+  },
+  {
+   "key": "head_title",
+   "label": "العنوان الرئيسي",
+   "default": "العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي العنوان الرئيسي",
+   "box": [
+    155.31,
+    222.57,
+    773.3,
+    107.1
+   ],
+   "font": "heavy",
+   "size": 38.394,
+   "lead": 54.0,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 35.83,
+   "lines": 2
+  },
+  {
+   "key": "head_sub1",
+   "label": "العنوان الفرعي",
+   "default": "في حوار خاص مع وكالة الأنباء القطرية",
+   "box": [
+    349.15,
+    362.04,
+    385.62,
+    35.0
+   ],
+   "font": "bold",
+   "size": 25.787,
+   "lead": 36.223,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 24.06,
+   "lines": 1,
+   "shapes": [
+    {
+     "box": [
+      304.5,
+      357.5,
+      475.0,
+      45.5
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p01/shape-head_sub1-1.png?v=c8eb53b1",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

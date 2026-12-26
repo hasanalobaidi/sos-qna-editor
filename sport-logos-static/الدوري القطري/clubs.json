@@ -1,0 +1,170 @@
+{
+  "competition": "الدوري القطري",
+  "competitionId": "qatar-stars-league",
+  "note": "Geometry measured from Infographics/رياضة/table after round.psd (6000x7500). PNGs are trimmed to their alpha ink box, so file size == render size. width/height are canvas units at 1080x1350. Logos render centred on x=896.",
+  "logoCenterX": 896,
+  "clubs": [
+    {
+      "id": "alsadd",
+      "nameAr": "السد",
+      "nameShort": "السد",
+      "aliases": [],
+      "file": "السد.png",
+      "width": 35.5,
+      "height": 43.6,
+      "sourceWidth": 197,
+      "sourceHeight": 242,
+      "colorPrimary": "#846C54",
+      "colorSecondary": "#CCCCCC"
+    },
+    {
+      "id": "alrayyan",
+      "nameAr": "الريان",
+      "nameShort": "الريان",
+      "aliases": [],
+      "file": "الريان.png",
+      "width": 36.5,
+      "height": 42.8,
+      "sourceWidth": 203,
+      "sourceHeight": 238,
+      "colorPrimary": "#E42424",
+      "colorSecondary": "#249C54"
+    },
+    {
+      "id": "alshamal",
+      "nameAr": "الشمال",
+      "nameShort": "الشمال",
+      "aliases": [],
+      "file": "الشمال.png",
+      "width": 38.3,
+      "height": 38.5,
+      "sourceWidth": 213,
+      "sourceHeight": 214,
+      "colorPrimary": "#E40C0C",
+      "colorSecondary": "#FCCCCC"
+    },
+    {
+      "id": "alarabi",
+      "nameAr": "العربي",
+      "nameShort": "العربي",
+      "aliases": [],
+      "file": "العربي.png",
+      "width": 39.4,
+      "height": 39.4,
+      "sourceWidth": 219,
+      "sourceHeight": 219,
+      "colorPrimary": "#E40C24",
+      "colorSecondary": "#E45454"
+    },
+    {
+      "id": "alduhail",
+      "nameAr": "الدحيل",
+      "nameShort": "الدحيل",
+      "aliases": [],
+      "file": "الدحيل.png",
+      "width": 37.1,
+      "height": 45.9,
+      "sourceWidth": 206,
+      "sourceHeight": 255,
+      "colorPrimary": "#E42424",
+      "colorSecondary": "#9C2424"
+    },
+    {
+      "id": "lusail",
+      "nameAr": "لوسيل",
+      "nameShort": "لوسيل",
+      "aliases": [],
+      "file": "لوسيل.png",
+      "width": 36.2,
+      "height": 36.2,
+      "sourceWidth": 201,
+      "sourceHeight": 201,
+      "colorPrimary": "#243C84",
+      "colorSecondary": "#243C84"
+    },
+    {
+      "id": "alshahania",
+      "nameAr": "الشحانية",
+      "nameShort": "الشحانية",
+      "aliases": [
+        "الشحانيه"
+      ],
+      "file": "الشحانية.png",
+      "width": 22.5,
+      "height": 44.5,
+      "sourceWidth": 125,
+      "sourceHeight": 247,
+      "colorPrimary": "#242454",
+      "colorSecondary": "#CC2424"
+    },
+    {
+      "id": "alahli",
+      "nameAr": "الأهلي",
+      "nameShort": "الأهلي",
+      "aliases": [],
+      "file": "alahli.png",
+      "width": 34.4,
+      "height": 38.7,
+      "sourceWidth": 191,
+      "sourceHeight": 215,
+      "colorPrimary": "#0C2424",
+      "colorSecondary": "#54B484"
+    },
+    {
+      "id": "algharafa",
+      "nameAr": "الغرافة",
+      "nameShort": "الغرافة",
+      "aliases": [],
+      "file": "الغرافة.png",
+      "width": 40.1,
+      "height": 46.6,
+      "sourceWidth": 223,
+      "sourceHeight": 259,
+      "colorPrimary": "#FCCC0C",
+      "colorSecondary": "#0C246C"
+    },
+    {
+      "id": "alwakrah",
+      "nameAr": "الوكرة",
+      "nameShort": "الوكرة",
+      "aliases": [],
+      "file": "الوكرة.png",
+      "width": 30.1,
+      "height": 38.7,
+      "sourceWidth": 167,
+      "sourceHeight": 215,
+      "colorPrimary": "#0C2454",
+      "colorSecondary": "#0CCCFC"
+    },
+    {
+      "id": "qatarsc",
+      "nameAr": "قطر",
+      "nameShort": "قطر",
+      "aliases": [
+        "نادي قطر"
+      ],
+      "file": "قطر.png",
+      "width": 30.4,
+      "height": 45.9,
+      "sourceWidth": 169,
+      "sourceHeight": 255,
+      "colorPrimary": "#FCCC0C",
+      "colorSecondary": "#846C0C"
+    },
+    {
+      "id": "alsailiya",
+      "nameAr": "السيلية",
+      "nameShort": "السيلية",
+      "aliases": [
+        "السيليه"
+      ],
+      "file": "السيلية.png",
+      "width": 50.9,
+      "height": 51.1,
+      "sourceWidth": 283,
+      "sourceHeight": 284,
+      "colorPrimary": "#0C24B4",
+      "colorSecondary": "#FCFCCC"
+    }
+  ]
+}

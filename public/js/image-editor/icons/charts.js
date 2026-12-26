@@ -1,0 +1,60 @@
+// Icon category: Charts & data / الرسوم البيانية — 50 icons.
+//
+// Artwork from Lucide (ISC licence, see ICONS-LICENSE.txt), stored as the inner
+// SVG markup of each 24x24 stroke icon so it can be rebuilt at any colour.
+// Selection prefers exact and prefix name matches; a keyword appearing as a
+// modifier ("book-heart") is rejected, since that icon is a book, not a heart.
+export const CATEGORY = { id: "charts", ar: "\u0627\u0644\u0631\u0633\u0648\u0645 \u0627\u0644\u0628\u064a\u0627\u0646\u064a\u0629", en: "Charts & data" };
+
+export const ICONS = [
+  { id: "chart-area", en: "chart area", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z\" />" },
+  { id: "chart-bar", en: "chart bar", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 16h8\" /> <path d=\"M7 11h12\" /> <path d=\"M7 6h3\" />" },
+  { id: "chart-bar-big", en: "chart bar big", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <rect x=\"7\" y=\"13\" width=\"9\" height=\"4\" rx=\"1\" /> <rect x=\"7\" y=\"5\" width=\"12\" height=\"4\" rx=\"1\" />" },
+  { id: "chart-bar-decreasing", en: "chart bar decreasing", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 11h8\" /> <path d=\"M7 16h3\" /> <path d=\"M7 6h12\" />" },
+  { id: "chart-bar-increasing", en: "chart bar increasing", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 11h8\" /> <path d=\"M7 16h12\" /> <path d=\"M7 6h3\" />" },
+  { id: "chart-bar-stacked", en: "chart bar stacked", svg: "<path d=\"M11 13v4\" /> <path d=\"M15 5v4\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <rect x=\"7\" y=\"13\" width=\"9\" height=\"4\" rx=\"1\" /> <rect x=\"7\" y=\"5\" width=\"12\" height=\"4\" rx=\"1\" />" },
+  { id: "chart-candlestick", en: "chart candlestick", svg: "<path d=\"M9 5v4\" /> <rect width=\"4\" height=\"6\" x=\"7\" y=\"9\" rx=\"1\" /> <path d=\"M9 15v2\" /> <path d=\"M17 3v2\" /> <rect width=\"4\" height=\"8\" x=\"15\" y=\"5\" rx=\"1\" /> <path d=\"M17 13v3\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />" },
+  { id: "chart-column", en: "chart column", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />" },
+  { id: "chart-column-big", en: "chart column big", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <rect x=\"15\" y=\"5\" width=\"4\" height=\"12\" rx=\"1\" /> <rect x=\"7\" y=\"8\" width=\"4\" height=\"9\" rx=\"1\" />" },
+  { id: "chart-column-decreasing", en: "chart column decreasing", svg: "<path d=\"M13 17V9\" /> <path d=\"M18 17v-3\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M8 17V5\" />" },
+  { id: "chart-column-increasing", en: "chart column increasing", svg: "<path d=\"M13 17V9\" /> <path d=\"M18 17V5\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M8 17v-3\" />" },
+  { id: "chart-column-stacked", en: "chart column stacked", svg: "<path d=\"M11 13H7\" /> <path d=\"M19 9h-4\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <rect x=\"15\" y=\"5\" width=\"4\" height=\"12\" rx=\"1\" /> <rect x=\"7\" y=\"8\" width=\"4\" height=\"9\" rx=\"1\" />" },
+  { id: "chart-gantt", en: "chart gantt", svg: "<path d=\"M10 6h8\" /> <path d=\"M12 16h6\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M8 11h7\" />" },
+  { id: "chart-line", en: "chart line", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />" },
+  { id: "chart-network", en: "chart network", svg: "<path d=\"m13.11 7.664 1.78 2.672\" /> <path d=\"m14.162 12.788-3.324 1.424\" /> <path d=\"m20 4-6.06 1.515\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <circle cx=\"12\" cy=\"6\" r=\"2\" /> <circle cx=\"16\" cy=\"12\" r=\"2\" /> <circle cx=\"9\" cy=\"15\" r=\"2\" />" },
+  { id: "chart-no-axes-column", en: "chart no axes column", svg: "<path d=\"M5 21v-6\" /> <path d=\"M12 21V3\" /> <path d=\"M19 21V9\" />" },
+  { id: "chart-no-axes-column-decreasing", en: "chart no axes column decreasing", svg: "<path d=\"M5 21V3\" /> <path d=\"M12 21V9\" /> <path d=\"M19 21v-6\" />" },
+  { id: "chart-no-axes-column-increasing", en: "chart no axes column increasing", svg: "<path d=\"M5 21v-6\" /> <path d=\"M12 21V9\" /> <path d=\"M19 21V3\" />" },
+  { id: "chart-no-axes-combined", en: "chart no axes combined", svg: "<path d=\"M12 16v5\" /> <path d=\"M16 14.639V21\" /> <path d=\"M20 10.656V21\" /> <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" /> <path d=\"M4 18.463V21\" /> <path d=\"M8 14.656V21\" />" },
+  { id: "chart-no-axes-gantt", en: "chart no axes gantt", svg: "<path d=\"M6 5h12\" /> <path d=\"M4 12h10\" /> <path d=\"M12 19h8\" />" },
+  { id: "chart-pie", en: "chart pie", svg: "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" /> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" />" },
+  { id: "chart-scatter", en: "chart scatter", svg: "<circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"18.5\" cy=\"5.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"11.5\" cy=\"11.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"14.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />" },
+  { id: "chart-spline", en: "chart spline", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\" />" },
+  { id: "area-chart", en: "area chart", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z\" />" },
+  { id: "bar-chart", en: "bar chart", svg: "<path d=\"M5 21v-6\" /> <path d=\"M12 21V9\" /> <path d=\"M19 21V3\" />" },
+  { id: "candlestick-chart", en: "candlestick chart", svg: "<path d=\"M9 5v4\" /> <rect width=\"4\" height=\"6\" x=\"7\" y=\"9\" rx=\"1\" /> <path d=\"M9 15v2\" /> <path d=\"M17 3v2\" /> <rect width=\"4\" height=\"8\" x=\"15\" y=\"5\" rx=\"1\" /> <path d=\"M17 13v3\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />" },
+  { id: "gantt-chart", en: "gantt chart", svg: "<path d=\"M6 5h12\" /> <path d=\"M4 12h10\" /> <path d=\"M12 19h8\" />" },
+  { id: "line-chart", en: "line chart", svg: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />" },
+  { id: "pie-chart", en: "pie chart", svg: "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" /> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" />" },
+  { id: "scatter-chart", en: "scatter chart", svg: "<circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"18.5\" cy=\"5.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"11.5\" cy=\"11.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"14.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />" },
+  { id: "activity", en: "activity", svg: "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />" },
+  { id: "activity-square", en: "activity square", svg: "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M17 12h-2l-2 5-2-10-2 5H7\" />" },
+  { id: "gauge", en: "gauge", svg: "<path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />" },
+  { id: "gauge-circle", en: "gauge circle", svg: "<path d=\"M15.6 2.7a10 10 0 1 0 5.7 5.7\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M13.4 10.6 19 5\" />" },
+  { id: "sigma", en: "sigma", svg: "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\" />" },
+  { id: "sigma-square", en: "sigma square", svg: "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M16 8.9V7H8l4 5-4 5h8v-1.9\" />" },
+  { id: "table", en: "table", svg: "<path d=\"M12 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" />" },
+  { id: "table-2", en: "table 2", svg: "<path d=\"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18\" />" },
+  { id: "table-cells-merge", en: "table cells merge", svg: "<path d=\"M12 21v-6\" /> <path d=\"M12 9V3\" /> <path d=\"M3 15h18\" /> <path d=\"M3 9h18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />" },
+  { id: "table-cells-split", en: "table cells split", svg: "<path d=\"M12 15V9\" /> <path d=\"M3 15h18\" /> <path d=\"M3 9h18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />" },
+  { id: "table-columns-split", en: "table columns split", svg: "<path d=\"M14 14v2\" /> <path d=\"M14 20v2\" /> <path d=\"M14 2v2\" /> <path d=\"M14 8v2\" /> <path d=\"M2 15h8\" /> <path d=\"M2 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2\" /> <path d=\"M2 9h8\" /> <path d=\"M22 15h-4\" /> <path d=\"M22 3h-2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2\" /> <path d=\"M22 9h-4\" /> <path d=\"M5 3v18\" />" },
+  { id: "table-config", en: "table config", svg: "<path d=\"M10.6 21H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v5.6\" /> <path d=\"m14.305 19.53.923-.382\" /> <path d=\"M15 3v7.6\" /> <path d=\"m15.229 16.852-.924-.383\" /> <path d=\"m16.852 15.228-.383-.923\" /> <path d=\"m16.852 20.772-.383.924\" /> <path d=\"m19.148 15.228.383-.923\" /> <path d=\"m19.53 21.696-.382-.924\" /> <path d=\"m20.773 16.852.922-.383\" /> <path d=\"m20.773 19.148.922.383\" /> <path d=\"M9 3v18\" /> <circle cx=\"18\" cy=\"18\" r=\"3\" />" },
+  { id: "table-of-contents", en: "table of contents", svg: "<path d=\"M16 5H3\" /> <path d=\"M16 12H3\" /> <path d=\"M16 19H3\" /> <path d=\"M21 5h.01\" /> <path d=\"M21 12h.01\" /> <path d=\"M21 19h.01\" />" },
+  { id: "table-properties", en: "table properties", svg: "<path d=\"M15 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M21 9H3\" /> <path d=\"M21 15H3\" />" },
+  { id: "table-rows-split", en: "table rows split", svg: "<path d=\"M14 10h2\" /> <path d=\"M15 22v-8\" /> <path d=\"M15 2v4\" /> <path d=\"M2 10h2\" /> <path d=\"M20 10h2\" /> <path d=\"M3 19h18\" /> <path d=\"M3 22v-6a2 2 135 0 1 2-2h14a2 2 45 0 1 2 2v6\" /> <path d=\"M3 2v2a2 2 45 0 0 2 2h14a2 2 135 0 0 2-2V2\" /> <path d=\"M8 10h2\" /> <path d=\"M9 22v-8\" /> <path d=\"M9 2v4\" />" },
+  { id: "database", en: "database", svg: "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /> <path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /> <path d=\"M3 12A9 3 0 0 0 21 12\" />" },
+  { id: "database-arrow-down", en: "database arrow down", svg: "<path d=\"m16 19 3 3 3-3\" /> <path d=\"M19 16v6\" /> <path d=\"M21 12.536V5\" /> <path d=\"M3 12A9 3 0 0 0 15.182 14.806\" /> <path d=\"M3 5V19A9 3 0 0 0 13.318 21.968\" /> <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />" },
+  { id: "database-arrow-up", en: "database arrow up", svg: "<path d=\"M19 22v-6\" /> <path d=\"M21 12.536V5\" /> <path d=\"m22 19-3-3-3 3\" /> <path d=\"M3 12A9 3 0 0 0 14.457 14.886\" /> <path d=\"M3 5V19A9 3 0 0 0 13.318 21.968\" /> <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />" },
+  { id: "database-backup", en: "database backup", svg: "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /> <path d=\"M3 12a9 3 0 0 0 5 2.69\" /> <path d=\"M21 9.3V5\" /> <path d=\"M3 5v14a9 3 0 0 0 6.47 2.88\" /> <path d=\"M12 12v4h4\" /> <path d=\"M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16\" />" },
+  { id: "database-check", en: "database check", svg: "<path d=\"m16 19 2 2 4-4\" /> <path d=\"M21 13.127V5\" /> <path d=\"M3 12A9 3 0 0 0 21 12\" /> <path d=\"M3 5V19A9 3 0 0 0 13.318 21.968\" /> <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />" }
+];

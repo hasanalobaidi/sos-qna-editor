@@ -1,0 +1,117 @@
+{
+  "name": "website-pm-call",
+  "displayName": "Website — Prime Minister Phone Call",
+  "displayNameAr": "قوالب الموقع — اتصال معالي رئيس الوزراء",
+  "variant": "generated",
+  "canvas": {
+    "width": 1200,
+    "height": 900
+  },
+  "background": "background.png",
+  "languages": {
+    "en": {
+      "background": "background-en.png",
+      "fields": {
+        "image": {
+          "left": 691,
+          "top": 210,
+          "width": 399,
+          "height": 481
+        }
+      }
+    },
+    "fr": {
+      "background": "background-en.png",
+      "fields": {
+        "image": {
+          "left": 691,
+          "top": 210,
+          "width": 399,
+          "height": 481
+        }
+      }
+    },
+    "de": {
+      "background": "background-en.png",
+      "fields": {
+        "image": {
+          "left": 691,
+          "top": 210,
+          "width": 399,
+          "height": 481
+        }
+      }
+    },
+    "es": {
+      "background": "background-en.png",
+      "fields": {
+        "image": {
+          "left": 691,
+          "top": 210,
+          "width": 399,
+          "height": 481
+        }
+      }
+    },
+    "ru": {
+      "background": "background-en.png",
+      "fields": {
+        "image": {
+          "left": 691,
+          "top": 210,
+          "width": 399,
+          "height": 481
+        }
+      }
+    }
+  },
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "الصورة",
+      "labelEn": "Photo",
+      "photoControls": true
+    }
+  },
+  "source": {
+    "workspaceWidth": 1200,
+    "workspaceHeight": 900,
+    "layers": [
+      {
+        "id": "website-photo-frame",
+        "type": "frame",
+        "name": "إطار الصورة",
+        "x": 110,
+        "y": 210,
+        "width": 399,
+        "height": 481,
+        "originalWidth": 399,
+        "originalHeight": 481,
+        "scale": 100,
+        "fitScale": 1,
+        "rotate": 0,
+        "opacity": 100,
+        "frameRadius": 0,
+        "frameShape": "rect",
+        "borderWidth": 0,
+        "borderColor": "#FFFFFF",
+        "bgColor": "#E4E2D6",
+        "fitMode": "cover",
+        "zIndex": 2,
+        "templateRole": "image-slot",
+        "fieldName": "image",
+        "src": "/sos-qna-editor/public/images/new-post-template-photo-placeholder.png"
+      }
+    ]
+  },
+  "status": "published",
+  "categoryGroup": "website",
+  "categoryAr": "قوالب الموقع",
+  "categoryEn": "Website Templates",
+  "createdAt": "2026-12-20T13:00:00.000Z",
+  "updatedAt": "2026-12-20T13:00:00.000Z",
+  "statusChangedAt": "2026-12-20T13:00:00.000Z",
+  "websiteTemplate": true,
+  "sidesToggle": true,
+  "assetVersion": "20261220_v314202"
+}

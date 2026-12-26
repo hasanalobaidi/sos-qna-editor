@@ -1,0 +1,17 @@
+/* Topbar «الإنفوجرافيك» dropdown when the admin has disabled it: visible, grey, not clickable. */
+.template-picker.infographics-picker.is-infographics-disabled,
+.template-picker.infographics-picker.is-infographics-disabled:hover {
+  background: #9e9e9e !important;
+  border-color: #9e9e9e !important;
+  cursor: not-allowed;
+}
+.infographics-picker.is-infographics-disabled .template-picker-label {
+  color: #f1f1f1 !important;
+}
+.infographics-picker.is-infographics-disabled select,
+.infographics-picker.is-infographics-disabled select:disabled {
+  color: #8a8a8a !important;
+  background: #e6e6e6 !important;
+  cursor: not-allowed !important;
+  opacity: 1;
+}

@@ -1,0 +1,133 @@
+{
+  "name": "infographic-monthly-realestate",
+  "displayNameAr": "التداولات العقارية الشهرية",
+  "displayName": "التداولات العقارية الشهرية",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "headline": {
+      "type": "text",
+      "label": "العنوان",
+      "default": "التداولات العقارية الشهرية",
+      "multiline": false
+    },
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "total0": {
+      "type": "text",
+      "label": "قيمة تداول العقارات — مليار ريال",
+      "default": "—",
+      "multiline": false
+    },
+    "total1": {
+      "type": "text",
+      "label": "صفقة عقارية منفذة خلال الشهر",
+      "default": "—",
+      "multiline": false
+    },
+    "percent0": {
+      "type": "text",
+      "label": "نسبة التغير 0",
+      "default": "— %",
+      "multiline": false
+    },
+    "trend0": {
+      "type": "text",
+      "label": "اتجاه التغير 0",
+      "default": "ارتفاع / انخفاض",
+      "multiline": false
+    },
+    "percent1": {
+      "type": "text",
+      "label": "نسبة التغير 1",
+      "default": "— %",
+      "multiline": false
+    },
+    "trend1": {
+      "type": "text",
+      "label": "اتجاه التغير 1",
+      "default": "ارتفاع / انخفاض",
+      "multiline": false
+    },
+    "percent2": {
+      "type": "text",
+      "label": "نسبة التغير 2",
+      "default": "— %",
+      "multiline": false
+    },
+    "trend2": {
+      "type": "text",
+      "label": "اتجاه التغير 2",
+      "default": "ارتفاع / انخفاض",
+      "multiline": false
+    },
+    "city0": {
+      "type": "text",
+      "label": "البلدية 0",
+      "default": "اسم البلدية",
+      "multiline": false
+    },
+    "amount0": {
+      "type": "text",
+      "label": "قيمة التداول 0",
+      "default": "—",
+      "multiline": false
+    },
+    "city1": {
+      "type": "text",
+      "label": "البلدية 1",
+      "default": "اسم البلدية",
+      "multiline": false
+    },
+    "amount1": {
+      "type": "text",
+      "label": "قيمة التداول 1",
+      "default": "—",
+      "multiline": false
+    },
+    "city2": {
+      "type": "text",
+      "label": "البلدية 2",
+      "default": "اسم البلدية",
+      "multiline": false
+    },
+    "amount2": {
+      "type": "text",
+      "label": "قيمة التداول 2",
+      "default": "—",
+      "multiline": false
+    },
+    "count0": {
+      "type": "text",
+      "label": "عدد الصفقات السكنية",
+      "default": "—",
+      "multiline": false
+    },
+    "value0": {
+      "type": "text",
+      "label": "القيمة 0",
+      "default": "القيمة —",
+      "multiline": false
+    },
+    "count1": {
+      "type": "text",
+      "label": "عدد معاملات الرهن",
+      "default": "—",
+      "multiline": false
+    },
+    "value1": {
+      "type": "text",
+      "label": "القيمة 1",
+      "default": "القيمة —",
+      "multiline": false
+    }
+  }
+}

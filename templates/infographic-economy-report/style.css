@@ -1,0 +1,209 @@
+@font-face {
+  font-family: 'DINNextArabic-Regular';
+  src: url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf') format('truetype');
+  font-weight: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'DINNextArabic-Medium';
+  src: url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: block;
+}
+@font-face {
+  font-family: 'DINNextArabic-Bold';
+  src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf') format('truetype');
+  font-weight: bold;
+  font-display: block;
+}
+@font-face {
+  font-family: 'DINNextArabic-Heavy';
+  src: url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_HEAVY.otf') format('opentype');
+  font-weight: 800;
+  font-display: block;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: 'DINNextArabic-Medium', 'Segoe UI', Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  direction: rtl;
+}
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: #fdfdfd;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1350px;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  z-index: 1;
+  transition: opacity 0.25s ease;
+}
+
+.canvas.has-lower-image .bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.88) 55%,
+    rgba(255, 255, 255, 0.3) 72%,
+    rgba(0, 0, 0, 0.45) 92%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.canvas.clean-bg .bg-scrim {
+  display: none;
+}
+
+.header-container {
+  position: absolute;
+  top: 36px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.category-badge {
+  background: #996515;
+  color: #ffffff;
+  font-family: 'DINNextArabic-Bold';
+  font-size: 20px;
+  padding: 6px 20px;
+  border-radius: 20px;
+}
+
+.header-logo-qna {
+  height: 64px;
+  object-fit: contain;
+}
+
+.headline-container {
+  position: absolute;
+  top: 130px;
+  left: 60px;
+  right: 60px;
+  text-align: center;
+  z-index: 10;
+}
+
+.headline-text {
+  margin: 0;
+  font-family: 'DINNextArabic-Heavy';
+  font-size: 38px;
+  line-height: 1.32;
+  color: #8A1538;
+  white-space: pre-line;
+}
+
+.subheading-text {
+  margin-top: 10px;
+  font-family: 'DINNextArabic-Medium';
+  font-size: 23px;
+  color: #555555;
+}
+
+.cards-container {
+  position: absolute;
+  top: 320px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+}
+
+.card-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(153, 101, 21, 0.22);
+  border-radius: 14px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.card-icon {
+  font-family: 'DINNextArabic-Heavy';
+  font-size: 22px;
+  color: #996515;
+  background: #fdfaf4;
+  border: 1px solid #996515;
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-content {
+  font-family: 'DINNextArabic-Medium';
+  font-size: 21px;
+  line-height: 1.42;
+  color: #222222;
+  flex-grow: 1;
+  white-space: pre-line;
+}
+
+.canvas.has-lower-image .cards-container {
+  top: 310px;
+  gap: 14px;
+}
+
+.canvas.has-lower-image .card-item {
+  padding: 14px 20px;
+}
+
+.canvas.has-lower-image .card-item[data-card-idx="4"] {
+  display: none;
+}
+
+.canvas.clean-bg .card-item[data-card-idx="4"] {
+  display: flex;
+}
+
+.footer-container {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 15;
+}
+
+.footer-logo-img {
+  height: 32px;
+  object-fit: contain;
+}
+
+.canvas.has-lower-image .footer-logo-img {
+  filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}

@@ -1,0 +1,2 @@
+/* Until v3.14.275: the second page's date moved 3px down on Windows. Since v3.14.276 js/size-51-date-pill.js measures
+   the middle with the computer's own font numbers, so no platform rule is needed. */

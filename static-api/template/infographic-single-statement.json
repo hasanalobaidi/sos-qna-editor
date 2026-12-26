@@ -1,0 +1,94 @@
+{
+  "id": "infographic-single-statement",
+  "name": "infographic-single-statement",
+  "displayName": "Single Official Statement",
+  "displayNameAr": "تصريح مسؤول واحد",
+  "category": "infographics",
+  "section": "عام",
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "clean",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "الصورة الشخصية",
+      "default": "",
+      "supportsOffsetY": true
+    },
+    "speakerCategory": {
+      "label": "الصفة / المنصب التمهيدي",
+      "type": "text",
+      "multiline": false,
+      "default": "المنصب المنصب المنص المنصب المنصب"
+    },
+    "headline": {
+      "label": "العنوان الرئيسي",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي العنوان الرئيسي"
+    },
+    "speakerTitle": {
+      "label": "اللقب (سعادة الدكتور / المهندس...)",
+      "type": "text",
+      "multiline": false,
+      "default": "اللقب"
+    },
+    "speakerName": {
+      "label": "اسم المسؤول",
+      "type": "text",
+      "multiline": false,
+      "default": "الاسم الاسم الاسم الاسم الاسم"
+    },
+    "speakerRole": {
+      "label": "منصب المسؤول",
+      "type": "text",
+      "multiline": true,
+      "default": "المنصب المنصب المنصب المنصب\nالمنصب المنصب المنصب المنصب"
+    },
+    "highlightQuote": {
+      "label": "التصريح الرئيسي (العنوان 1)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1 العنوان 1"
+    },
+    "card1": {
+      "label": "1 (يمين — بطاقة 1)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2 العنوان 2"
+    },
+    "card2": {
+      "label": "2 (يسار — بطاقة 1)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3 العنوان 3"
+    },
+    "card3": {
+      "label": "3 (يمين — في الوسط)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4 العنوان 4"
+    },
+    "card4": {
+      "label": "4 (يسار — في الوسط)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5 العنوان 5"
+    },
+    "card5": {
+      "label": "5 (يمين — بطاقة 2)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6 العنوان 6"
+    },
+    "card6": {
+      "label": "6 (يسار — بطاقة 2)",
+      "type": "text",
+      "multiline": true,
+      "default": "العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7 العنوان 7"
+    }
+  }
+}

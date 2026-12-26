@@ -1,0 +1,82 @@
+{
+  "name": "infographic-metals-weekly-en",
+  "displayNameAr": "أسعار المعادن في الأسبوع (إنجليزي)",
+  "displayName": "Weekly Metal Prices (EN)",
+  "category": "infographics",
+  "section": "الثوابت",
+  "orientation": "ltr",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/اسبوعي/أسعــار المعــــادن في الأسبوع/english/source-html (Claude, 10 Dec 2026, from the English daily artwork)",
+  "dataSource": "The Arabic «أسعار المعادن في الأسبوع» copy (manual export snapshot or the Thursday automatic run) — headline and week line translated by metals-weekly-en/build-metals-weekly-en-fields.js",
+  "fields": {
+    "headline": {
+      "type": "text",
+      "label": "Headline (follows gold)",
+      "default": "",
+      "multiline": false
+    },
+    "week_date": {
+      "type": "text",
+      "label": "Week (Sunday – Thursday)",
+      "default": "",
+      "multiline": false
+    },
+    "pct1": {
+      "type": "text",
+      "label": "Gold — Change Rate",
+      "default": "",
+      "multiline": false
+    },
+    "start1": {
+      "type": "text",
+      "label": "Gold — Start of Week (Sunday)",
+      "default": "",
+      "multiline": false
+    },
+    "end1": {
+      "type": "text",
+      "label": "Gold — End of Week (Thursday)",
+      "default": "",
+      "multiline": false
+    },
+    "pct2": {
+      "type": "text",
+      "label": "Silver — Change Rate",
+      "default": "",
+      "multiline": false
+    },
+    "start2": {
+      "type": "text",
+      "label": "Silver — Start of Week (Sunday)",
+      "default": "",
+      "multiline": false
+    },
+    "end2": {
+      "type": "text",
+      "label": "Silver — End of Week (Thursday)",
+      "default": "",
+      "multiline": false
+    },
+    "pct0": {
+      "type": "text",
+      "label": "Platinum — Change Rate",
+      "default": "",
+      "multiline": false
+    },
+    "start0": {
+      "type": "text",
+      "label": "Platinum — Start of Week (Sunday)",
+      "default": "",
+      "multiline": false
+    },
+    "end0": {
+      "type": "text",
+      "label": "Platinum — End of Week (Thursday)",
+      "default": "",
+      "multiline": false
+    }
+  }
+}

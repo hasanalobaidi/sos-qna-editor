@@ -1,0 +1,9 @@
+/* One text input; supplied background contains all fixed branding and portrait. */
+#amirXRightActions{display:none}
+body[data-template="amir-x-post"] #amirXRightActions{display:flex;flex-direction:column;gap:12px}
+#amirXRightActions .btn{width:100%;box-sizing:border-box;text-align:center;text-decoration:none;white-space:normal}
+#amirXTextControls label{display:block;margin:16px 0}#amirXTextControls input{width:100%}#amirXTextControls output{margin-inline-start:12px}
+body[data-template="amir-x-post"] :is(#headlineSection,#logoLayoutToggleRow,#governmentLogosSection,#portraitPickerSection,#officialPhotosSection,.official-photos-section,#unAmeerOfficialPhotoSection,.un-ameer-official-photo-section,#qnaLogoSettingsSection,.image-display-options-section,.logo-editor-section,.magic-qna-section,.preview-slider-x-container,.preview-slider-y-container,.preview-slider-height-container,[data-template-control="t2-input"]),
+body[data-template="amir-x-post"] section.field:has(#xPostInput),
+body[data-template="amir-x-post"] section.field:has(#fileInput),
+body[data-template="amir-x-post"] section.field:has(#dateInput){display:none!important}

@@ -1,0 +1,36 @@
+/* v3.10.49 — Posts / Infographics archive pages on tablets and phones. Layout only. */
+@media (max-width: 768px) {
+  body > .container > header {
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  body > .container > header .header-brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  body > .container > header h1 {
+    font-size: 22px;
+    flex-wrap: wrap;
+  }
+  body > .container > header .header-logo {
+    max-height: 40px;
+    width: auto;
+  }
+  .header-actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .header-actions > * {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .archive-tabs-container {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  #toast {
+    max-width: calc(100vw - 24px);
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "infographic-economy-report",
+  "displayName": "Economy Report Infographic",
+  "displayNameAr": "تقرير ومؤشرات اقتصادية",
+  "category": "infographics",
+  "section": "اقتصاد",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "supportsBackgrounds": true,
+  "defaultBackgroundId": "clean",
+  "fields": {
+    "categoryBadge": {
+      "label": "التصنيف / الوسم",
+      "default": "اقتصاد",
+      "type": "text"
+    },
+    "headline": {
+      "label": "العنوان الرئيسي للتقرير الاقتصادي",
+      "default": "تقرير أداء المؤشرات المالية ونمو التجارة الخارجية",
+      "type": "text",
+      "multiline": true
+    },
+    "subheading": {
+      "label": "العنوان الفرعي / التمهيد",
+      "default": "بيانات وإحصاءات حركة التبادل التجاري والميزان المالي",
+      "type": "text"
+    },
+    "card1": {
+      "label": "المؤشر الاقتصادي الأول",
+      "default": "ارتفاع حجم الفائض التجاري بنسبة قياسية مدعوماً بتوسع حركة الشحن والموانئ.",
+      "type": "text",
+      "multiline": true
+    },
+    "card2": {
+      "label": "المؤشر الاقتصادي الثاني",
+      "default": "نمو الناتج المحلي الإجمالي غير الهيدروكربوني نتيجة قوة القطاع المالي والسياحي.",
+      "type": "text",
+      "multiline": true
+    },
+    "card3": {
+      "label": "المؤشر الاقتصادي الثالث",
+      "default": "تسجيل أرقام قياسية في حركة البضائع وحاويات الشحن في ميناء حمد الدولي.",
+      "type": "text",
+      "multiline": true
+    },
+    "card4": {
+      "label": "المؤشر الاقتصادي الرابع (إضافي)",
+      "default": "ارتفاع تصنيف الائتمان السيادي وتأكيد النظرة المستقبلية الإيجابية للاقتصاد الوطني.",
+      "type": "text",
+      "multiline": true
+    }
+  }
+}

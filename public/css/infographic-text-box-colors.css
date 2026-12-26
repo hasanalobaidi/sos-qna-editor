@@ -1,0 +1,9 @@
+/* v3.12.04 — «لون النص» / «لون الخلفية» rows inside the «⚙️ خيارات» menu of a «عام» text with a background */
+.qna-tbc { display: grid; gap: 6px; margin: 6px 0 2px; padding-top: 6px; border-top: 1px dashed rgba(138, 21, 56, 0.25); }
+.qna-tbc__row { align-items: center; flex-wrap: wrap; }
+.qna-tbc__list { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.qna-tbc__swatch { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); cursor: pointer; box-sizing: border-box; }
+.qna-tbc__swatch.is-active, .qna-tbc__pick.is-active { outline: 2px solid #8A1538; outline-offset: 2px; }
+.qna-tbc__pick { width: 26px; height: 24px; padding: 0; border: 1px solid rgba(0, 0, 0, 0.25); border-radius: 6px; background: #fff; cursor: pointer; }
+.qna-tbc__reset { min-width: 26px; height: 24px; padding: 0 6px; border: 1px solid rgba(138, 21, 56, 0.4); border-radius: 6px; background: #fff; color: #8A1538; font-weight: 700; cursor: pointer; }
+.qna-tbc__reset:disabled { opacity: 0.35; cursor: default; }

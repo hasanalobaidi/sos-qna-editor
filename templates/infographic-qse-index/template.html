@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-qse-index"><head><meta charset="utf-8"><title>infographic-qse-index</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «افتتاح البورصة» — الثوابت / Nov 2026 / يومي, Instagram 1080x1350.
+   Built from Hasan's InDesign file (Infographics/الثوابت/Nov 2026/يومي/البورصة/افتتاح البورصة/
+   مؤشــــر بورصــــة قطــــر.idml). 1pt = 1px, so every box keeps the artwork's coordinates.
+   plate.png = the artwork's own data-off page (title, index box, «مستوى المؤشر العام», «نقطة», footer).
+   v3.14.15 (Hasan, 11 Nov 2026): plate.png replaced by «مؤشر البورصة : افتح data off.png» (adds the QSE + QNA logos at the top; ?v= cache key).
+   sector-N.png = the designer's exported sector lines (name + gold icon), one per sector, placed in
+   value order by public/js/infographics/qse-index/apply-qse-index-rows.js. The text boxes are taller
+   than the InDesign frames on purpose so the generic fit loop never shrinks them; their tops were then
+   calibrated against Hasan's full-size data-on export (date +2, index +8, change +7, arrow +1 px).
+   v3.12.14: date / index / change / values are placed by BASELINE (data-baseline, measured on that calibrated
+   layout) — Mac and Windows put the font at different heights in a box, so centring alone drifted 7–13 px.
+   The boxes are taller than the text on purpose so the fit loop only ever shrinks a number for WIDTH (a
+   system with taller font metrics would otherwise shrink it); the baseline sets the position. */
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-qse-index/assets/plate.png?v=20261111') center/100% 100% no-repeat}
+.qi-bold{font-family:din;font-weight:700}
+.qi-row{position:absolute;right:445.6px;top:-200px;display:block}
+.qi-val{left:56.2px;width:159.8px;top:-200px;height:56px;color:#C79C69;line-height:1}
+.qi-arrow{position:absolute;left:798.8px;top:588.4px;width:121px;height:77px;display:none}
+/* v3.12.99 — the date stays on ONE line (Hasan, 31 Oct 2026; same as «أسعار المعادن اليوم» v3.12.98): the editor's browser
+   export (تصدير / حفظ) copies the date line at its exact measured width and a copy drawn a hair wider wrapped the last word.
+   The fit loop still shrinks a date that is really too wide. */
+.layer[data-field=date],.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+
+<div class="layer label qi-bold" data-field="date" data-baseline="306.1" data-size="31.3" style="left:81.4px;top:263.75px;width:917.2px;height:90px;color:#595959;line-height:1"></div>
+
+<div class="layer label qi-bold" data-field="index" data-baseline="475.6" data-size="59.4" style="left:737.2px;top:396.3px;width:244.6px;height:130px;color:#000000;line-height:1"></div>
+
+<img class="qi-arrow" id="qseArrowUp" src="/sos-qna-editor/templates/infographic-qse-index/assets/arrow-up.png" alt="">
+<img class="qi-arrow" id="qseArrowDown" src="/sos-qna-editor/templates/infographic-qse-index/assets/arrow-down.png" alt="">
+
+<div class="layer label qi-bold" data-field="change" data-baseline="742.2" data-size="53.9" style="left:828px;top:669.1px;width:146.3px;height:120px;color:#8A1538;justify-content:flex-start;line-height:1"></div>
+
+<img class="qi-row" data-sector="0" src="/sos-qna-editor/templates/infographic-qse-index/assets/sector-0.png" alt="">
+<img class="qi-row" data-sector="1" src="/sos-qna-editor/templates/infographic-qse-index/assets/sector-1.png" alt="">
+<img class="qi-row" data-sector="2" src="/sos-qna-editor/templates/infographic-qse-index/assets/sector-2.png" alt="">
+<img class="qi-row" data-sector="3" src="/sos-qna-editor/templates/infographic-qse-index/assets/sector-3.png" alt="">
+<img class="qi-row" data-sector="4" src="/sos-qna-editor/templates/infographic-qse-index/assets/sector-4.png" alt="">
+<img class="qi-row" data-sector="5" src="/sos-qna-editor/templates/infographic-qse-index/assets/sector-5.png" alt="">
+<img class="qi-row" data-sector="6" src="/sos-qna-editor/templates/infographic-qse-index/assets/sector-6.png" alt="">
+
+<div class="layer label qi-bold qi-val" data-sector="0" data-field="sector0" data-field-managed="1" data-size="36.2"></div>
+<div class="layer label qi-bold qi-val" data-sector="1" data-field="sector1" data-field-managed="1" data-size="36.2"></div>
+<div class="layer label qi-bold qi-val" data-sector="2" data-field="sector2" data-field-managed="1" data-size="36.2"></div>
+<div class="layer label qi-bold qi-val" data-sector="3" data-field="sector3" data-field-managed="1" data-size="36.2"></div>
+<div class="layer label qi-bold qi-val" data-sector="4" data-field="sector4" data-field-managed="1" data-size="36.2"></div>
+<div class="layer label qi-bold qi-val" data-sector="5" data-field="sector5" data-field-managed="1" data-size="36.2"></div>
+<div class="layer label qi-bold qi-val" data-sector="6" data-field="sector6" data-field-managed="1" data-size="36.2"></div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/qse-index/init-qse-index.js?v=20261027_baseline_1"></script>
+</body></html>

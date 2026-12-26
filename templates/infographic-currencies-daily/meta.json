@@ -1,0 +1,128 @@
+{
+  "name": "infographic-currencies-daily",
+  "displayNameAr": "أسعار أهم العملات",
+  "displayName": "أسعار أهم العملات",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/Nov 2026/يومي/أسعار أهم العملات مقابل الريال القطري/أسعار العملات.idml",
+  "fields": {
+    "date": {
+      "type": "auto-date",
+      "label": "التاريخ",
+      "default": "",
+      "multiline": false
+    },
+    "sell_usd": {
+      "type": "text",
+      "label": "الدولار الأمريكي — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_usd": {
+      "type": "text",
+      "label": "الدولار الأمريكي — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_eur": {
+      "type": "text",
+      "label": "يورو الاتحاد الأوروبي — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_eur": {
+      "type": "text",
+      "label": "يورو الاتحاد الأوروبي — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_gbp": {
+      "type": "text",
+      "label": "الجنيه الإسترليني — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_gbp": {
+      "type": "text",
+      "label": "الجنيه الإسترليني — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_sar": {
+      "type": "text",
+      "label": "الريال السعودي — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_sar": {
+      "type": "text",
+      "label": "الريال السعودي — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_try": {
+      "type": "text",
+      "label": "الليرة التركية — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_try": {
+      "type": "text",
+      "label": "الليرة التركية — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_egp": {
+      "type": "text",
+      "label": "الجنيه المصري — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_egp": {
+      "type": "text",
+      "label": "الجنيه المصري — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_inr": {
+      "type": "text",
+      "label": "الروبية الهندية — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_inr": {
+      "type": "text",
+      "label": "الروبية الهندية — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_cny": {
+      "type": "text",
+      "label": "اليوان الصيني — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_cny": {
+      "type": "text",
+      "label": "اليوان الصيني — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "sell_jpy": {
+      "type": "text",
+      "label": "الين الياباني — البيع",
+      "default": "0.00000",
+      "multiline": false
+    },
+    "buy_jpy": {
+      "type": "text",
+      "label": "الين الياباني — الشراء",
+      "default": "0.00000",
+      "multiline": false
+    }
+  }
+}

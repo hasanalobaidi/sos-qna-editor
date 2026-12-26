@@ -1,0 +1,86 @@
+{
+ "id": "head-p09",
+ "area": "head",
+ "nameAr": "عنوان كبير وشريط بيج",
+ "groups": [
+  "all"
+ ],
+ "band": [
+  0,
+  447
+ ],
+ "sourcePage": 15,
+ "decor": "/sos-qna-editor/public/infographic-parts/head/head-p09/decor.png?v=0b0b49a6",
+ "texts": [
+  {
+   "key": "head_top",
+   "label": "السطر فوق العنوان",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    198.54,
+    167.69,
+    686.84,
+    42.63
+   ],
+   "font": "medium",
+   "size": 28.757,
+   "lead": 48.824,
+   "color": "#000000",
+   "align": "center",
+   "firstBase": 28.01,
+   "lines": 1
+  },
+  {
+   "key": "head_title",
+   "label": "العنوان الرئيسي",
+   "default": "العنوان الرئيسي العنوان الرئيسي العنوان الرئيسي\nالعنوان الرئيسي العنوان الرئيسي العنوان الرئيسي",
+   "box": [
+    114.87,
+    231.85,
+    854.2,
+    118.31
+   ],
+   "font": "heavy",
+   "size": 42.411,
+   "lead": 59.5,
+   "color": "#8a1538",
+   "align": "center",
+   "firstBase": 39.65,
+   "lines": 2
+  },
+  {
+   "key": "head_sub1",
+   "label": "العنوان الفرعي",
+   "default": "عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي عنوان فرعي",
+   "box": [
+    239.25,
+    381.61,
+    605.42,
+    32.32
+   ],
+   "font": "medium",
+   "size": 25.348,
+   "lead": 31.504,
+   "color": "#ffffff",
+   "align": "center",
+   "firstBase": 18.99,
+   "lines": 1,
+   "shapes": [
+    {
+     "box": [
+      208.0,
+      374.5,
+      668.0,
+      45.0
+     ],
+     "image": "/sos-qna-editor/public/infographic-parts/head/head-p09/shape-head_sub1-1.png?v=64fede87",
+     "z": 1,
+     "link": "idml-group"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "objects": [],
+ "objectsSplit": true
+}

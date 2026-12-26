@@ -1,0 +1,55 @@
+/* «إزالة شعار قنا من الصور» — box in the right panel of the post editor + its large photo window (.logo-remover-viewer). */
+.logo-remover { border: 2px solid #8a1538; border-radius: 12px; padding: 14px; margin-bottom: 14px; background: rgba(122, 31, 61, 0.03); }
+.logo-remover[hidden], .logo-remover [hidden], .logo-remover-viewer [hidden] { display: none !important; }
+.logo-remover__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: bold; font-size: 13.5px; color: #8a1538; margin-bottom: 10px; cursor: pointer; }
+.logo-remover__title .logo-remover__btn { flex: none; }
+.logo-remover.is-minimized > :not(.logo-remover__title) { display: none !important; }
+.logo-remover.is-minimized .logo-remover__title { margin-bottom: 0; }
+.logo-remover__alert { margin-top: 8px; font-size: 12.5px; color: #a11; }
+.logo-remover__list { display: flex; flex-direction: column; gap: 10px; }
+.logo-remover__card { margin-top: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 10px; background: #fff; cursor: pointer; }
+.logo-remover__card + .logo-remover__card { margin-top: 0; }
+.logo-remover__card.is-selected { border-color: #8a1538; box-shadow: 0 0 0 1px #8a1538; }
+.logo-remover__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.logo-remover__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: bold; color: #222; }
+.logo-remover__x { border: 0; background: none; color: #777; font-size: 14px; padding: 4px 6px; cursor: pointer; }
+.logo-remover__shots { display: flex; gap: 8px; }
+.logo-remover__shots figure { position: relative; flex: 1; min-width: 0; margin: 0; text-align: center; }
+.logo-remover__shots img { display: block; width: 100%; max-height: 190px; object-fit: contain; border-radius: 6px; background: #eee; cursor: zoom-in; }
+.logo-remover__shots .logo-remover__enlarge { position: absolute; top: 6px; inset-inline-end: 6px; min-width: 34px; height: 34px; padding: 0; font-size: 16px; line-height: 1; background: rgba(255, 255, 255, 0.92); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.logo-remover__shots figcaption { font-size: 11.5px; color: #666; margin-top: 3px; }
+.logo-remover__status { margin: 8px 0; font-size: 12.5px; line-height: 1.6; color: #333; }
+.logo-remover__row { display: flex; flex-wrap: wrap; gap: 6px; }
+#logoRemoverAll { margin-top: 10px; }
+.logo-remover__btn { padding: 6px 10px; border: 1px solid rgba(138, 21, 56, 0.45); border-radius: 8px; background: #fff; color: #8a1538; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+.logo-remover__btn--main, .logo-remover__btn.is-active { background: #8a1538; color: #fff; }
+.logo-remover__btn:disabled { opacity: 0.45; cursor: default; }
+.logo-remover__chat { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(138, 21, 56, 0.2); }
+.logo-remover__chat-title { display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: bold; color: #8a1538; }
+.logo-remover__chat-title small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: normal; font-size: 11.5px; color: #666; }
+.logo-remover__log { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; margin: 8px 0; }
+.logo-remover__line { max-width: 90%; padding: 7px 10px; border-radius: 10px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.logo-remover__line.is-user { align-self: flex-start; background: #8a1538; color: #fff; }
+.logo-remover__line.is-helium { align-self: flex-end; background: #fff; border: 1px solid #ddd; color: #222; }
+.logo-remover__line.is-hint { max-width: 100%; padding: 2px; color: #666; font-size: 12px; }
+.logo-remover__marked { margin-bottom: 6px; font-size: 12px; color: #8a1538; }
+.logo-remover__write { display: flex; gap: 6px; align-items: flex-end; }
+.logo-remover__write textarea { flex: 1; min-width: 0; padding: 8px; border: 1px solid #cfcfd6; border-radius: 8px; font: inherit; font-size: 13px; resize: vertical; }
+.logo-remover-viewer { position: fixed; inset: 0; z-index: 100000; display: flex; flex-direction: column; background: rgba(20, 20, 24, 0.92); }
+.logo-remover-viewer__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; }
+.logo-remover-viewer__hint { flex: 1; color: #fff; font-size: 13px; }
+.logo-remover-viewer__stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 16px 16px; }
+.logo-remover-viewer__frame { position: relative; line-height: 0; cursor: crosshair; touch-action: none; }
+.logo-remover-viewer__frame.is-old { cursor: default; }
+.logo-remover-viewer__frame canvas { display: block; max-width: calc(100vw - 32px); max-height: calc(100vh - 90px); width: auto; height: auto; }
+.logo-remover-viewer__box { position: absolute; box-sizing: border-box; border: 2px dashed #fff; outline: 2px solid rgba(138, 21, 56, 0.9); background: rgba(138, 21, 56, 0.18); pointer-events: none; }
+.logo-remover__btn--wide { flex: 1 1 100%; }
+.logo-remover__hint { flex: 1 1 100%; font-size: 12px; opacity: 0.75; }
+.logo-remover__approve { display: flex; align-items: center; gap: 6px; margin: 6px 0; font-size: 13px; font-weight: bold; cursor: pointer; }
+.logo-remover__approve input { width: 18px; height: 18px; accent-color: #8a1538; }
+.logo-remover__quick { margin-bottom: 6px; }
+.logo-remover__proposal { margin: 6px 0; padding: 6px 8px; border-inline-start: 3px solid #8a1538; background: rgba(138, 21, 56, 0.06); }
+.logo-remover__line a { display: block; margin-top: 4px; color: #8a1538; font-size: 12px; overflow-wrap: anywhere; }
+#logoRemoverCleanAll { width: 100%; margin-top: 10px; }
+.ai-text-editor { margin: 12px 0 0; }
+#logoRemoverTakePost { width: 100%; margin-top: 8px; }

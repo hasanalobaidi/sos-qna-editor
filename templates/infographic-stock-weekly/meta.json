@@ -1,0 +1,201 @@
+{
+  "name": "infographic-stock-weekly",
+  "displayNameAr": "بورصة قطر في أسبوع",
+  "displayName": "بورصة قطر في أسبوع",
+  "category": "infographics",
+  "section": "الثوابت",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "artworkSource": "Infographics/الثوابت/الأسبوعي/بورصة قطر في أسبوع/بورصة قطر في أسبوع .idml",
+  "dataSource": "Qatar Stock Exchange weekly trading report — https://www.qe.com.qa/wp/trading_report_data/<year>/<month>/W<n>/ (MarketSummary, IndicesSummary, Top5)",
+  "fields": {
+    "week_range": {
+      "type": "text",
+      "label": "الأسبوع",
+      "default": "",
+      "multiline": false
+    },
+    "index": {
+      "type": "text",
+      "label": "المؤشر العام",
+      "default": "",
+      "multiline": false
+    },
+    "change_points": {
+      "type": "text",
+      "label": "التغيير (نقاط)",
+      "default": "",
+      "multiline": false
+    },
+    "change_percent": {
+      "type": "text",
+      "label": "التغيير (نسبة %)",
+      "default": "",
+      "multiline": false
+    },
+    "volume": {
+      "type": "text",
+      "label": "حجم تداول الأسهم",
+      "default": "",
+      "multiline": false
+    },
+    "value": {
+      "type": "text",
+      "label": "قيمة التداول (ر.ق)",
+      "default": "",
+      "multiline": false
+    },
+    "trades": {
+      "type": "text",
+      "label": "عدد الصفقات",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_name_0": {
+      "type": "text",
+      "label": "الرابحة 1 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_0": {
+      "type": "text",
+      "label": "الرابحة 1 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_name_1": {
+      "type": "text",
+      "label": "الرابحة 2 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_1": {
+      "type": "text",
+      "label": "الرابحة 2 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_name_2": {
+      "type": "text",
+      "label": "الرابحة 3 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_2": {
+      "type": "text",
+      "label": "الرابحة 3 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_name_3": {
+      "type": "text",
+      "label": "الرابحة 4 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_3": {
+      "type": "text",
+      "label": "الرابحة 4 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_name_4": {
+      "type": "text",
+      "label": "الرابحة 5 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "gainer_pct_4": {
+      "type": "text",
+      "label": "الرابحة 5 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "loser_name_0": {
+      "type": "text",
+      "label": "الخاسرة 1 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_0": {
+      "type": "text",
+      "label": "الخاسرة 1 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "loser_name_1": {
+      "type": "text",
+      "label": "الخاسرة 2 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_1": {
+      "type": "text",
+      "label": "الخاسرة 2 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "loser_name_2": {
+      "type": "text",
+      "label": "الخاسرة 3 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_2": {
+      "type": "text",
+      "label": "الخاسرة 3 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "loser_name_3": {
+      "type": "text",
+      "label": "الخاسرة 4 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_3": {
+      "type": "text",
+      "label": "الخاسرة 4 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "loser_name_4": {
+      "type": "text",
+      "label": "الخاسرة 5 - الشركة",
+      "default": "",
+      "multiline": false
+    },
+    "loser_pct_4": {
+      "type": "text",
+      "label": "الخاسرة 5 - النسبة %",
+      "default": "",
+      "multiline": false
+    },
+    "traded_count": {
+      "type": "text",
+      "label": "عدد الشركات المتداولة",
+      "default": "",
+      "multiline": false
+    },
+    "gainers_count": {
+      "type": "text",
+      "label": "عدد الشركات الرابحة",
+      "default": "",
+      "multiline": false
+    },
+    "losers_count": {
+      "type": "text",
+      "label": "عدد الشركات الخاسرة",
+      "default": "",
+      "multiline": false
+    },
+    "unchanged_count": {
+      "type": "text",
+      "label": "عدد الشركات المستقرة",
+      "default": "",
+      "multiline": false
+    }
+  }
+}

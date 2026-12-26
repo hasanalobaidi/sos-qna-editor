@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-template="infographic-qse-closing-story"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>infographic-qse-closing-story</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* November closing Story, original 1080×1920 plate. Same data and render logic as Instagram. */
+@font-face{font-family:dinm;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf');font-weight:500}
+#infographicCanvas{width:1080px;height:1920px;background:url('/sos-qna-editor/templates/infographic-qse-closing-story/assets/plate.png') center/100% 100% no-repeat}
+.qc-bold{font-family:din;font-weight:700;line-height:1}
+.qc-med{font-family:dinm,din;font-weight:500;line-height:1}
+.qc-ltr{direction:ltr;unicode-bidi:isolate}
+.qc-name{left:200px;width:266px;height:64px;color:#000000;justify-content:flex-start;text-align:right;white-space:nowrap}
+.qc-pct{left:70px;width:118px;height:64px;color:#ffffff;direction:ltr;unicode-bidi:isolate}
+.qc-count{top:1271.25px;width:70px;height:100px}
+/* v3.12.99 — the date stays on ONE line (Hasan, 31 Oct 2026; same as «أسعار المعادن اليوم» v3.12.98): the editor's browser
+   export (تصدير / حفظ) copies the date line at its exact measured width and a copy drawn a hair wider wrapped the last word.
+   The fit loop still shrinks a date that is really too wide. */
+.layer[data-field=date],.layer[data-field=date] .qna-baseline-run{white-space:nowrap}
+</style>
+</head><body><main id="infographicCanvas">
+<!-- التاريخ -->
+<div class="layer label qc-bold" data-field="date" data-baseline="418.19" data-size="31.3" style="left:143.4px;top:379.10px;width:800px;height:90px;color:#595959"></div>
+
+<!-- المؤشر العام (المربع العنابي) -->
+<div class="layer label qc-bold" data-field="index" data-baseline="642.8" data-size="46.1" style="left:796px;top:588.12px;width:205px;height:120px;color:#ffffff"></div>
+
+<!-- التغيير: النقاط (يمين) والنسبة (يسار) — أخضر عند الارتفاع، أحمر عند التراجع -->
+<div class="layer label qc-bold qc-ltr" id="qcChangePts" data-baseline="774.14" data-size="28.4" style="left:864.5px;top:740.27px;width:140px;height:80px;color:#058843"></div>
+<div class="layer label qc-bold qc-ltr" id="qcChangePct" data-baseline="774.14" data-size="28.4" style="left:566.5px;top:740.27px;width:130px;height:80px;color:#058843"></div>
+
+<!-- عدد الصفقات / حجم التداول / قيمة التداول -->
+<div class="layer label qc-bold" data-field="trades" data-baseline="910.71" data-size="33.3" style="left:566px;top:870.44px;width:261px;height:90px;color:#ffffff"></div>
+<div class="layer label qc-bold" data-field="volume" data-baseline="1044.76" data-size="33.3" style="left:566px;top:1005.59px;width:261px;height:90px;color:#ffffff"></div>
+<div class="layer label qc-bold" data-field="value" data-baseline="1179.19" data-size="33.3" style="left:566px;top:1138.26px;width:261px;height:90px;color:#ffffff"></div>
+
+<!-- عدد الشركات: ارتفاع (أخضر) / انخفاض (أحمر) / ثابت (أسود) -->
+<div class="layer label qc-bold qc-count" data-field="gainers_count" data-baseline="1315.32" data-size="38.7" style="left:890px;color:#058843"></div>
+<div class="layer label qc-bold qc-count" data-field="losers_count" data-baseline="1315.32" data-size="38.7" style="left:749.5px;color:#D2232A"></div>
+<div class="layer label qc-bold qc-count" data-field="unchanged_count" data-baseline="1315.32" data-size="38.7" style="left:611.5px;color:#000000"></div>
+
+<!-- الشركات الأكثر ربحا (5 صفوف، الأكبر أولاً) -->
+<div class="layer label qc-med qc-name" data-gainer-name-row="1" data-baseline="709.1" data-size="22.3" style="top:678.7px"></div>
+<div class="layer label qc-bold qc-pct" data-gainer-pct-row="1" data-baseline="708.1" data-size="25.2" style="top:677.2px"></div>
+<div class="layer label qc-med qc-name" data-gainer-name-row="2" data-baseline="795.73" data-size="22.3" style="top:766.47px"></div>
+<div class="layer label qc-bold qc-pct" data-gainer-pct-row="2" data-baseline="797.73" data-size="25.2" style="top:766.97px"></div>
+<div class="layer label qc-med qc-name" data-gainer-name-row="3" data-baseline="883.46" data-size="22.3" style="top:854.2px"></div>
+<div class="layer label qc-bold qc-pct" data-gainer-pct-row="3" data-baseline="886.46" data-size="25.2" style="top:854.7px"></div>
+<div class="layer label qc-med qc-name" data-gainer-name-row="4" data-baseline="971.19" data-size="22.3" style="top:941.93px"></div>
+<div class="layer label qc-bold qc-pct" data-gainer-pct-row="4" data-baseline="973.19" data-size="25.2" style="top:942.43px"></div>
+<div class="layer label qc-med qc-name" data-gainer-name-row="5" data-baseline="1058.91" data-size="22.3" style="top:1029.65px"></div>
+<div class="layer label qc-bold qc-pct" data-gainer-pct-row="5" data-baseline="1060.91" data-size="25.2" style="top:1030.15px"></div>
+<!-- الشركات الأكثر خسارة (5 صفوف، الأكبر خسارة أولاً) -->
+<div class="layer label qc-med qc-name" data-loser-name-row="1" data-baseline="1235.46" data-size="22.3" style="top:1206.54px;left:196px"></div>
+<div class="layer label qc-bold qc-pct" data-loser-pct-row="1" data-baseline="1234.46" data-size="25.2" style="top:1206.54px"></div>
+<div class="layer label qc-med qc-name" data-loser-name-row="2" data-baseline="1322.09" data-size="22.3" style="top:1293.17px;left:196px"></div>
+<div class="layer label qc-bold qc-pct" data-loser-pct-row="2" data-baseline="1324.09" data-size="25.2" style="top:1293.17px"></div>
+<div class="layer label qc-med qc-name" data-loser-name-row="3" data-baseline="1409.82" data-size="22.3" style="top:1380.9px;left:196px"></div>
+<div class="layer label qc-bold qc-pct" data-loser-pct-row="3" data-baseline="1411.82" data-size="25.2" style="top:1380.9px"></div>
+<div class="layer label qc-med qc-name" data-loser-name-row="4" data-baseline="1497.55" data-size="22.3" style="top:1468.63px;left:196px"></div>
+<div class="layer label qc-bold qc-pct" data-loser-pct-row="4" data-baseline="1499.55" data-size="25.2" style="top:1468.63px"></div>
+<div class="layer label qc-med qc-name" data-loser-name-row="5" data-baseline="1585.28" data-size="22.3" style="top:1556.36px;left:196px"></div>
+<div class="layer label qc-bold qc-pct" data-loser-pct-row="5" data-baseline="1587.28" data-size="25.2" style="top:1556.36px"></div>
+
+<!-- القيم كما تصل من الحقول؛ الصفوف والتغيير المرئية تُرتّب وتُكتب من هنا (init-qse-closing.js) -->
+<div id="qseClosingData" style="display:none" aria-hidden="true">
+  <span data-field="change_points"></span><span data-field="change_percent"></span>
+  <span data-field="gainer_name_0"></span><span data-field="gainer_pct_0"></span>
+  <span data-field="gainer_name_1"></span><span data-field="gainer_pct_1"></span>
+  <span data-field="gainer_name_2"></span><span data-field="gainer_pct_2"></span>
+  <span data-field="gainer_name_3"></span><span data-field="gainer_pct_3"></span>
+  <span data-field="gainer_name_4"></span><span data-field="gainer_pct_4"></span>
+  <span data-field="loser_name_0"></span><span data-field="loser_pct_0"></span>
+  <span data-field="loser_name_1"></span><span data-field="loser_pct_1"></span>
+  <span data-field="loser_name_2"></span><span data-field="loser_pct_2"></span>
+  <span data-field="loser_name_3"></span><span data-field="loser_pct_3"></span>
+  <span data-field="loser_name_4"></span><span data-field="loser_pct_4"></span>
+</div>
+
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/qse-closing-story/init-qse-closing-story.js?v=20261027_31"></script>
+</body></html>

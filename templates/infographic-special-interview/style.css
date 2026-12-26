@@ -1,0 +1,48 @@
+@font-face{font-family:din;src:url('/sos-qna-editor/fonts/din-next-lt-w23-regular.ttf')}@font-face{font-family:dinbold;src:url('/sos-qna-editor/fonts/DIN_NEXT__ARABIC_bold.ttf')}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:white;font-family:din,Arial}
+.canvas{width:1080px;height:1350px;position:relative;overflow:hidden;background:white;color:#111}
+.texture{position:absolute;width:100%;height:100%;inset:0;opacity:.55}
+.logo{position:absolute;left:499px;top:44px;width:95px;height:85px;object-fit:contain}
+.category{position:absolute;top:143px;left:80px;width:920px;font:30px/40px dinbold;text-align:center}
+.headline{position:absolute;top:189px;left:160px;width:760px;font:42px/55px dinbold;color:#8a1538;text-align:center;white-space:pre-line}
+.badge{position:absolute;top:308px;width:100%;text-align:center;font:25px/34px dinbold;color:#8a1538}.badge span{color:white;background:#595d5c;padding:0 9px}
+.callouts{position:absolute;top:374px;left:93px;width:546px;display:grid;gap:20px}
+.callout{position:relative;height:101px;border:1px solid #b3a079;border-radius:14px;padding:15px 15px 12px;font:25px/32px dinbold;text-align:right;background:rgba(255,255,255,.4);display:flex;align-items:center}
+.callout::after{content:'';position:absolute;right:-17px;top:38px;width:25px;height:25px;background:#f8f8f7;border-right:1px solid #b3a079;border-top:1px solid #b3a079;transform:rotate(45deg)}
+.speaker{position:absolute;top:399px;left:708px;width:290px;text-align:center}
+.portrait{width:270px;height:201px;overflow:hidden;position:relative;margin:auto;border-radius:135px 135px 0 0;background:#8a1538}
+.portrait img{position:absolute;width:1080px;max-width:none;height:auto;left:-712px;top:-397px}
+.portrait.custom img{inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center}
+/* A background-removed cut-out is NOT clipped by the arch: it stands on the arch's
+   baseline and is free to rise above it, which is the whole point of «حجم الصورة»
+   past 100% - the frame is 270x201, so a tall portrait contained in it is only ~134
+   wide and has to be scaled up to read, and the old overflow:hidden then sliced the
+   head off. The bottom edge cannot escape because the scale origin is the bottom.
+   The EMPTY slot keeps the clip so the grey placeholder stays inside the dome. */
+.portrait.custom{overflow:visible}
+/* Once the cut-out can rise out of its frame it can reach the badge and headline,
+   so the text layers are kept above it: the portrait may pass BEHIND them, never over. */
+.speaker{z-index:1}
+.quote-mark{z-index:2}
+.category,.headline,.badge{z-index:3}
+/* Grey figure marking the empty photo slot, same silhouette and size as the
+   statement templates: head circle r37, body half-ellipse rx 67.65 ry 101.4,
+   standing on the arch's baseline. Hidden the moment a photo is chosen. */
+.portrait-placeholder{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:135.3px;height:174.6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 135.3 174.6'%3E%3Ccircle cx='67.65' cy='37' r='37' fill='%23575757'/%3E%3Cpath d='M0 174.6 A67.65 101.4 0 0 1 135.3 174.6 Z' fill='%23575757'/%3E%3C/svg%3E") center / 100% 100% no-repeat}
+.speaker-title{font:25px/32px dinbold;margin-top:5px}.speaker-name{font:26px/35px dinbold;color:#8a1538}.speaker-role{font:23px/32px dinbold;color:#606362}
+.quote-mark{position:absolute;left:676px;top:367px;font:100px/1 Georgia;color:#e6dede}
+.fact{position:absolute;width:310px;font:25px/31px dinbold;text-align:center;white-space:pre-line}
+.fact::before{content:'';position:absolute;top:-55px;left:146px;width:15px;height:15px;background:#8a1538;border-radius:50%;box-shadow:-10px 0 #595d5c}
+.fact::first-line{color:#8a1538}
+.fact-3{top:843px;right:65px}.fact-4{top:843px;left:71px}.fact-5{top:1040px;right:65px}.fact-6{top:1040px;left:71px}
+/* الصورة الثانية — fills the clear channel between the two محاور columns.
+   The columns are 310 wide at left:71 and right:65, so the channel runs x381..x705;
+   this frame takes it minus 24px of protection on each side (x405, 276 wide) and
+   sits between the callouts (bottom 717) and the footer (top 1293) with ~50px clear
+   above and below. That is 276x470 against the old 185x340 - 49% wider - so a
+   portrait now reads at its natural size instead of being scaled past the frame.
+   The clip stays on purpose: it is the guarantee that this picture can never run
+   into the محاور text, whatever «حجم الصورة» is set to. */
+.flags{position:absolute;left:405px;top:775px;width:276px;height:470px;overflow:hidden}
+.flags img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.footer{position:absolute;bottom:29px;left:265px;width:550px;height:24px;object-fit:contain}

@@ -1,0 +1,16 @@
+/* QND 2026 — «اليوم الوطني — شعار QND (نص فقط)» (Hasan, 2026-12-07: «no image to upload or use: it will have text
+   only»). Every picture control is hidden while this template is open; the preview draws no picture either
+   (remove-text-only-image-slot.js). Scoped to this one template id. */
+body[data-template="un-npt-qnd2026-slogan"] #logoLayoutToggleRow,
+body[data-template="un-npt-qnd2026-slogan"] .image-section-frame,
+body[data-template="un-npt-qnd2026-slogan"] #governmentLogosSection,
+body[data-template="un-npt-qnd2026-slogan"] #officialPhotosSection,
+body[data-template="un-npt-qnd2026-slogan"] #unAmeerOfficialPhotoSection,
+body[data-template="un-npt-qnd2026-slogan"] #portraitPickerSection,
+body[data-template="un-npt-qnd2026-slogan"] #postPhotoAdvicePanel,
+body[data-template="un-npt-qnd2026-slogan"] .logo-editor-section,
+body[data-template="un-npt-qnd2026-slogan"] .preview-slider-x-container,
+body[data-template="un-npt-qnd2026-slogan"] .preview-slider-y-container,
+body[data-template="un-npt-qnd2026-slogan"] .preview-slider-height-container {
+  display: none !important;
+}

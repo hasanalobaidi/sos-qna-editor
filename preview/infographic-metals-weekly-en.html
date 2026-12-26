@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="infographic-metals-weekly-en"><head>
+<script>window.QNA_EMERGENCY={"base":"/sos-qna-editor/","site":"sos-qna-editor","builtAt":"2026-12-27T01:24:45+03:00","version":"3.14.283"};</script>
+<script src="/sos-qna-editor/emergency/static-api-list.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/get-emergency-api-target.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/create-emergency-json-response.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/handle-emergency-upload.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/answer-emergency-request.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-fetch-shim.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/install-emergency-beacon-shim.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/unregister-old-service-workers.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/show-emergency-banner.js?v=3.14.283"></script>
+<script src="/sos-qna-editor/emergency/hide-server-only-controls.js?v=3.14.283"></script><meta charset="utf-8"><title>infographic-metals-weekly-en</title>
+<link rel="stylesheet" href="/sos-qna-editor/public/js/infographics/fixed-infographic.css">
+<style>
+/* «Weekly Metal Prices» — English Instagram 1080x1350, companion of «أسعار المعادن في الأسبوع» (infographic-metals-weekly),
+   Hasan 10 Dec 2026. plate.png = the English daily artwork (infographic-metals-daily-en plate, approved Nov 2026 footer)
+   with its title / «Buying / Selling Price» labels removed and the weekly fixed text drawn in DIN: «Weekly Metal Prices»
+   (DIN Bold 56 px #88123D), «Start of Week» / «End of Week» (DIN Medium 21 px) + «USD per ounce» (DIN Regular 18.5 px).
+   Source: Infographics/الثوابت/Nov 2026/اسبوعي/أسعــار المعــــادن في الأسبوع/english/source-html/.
+   The page draws 11 values, all handed over by the Arabic copy (metals-weekly-en/build-metals-weekly-en-fields.js):
+   the English headline (follows gold) and week line, and per metal the change («- 0.19», the English daily's form; the «%»
+   is on the plate) and the Sunday / Thursday prices. Inks as the English daily: prices #88123D, changes white, headline
+   black, week line QNA Gray #595959. Prices: box 196 px on the beige bar, one common size (the daily rule); changes: box
+   ends 8 px before the «%», right-aligned. Price baselines = bar middle + 0.36 × 48.49 px; a smaller size is lifted so the
+   digits stay centred (render-metals-weekly-en-values.js). */
+@font-face{font-family:dinmd;src:url('/sos-qna-editor/fonts/din-next-lt-w23-medium.ttf')}
+#infographicCanvas{background:url('/sos-qna-editor/templates/infographic-metals-weekly-en/assets/plate.png?v=20261210_1') center/100% 100% no-repeat}
+.mwe-bold{font-family:din;font-weight:700;line-height:1}
+.mwe-price{left:85.8px;width:196px;height:110px;color:#88123D}
+.mwe-pct{left:378px;width:109px;height:90px;color:#FFFFFF;direction:ltr;unicode-bidi:isolate;justify-content:flex-end}
+/* one line always: a long change («- 0.0015») must shrink, never wrap («-» on a hidden first line) */
+.mwe-pct,.mwe-pct .qna-baseline-run,.mwe-price,.mwe-price .qna-baseline-run{white-space:nowrap}
+.layer[data-field=week_date],.layer[data-field=week_date] .qna-baseline-run,.layer[data-field=headline],.layer[data-field=headline] .qna-baseline-run{white-space:nowrap}
+</style>
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-weekly-en/init-metals-weekly-en.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/set-fixed-infographic-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/fix-arabic-monday-hamza.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-english-daily-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/get-infographic-auto-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/ready-fixed-infographic.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-weekly-en/render-metals-weekly-en-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-weekly-range/read-metals-weekly-range-url-values.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-weekly-en/make-metals-weekly-en-set-all.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/install-baseline-watch.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/resolve-english-template-date.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/normalize-metals-daily-change-en.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-daily/fit-metals-daily-node.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-weekly-range/fit-metals-weekly-pct-node.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/metals-weekly-range/get-metals-weekly-pct-baseline.js">
+<link rel="modulepreload" href="/sos-qna-editor/public/js/infographics/baseline/align-text-to-baseline.js">
+</head><body><main id="infographicCanvas">
+<div class="layer label" data-field="headline" data-baseline="257" data-size="30" style="font-family:dinmd;line-height:1;left:90px;top:214px;width:900px;height:62px;color:#000000;direction:ltr"></div>
+<div class="layer label" data-field="week_date" data-baseline="305.4" data-size="24.95" style="font-family:dinmd;line-height:1;left:140px;top:274.9px;width:800px;height:62px;color:#595959;direction:ltr"></div>
+<!-- Gold -->
+<div class="layer label mwe-bold mwe-pct" data-field="pct1" data-baseline="435.7" data-field-managed="1" data-size="40.94" style="top:388.2px"></div>
+<div class="layer label mwe-bold mwe-price" data-field="start1" data-baseline="524.46" data-field-managed="1" data-size="48.49" style="top:452px"></div>
+<div class="layer label mwe-bold mwe-price" data-field="end1" data-baseline="607.96" data-field-managed="1" data-size="48.49" style="top:535.5px"></div>
+<!-- Silver -->
+<div class="layer label mwe-bold mwe-pct" data-field="pct2" data-baseline="756.4" data-field-managed="1" data-size="40.94" style="top:708.9px"></div>
+<div class="layer label mwe-bold mwe-price" data-field="start2" data-baseline="847.96" data-field-managed="1" data-size="48.49" style="top:775.5px"></div>
+<div class="layer label mwe-bold mwe-price" data-field="end2" data-baseline="930.96" data-field-managed="1" data-size="48.49" style="top:858.5px"></div>
+<!-- Platinum -->
+<div class="layer label mwe-bold mwe-pct" data-field="pct0" data-baseline="1075.5" data-field-managed="1" data-size="40.94" style="top:1028.0px"></div>
+<div class="layer label mwe-bold mwe-price" data-field="start0" data-baseline="1168.96" data-field-managed="1" data-size="48.49" style="top:1096.5px"></div>
+<div class="layer label mwe-bold mwe-price" data-field="end0" data-baseline="1251.96" data-field-managed="1" data-size="48.49" style="top:1179.5px"></div>
+</main>
+<script type="module" src="/sos-qna-editor/public/js/infographics/init-fixed-infographic.js?v=20260927_stock_pairs_2"></script>
+<script type="module" src="/sos-qna-editor/public/js/infographics/metals-weekly-en/init-metals-weekly-en.js?v=20261210_1"></script>
+</body></html>
